@@ -1,0 +1,3344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedic Astrology - Jyotish Shastra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a2e;
+            --bg-secondary: #121240;
+            --bg-card: rgba(20, 20, 60, 0.8);
+            --bg-card-hover: rgba(30, 30, 80, 0.9);
+            --accent-gold: #FFD700;
+            --accent-amber: #FFA500;
+            --accent-orange: #FF8C00;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0c0;
+            --text-muted: #707090;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #f44336;
+            --info: #2196F3;
+            --border-color: rgba(255, 215, 0, 0.2);
+            --glow-gold: 0 0 20px rgba(255, 215, 0, 0.3);
+            --glow-gold-strong: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(75, 0, 130, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(25, 25, 112, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0, 0, 50, 0.5) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: var(--glow-gold); }
+            50% { box-shadow: var(--glow-gold-strong); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        .om-symbol {
+            font-size: 48px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            animation: float 4s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .header h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: none;
+        }
+
+        .header .subtitle {
+            font-size: 0.95em;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .header .stars-decorative {
+            color: var(--accent-gold);
+            font-size: 14px;
+            margin-top: 10px;
+            letter-spacing: 8px;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .card-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4em;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title .icon {
+            font-size: 1.2em;
+        }
+
+        /* FORM STYLES */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(10, 10, 46, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+            color: #0a0a2e;
+            width: 100%;
+            padding: 14px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-gold-strong);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-chip {
+            padding: 8px 16px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            color: var(--accent-gold);
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-chip:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--accent-gold);
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(10, 10, 46, 0.3);
+            border-top-color: #0a0a2e;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        .btn-primary.loading .spinner {
+            display: block;
+        }
+
+        .btn-primary.loading .btn-text {
+            display: none;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-gold) transparent;
+        }
+
+        .tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .tabs::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 2px;
+        }
+
+        .tab {
+            padding: 10px 18px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            color: var(--text-secondary);
+        }
+
+        .tab.active {
+            color: var(--accent-gold);
+            border-bottom-color: var(--accent-gold);
+        }
+
+        .tab-content {
+            min-height: 400px;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* CHART DISPLAY */
+        .chart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .chart-table th,
+        .chart-table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            font-size: 0.85em;
+        }
+
+        .chart-table th {
+            color: var(--accent-gold);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .chart-table tr:hover {
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .planet-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .planet-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* DASHA TIMELINE */
+        .dasha-item {
+            padding: 16px;
+            background: rgba(10, 10, 46, 0.5);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--accent-gold);
+            transition: all 0.3s ease;
+        }
+
+        .dasha-item:hover {
+            background: rgba(20, 20, 60, 0.7);
+        }
+
+        .dasha-item.current {
+            border-left-color: var(--success);
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .dasha-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .dasha-planets {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        .dasha-date {
+            font-size: 0.8em;
+            color: var(--text-muted);
+        }
+
+        .dasha-period {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+        }
+
+        /* YOGA CARDS */
+        .yoga-card {
+            padding: 18px;
+            background: rgba(10, 10, 46, 0.5);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid;
+            animation: slideInRight 0.5s ease;
+        }
+
+        .yoga-card.beneficial {
+            border-left-color: var(--success);
+        }
+
+        .yoga-card.challenging {
+            border-left-color: var(--danger);
+        }
+
+        .yoga-card.neutral {
+            border-left-color: var(--info);
+        }
+
+        .yoga-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .yoga-effect {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .yoga-strength {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            font-weight: 500;
+        }
+
+        .strength-strong { background: rgba(76, 175, 80, 0.2); color: var(--success); }
+        .strength-moderate { background: rgba(255, 152, 0, 0.2); color: var(--warning); }
+        .strength-weak { background: rgba(244, 67, 54, 0.2); color: var(--danger); }
+
+        /* DOSHA CARDS */
+        .dosha-card {
+            padding: 18px;
+            background: rgba(10, 10, 46, 0.5);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid;
+        }
+
+        .dosha-card.mild { border-left-color: var(--warning); }
+        .dosha-card.moderate { border-left-color: var(--accent-amber); }
+        .dosha-card.severe { border-left-color: var(--danger); }
+
+        .dosha-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .dosha-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .severity-badge {
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            font-weight: 500;
+        }
+
+        .severity-mild { background: rgba(255, 152, 0, 0.2); color: var(--warning); }
+        .severity-moderate { background: rgba(255, 165, 0, 0.2); color: var(--accent-amber); }
+        .severity-severe { background: rgba(244, 67, 54, 0.2); color: var(--danger); }
+
+        .dosha-remedy {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            padding: 10px;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 8px;
+        }
+
+        .dosha-remedy strong {
+            color: var(--accent-gold);
+        }
+
+        /* PREDICTION CARDS */
+        .prediction-card {
+            padding: 18px;
+            background: rgba(10, 10, 46, 0.5);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            animation: slideInRight 0.5s ease;
+        }
+
+        .prediction-category {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .score-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .prediction-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .prediction-list li {
+            padding: 6px 0;
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .prediction-list li::before {
+            content: '✦';
+            color: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        /* MUHURAT */
+        .muhurat-result {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .muhurat-score {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 4em;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .muhurat-quality {
+            font-size: 1.2em;
+            margin: 10px 0 20px;
+        }
+
+        .muhurat-windows {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .muhurat-window {
+            padding: 14px;
+            background: rgba(10, 10, 46, 0.5);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .muhurat-time {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        .muhurat-label {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* REMEDY CARDS */
+        .remedy-card {
+            padding: 18px;
+            background: rgba(10, 10, 46, 0.5);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .remedy-planet {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .remedy-section {
+            margin-bottom: 8px;
+        }
+
+        .remedy-label {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .remedy-value {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+        }
+
+        /* CHAT SECTION */
+        .chat-section {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .chat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-header {
+            padding: 16px 24px;
+            background: rgba(255, 215, 0, 0.05);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header-icon {
+            font-size: 1.5em;
+        }
+
+        .chat-header-text h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        .chat-header-text p {
+            font-size: 0.75em;
+            color: var(--text-muted);
+        }
+
+        .chat-messages {
+            height: 350px;
+            overflow-y: auto;
+            padding: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-gold) transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 3px;
+        }
+
+        .chat-message {
+            margin-bottom: 16px;
+            animation: slideUp 0.4s ease;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-message.user {
+            flex-direction: row-reverse;
+        }
+
+        .chat-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            flex-shrink: 0;
+        }
+
+        .chat-message.user .chat-avatar {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+            color: #0a0a2e;
+        }
+
+        .chat-message.system .chat-avatar {
+            background: rgba(33, 150, 243, 0.2);
+            color: var(--info);
+        }
+
+        .chat-bubble {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .chat-message.user .chat-bubble {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.2));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.system .chat-bubble {
+            background: rgba(20, 20, 60, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-input-area {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-color);
+            background: rgba(10, 10, 46, 0.5);
+        }
+
+        .quick-questions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-gold) transparent;
+        }
+
+        .quick-questions::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .quick-questions::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 2px;
+        }
+
+        .quick-question {
+            padding: 6px 14px;
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            color: var(--accent-gold);
+            font-size: 0.78em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .quick-question:hover {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: var(--accent-gold);
+            transform: translateY(-1px);
+        }
+
+        .chat-input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            background: rgba(10, 10, 46, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 25px;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.15);
+        }
+
+        .chat-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .chat-send-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+            border: none;
+            color: #0a0a2e;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: var(--glow-gold-strong);
+        }
+
+        /* LOADING OVERLAY */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 46, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255, 215, 0, 0.2);
+            border-top-color: var(--accent-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2em;
+            color: var(--accent-gold);
+            animation: pulse 2s infinite;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 0.95em;
+        }
+
+        /* HOUSE TABLE */
+        .house-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .house-item {
+            padding: 14px;
+            background: rgba(10, 10, 46, 0.5);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .house-number {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.85em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .house-sign {
+            font-weight: 500;
+            color: var(--accent-gold);
+            font-size: 0.9em;
+        }
+
+        .house-planet {
+            font-size: 0.8em;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ASCENDANT INFO */
+        .ascendant-info {
+            padding: 16px;
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .ascendant-label {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ascendant-value {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin: 5px 0;
+        }
+
+        .ascendant-details {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin: 20px 0 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .tabs {
+                gap: 2px;
+            }
+
+            .tab {
+                padding: 8px 12px;
+                font-size: 0.85em;
+            }
+
+            .chat-messages {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px 10px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .preset-buttons {
+                justify-content: center;
+            }
+
+            .chat-bubble {
+                max-width: 85%;
+            }
+
+            .muhurat-score {
+                font-size: 3em;
+            }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 215, 0, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 215, 0, 0.5);
+        }
+
+        /* GREETING */
+        .chat-greeting {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+
+        .chat-greeting .om {
+            font-size: 2em;
+            color: var(--accent-gold);
+            opacity: 0.5;
+            margin-bottom: 10px;
+        }
+
+        .chat-greeting p {
+            font-size: 0.85em;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Consulting the Celestial Bodies...</div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="om-symbol">🕉</div>
+            <h1>Vedic Astrology - Jyotish Shastra</h1>
+            <p class="subtitle">Based on BPHS, Saravali, Phaladeepika, Surya Siddhanta</p>
+            <div class="stars-decorative">✦ ✦ ✦ ✦ ✦</div>
+        </header>
+
+        <div class="main-content">
+            <aside class="left-panel">
+                <div class="card">
+                    <div class="card-title">
+                        <span class="icon">natal-chart</span>
+                        Birth Details
+                    </div>
+
+                    <div class="preset-buttons">
+                        <button class="btn-chip" onclick="setPreset('Delhi', 28.6139, 77.2090)">Delhi</button>
+                        <button class="btn-chip" onclick="setPreset('Mumbai', 19.0760, 72.8777)">Mumbai</button>
+                        <button class="btn-chip" onclick="setPreset('Kolkata', 22.5726, 88.3639)">Kolkata</button>
+                        <button class="btn-chip" onclick="setPreset('Chennai', 13.0827, 80.2707)">Chennai</button>
+                    </div>
+
+                    <form id="chartForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tob">Time of Birth</label>
+                            <input type="time" id="tob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="placeName">Place Name</label>
+                            <input type="text" id="placeName" placeholder="e.g. Delhi, India" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="latitude">Latitude</label>
+                                <input type="number" id="latitude" step="0.0001" value="28.6139" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="longitude">Longitude</label>
+                                <input type="number" id="longitude" step="0.0001" value="77.2090" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="generateBtn">
+                            <span class="spinner"></span>
+                            <span class="btn-text">✨ Generate Chart</span>
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+            <main class="right-panel">
+                <div class="card">
+                    <div class="tabs" id="tabsBar">
+                        <button class="tab active" data-tab="chart">Chart</button>
+                        <button class="tab" data-tab="profile">Profile</button>
+                        <button class="tab" data-tab="dasha">Dasha</button>
+                        <button class="tab" data-tab="yogas">Yogas</button>
+                        <button class="tab" data-tab="doshas">Doshas</button>
+                        <button class="tab" data-tab="predictions">Predictions</button>
+                        <button class="tab" data-tab="muhurat">Muhurat</button>
+                        <button class="tab" data-tab="remedies">Remedies</button>
+                        <button class="tab" data-tab="overview">Overview</button>
+                        <button class="tab" data-tab="family">Family</button>
+                    </div>
+
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab-chart">
+                            <div class="empty-state" id="chartEmpty">
+                                <div class="icon">🌟</div>
+                                <p>Generate your birth chart to see your cosmic blueprint</p>
+                            </div>
+                            <div id="chartResult" style="display:none;"></div>
+                        </div>
+
+                        <div class="tab-pane" id="tab-profile">
+                            <div class="empty-state" id="profileEmpty">
+                                <div class="icon">📋</div>
+                                <p>Generate your chart first to see your comprehensive profile</p>
+                            </div>
+                            <div id="profileResult" style="display:none;"></div>
+                        </div>
+
+                        <div class="tab-pane" id="tab-dasha">
+                            <div class="empty-state" id="dashaEmpty">
+                                <div class="icon">⏳</div>
+                                <p>Generate your chart first to see Dasha periods</p>
+                            </div>
+                            <div id="dashaResult" style="display:none;"></div>
+                        </div>
+
+                        <div class="tab-pane" id="tab-yogas">
+                            <div class="empty-state" id="yogasEmpty">
+                                <div class="icon">🔮</div>
+                                <p>Generate your chart first to detect Yogas</p>
+                            </div>
+                            <div id="yogasResult" style="display:none;"></div>
+                        </div>
+
+                        <div class="tab-pane" id="tab-doshas">
+                            <div class="empty-state" id="doshasEmpty">
+                                <div class="icon">⚠</div>
+                                <p>Generate your chart first to check Doshas</p>
+                            </div>
+                            <div id="doshasResult" style="display:none;"></div>
+                        </div>
+
+                        <div class="tab-pane" id="tab-predictions">
+                            <div class="empty-state" id="predictionsEmpty">
+                                <div class="icon">🔮</div>
+                                <p>Generate your chart first to see Predictions</p>
+                            </div>
+                            <div id="predictionsResult" style="display:none;"></div>
+                        </div>
+
+                        <div class="tab-pane" id="tab-muhurat">
+                            <div class="empty-state" id="muhuratEmpty">
+                                <div class="icon">🕰</div>
+                                <p>Generate your chart first to check Muhurat</p>
+                            </div>
+                            <div id="muhuratResult" style="display:none;"></div>
+                        </div>
+
+                        <div class="tab-pane" id="tab-remedies">
+                            <div class="empty-state" id="remediesEmpty">
+                                <div class="icon">🙏</div>
+                                <p>Generate your chart first to see Remedies</p>
+                            </div>
+                            <div id="remediesResult" style="display:none;"></div>
+                        </div>
+
+                        <div class="tab-pane" id="tab-overview">
+                            <div class="empty-state" id="overviewEmpty">
+                                <div class="icon">🔮</div>
+                                <p>Generate your chart first to see Life Overview</p>
+                            </div>
+                            <div id="overviewResult" style="display:none;"></div>
+                        </div>
+
+                        <div class="tab-pane" id="tab-family">
+                            <div id="familyForm">
+                                <div class="section"><div class="section-title">Family Compatibility & Analysis (Kutumba Jataka)</div>
+                                <div class="card">
+                                <p style="color:#B0B0B0;font-size:0.9em;margin-bottom:16px;">Enter birth details for Primary Person, Spouse, and Children to get comprehensive family compatibility analysis, business recommendations, property guidance, and remedies.</p>
+
+                                <div style="margin-bottom:16px;padding:12px;background:rgba(33,150,243,0.08);border:1px solid rgba(33,150,243,0.2);border-radius:6px;">
+                                    <div style="font-weight:600;color:#2196F3;margin-bottom:10px;">Primary Person</div>
+                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Name</label><input type="text" id="fp-name" value="Primary Person" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Birth Date</label><input type="date" id="fp-date" value="1990-01-15" required style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Birth Time (HH:MM)</label><input type="time" id="fp-time" value="10:30" required style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Birth Place</label><input type="text" id="fp-place" value="New Delhi" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Latitude</label><input type="number" id="fp-lat" step="0.0001" value="28.6139" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Longitude</label><input type="number" id="fp-lon" step="0.0001" value="77.2090" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                    </div>
+                                </div>
+
+                                <div style="margin-bottom:16px;padding:12px;background:rgba(233,30,99,0.08);border:1px solid rgba(233,30,99,0.2);border-radius:6px;">
+                                    <div style="font-weight:600;color:#E91E63;margin-bottom:10px;">Spouse</div>
+                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Name</label><input type="text" id="fs-name" value="Spouse" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Birth Date</label><input type="date" id="fs-date" value="1992-05-20" required style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Birth Time (HH:MM)</label><input type="time" id="fs-time" value="14:00" required style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Birth Place</label><input type="text" id="fs-place" value="Mumbai" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Latitude</label><input type="number" id="fs-lat" step="0.0001" value="19.0760" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                        <div><label style="color:#B0B0B0;font-size:0.85em;">Longitude</label><input type="number" id="fs-lon" step="0.0001" value="72.8777" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                    </div>
+                                </div>
+
+                                <div id="childrenContainer">
+                                    <div class="child-entry" style="margin-bottom:16px;padding:12px;background:rgba(0,188,212,0.08);border:1px solid rgba(0,188,212,0.2);border-radius:6px;">
+                                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                                            <div style="font-weight:600;color:#00BCD4;">Child 1</div>
+                                            <button onclick="removeChild(this)" style="padding:2px 8px;background:rgba(244,67,54,0.2);border:1px solid rgba(244,67,54,0.4);border-radius:4px;color:#f44336;cursor:pointer;font-size:0.8em;">Remove</button>
+                                        </div>
+                                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                                            <div><label style="color:#B0B0B0;font-size:0.85em;">Name</label><input type="text" class="child-name" value="Child 1" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                            <div><label style="color:#B0B0B0;font-size:0.85em;">Birth Date</label><input type="date" class="child-date" value="2018-03-15" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                            <div><label style="color:#B0B0B0;font-size:0.85em;">Birth Time</label><input type="time" class="child-time" value="08:00" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                            <div><label style="color:#B0B0B0;font-size:0.85em;">Birth Place</label><input type="text" class="child-place" value="New Delhi" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                            <div><label style="color:#B0B0B0;font-size:0.85em;">Latitude</label><input type="number" class="child-lat" step="0.0001" value="28.6139" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                            <div><label style="color:#B0B0B0;font-size:0.85em;">Longitude</label><input type="number" class="child-lon" step="0.0001" value="77.2090" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div style="display:flex;gap:10px;margin-top:12px;">
+                                    <button onclick="addChild()" style="padding:8px 16px;background:rgba(0,188,212,0.2);border:1px solid rgba(0,188,212,0.4);border-radius:4px;color:#00BCD4;cursor:pointer;">+ Add Child</button>
+                                    <button onclick="runFamilyAnalysis()" id="familyAnalyzeBtn" style="padding:8px 20px;background:var(--accent-gold);border:none;border-radius:4px;color:#000;font-weight:600;cursor:pointer;">Analyze Family</button>
+                                </div>
+                                </div></div>
+                            </div>
+
+                            <div id="familyResult" style="display:none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <section class="chat-section">
+            <div class="chat-card">
+                <div class="chat-header">
+                    <div class="chat-header-icon">🔮</div>
+                    <div class="chat-header-text">
+                        <h3>Astrologer AI</h3>
+                        <p id="aiStatusText">Ask questions about your horoscope</p>
+                    </div>
+                    <button onclick="toggleSettings()" style="background:none;border:none;color:#888;cursor:pointer;font-size:18px;margin-left:auto;" title="Settings">⚙</button>
+                </div>
+
+                <div id="settingsPanel" style="display:none;padding:12px 16px;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.08);">
+                    <div style="font-size:13px;color:#888;margin-bottom:10px;">
+                        Connect a free AI for smart astrologer answers. Choose one:
+                    </div>
+
+                    <div style="margin-bottom:10px;">
+                        <div style="font-size:12px;color:#6ee7b7;margin-bottom:4px;">Groq (recommended — fast, free, no billing)</div>
+                        <div style="display:flex;gap:8px;">
+                            <input type="password" id="groqKeyInput" placeholder="Paste Groq API key (console.groq.com)"
+                                style="flex:1;padding:8px 12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#e0d4ff;font-size:13px;">
+                            <button onclick="saveGroqKey()" style="padding:8px 14px;background:#7c6bff;border:none;border-radius:6px;color:white;cursor:pointer;font-size:13px;">Save</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:8px;">
+                        <div style="font-size:12px;color:#fbbf24;margin-bottom:4px;">Google Gemini (free tier, may need billing setup)</div>
+                        <div style="display:flex;gap:8px;">
+                            <input type="password" id="geminiKeyInput" placeholder="Paste Gemini API key (aistudio.google.com)"
+                                style="flex:1;padding:8px 12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#e0d4ff;font-size:13px;">
+                            <button onclick="saveGeminiKey()" style="padding:8px 14px;background:#7c6bff;border:none;border-radius:6px;color:white;cursor:pointer;font-size:13px;">Save</button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;gap:8px;margin-bottom:6px;">
+                        <button onclick="clearAllKeys()" style="padding:6px 12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#aaa;cursor:pointer;font-size:12px;">Clear All Keys</button>
+                    </div>
+                    <div id="apiKeyStatus" style="font-size:12px;color:#6ee7b7;"></div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-greeting">
+                        <div class="om">🕉</div>
+                        <p>Welcome, seeker of cosmic wisdom.<br>Generate your chart first, then ask me anything about your destiny.</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="quick-questions">
+                        <button class="quick-question" onclick="askQuickQuestion('When will I get married?')">Marriage timing?</button>
+                        <button class="quick-question" onclick="askQuickQuestion('Career prospects?')">Career prospects?</button>
+                        <button class="quick-question" onclick="askQuickQuestion('Is there Mangal Dosha?')">Mangal Dosha?</button>
+                        <button class="quick-question" onclick="askQuickQuestion('Best time for investment?')">Investment timing?</button>
+                        <button class="quick-question" onclick="askQuickQuestion('What gemstone should I wear?')">Gemstone advice?</button>
+                        <button class="quick-question" onclick="askQuickQuestion('Current dasha period?')">Current Dasha?</button>
+                        <button class="quick-question" onclick="askQuickQuestion('Is Saturday auspicious?')">Saturday auspicious?</button>
+                        <button class="quick-question" onclick="askQuickQuestion('Health outlook?')">Health outlook?</button>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Ask anything about your horoscope..." onkeypress="if(event.key==='Enter')sendMessage()">
+                        <button class="chat-send-btn" onclick="sendMessage()" title="Send">➤</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let chartGenerated = false;
+        let currentTab = 'chart';
+
+        const planetColors = {
+            'Sun': '#FF8C00',
+            'Moon': '#C0C0C0',
+            'Mars': '#DC143C',
+            'Mercury': '#228B22',
+            'Jupiter': '#FFD700',
+            'Venus': '#FF69B4',
+            'Saturn': '#4169E1',
+            'Rahu': '#8B008B',
+            'Ketu': '#808080'
+        };
+
+        function createStars() {
+            const container = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (2 + Math.random() * 3) + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function setPreset(city, lat, lng) {
+            document.getElementById('placeName').value = city;
+            document.getElementById('latitude').value = lat;
+            document.getElementById('longitude').value = lng;
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            generateChart();
+        }
+
+        async function generateChart() {
+            const btn = document.getElementById('generateBtn');
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            const dob = document.getElementById('dob').value;
+            const tob = document.getElementById('tob').value || '12:00';
+            const formData = {
+                birth_datetime: dob + 'T' + tob,
+                place_name: document.getElementById('placeName').value,
+                latitude: parseFloat(document.getElementById('latitude').value),
+                longitude: parseFloat(document.getElementById('longitude').value)
+            };
+
+            // Save to localStorage for persistence
+            localStorage.setItem('vedic_birth_details', JSON.stringify({
+                dob: dob,
+                tob: tob,
+                placeName: document.getElementById('placeName').value,
+                latitude: document.getElementById('latitude').value,
+                longitude: document.getElementById('longitude').value
+            }));
+
+            try {
+                const res = await fetch('/api/generate-chart', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!res.ok) throw new Error('Failed to generate chart');
+
+                const data = await res.json();
+                chartGenerated = true;
+                displayChart(data);
+                showNotification('Chart generated successfully!', 'success');
+                fetchTabData('profile', '/api/profile');
+            } catch (err) {
+                showNotification('Error generating chart: ' + err.message, 'error');
+            } finally {
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        }
+
+        function loadTab(tabName) {
+            if (!chartGenerated && tabName !== 'family') return;
+
+            if (currentTab === 'family') saveFamilyForm();
+
+            currentTab = tabName;
+
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add('active');
+
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            if (tabName === 'family') restoreFamilyForm();
+
+            const endpoints = {
+                'dasha': '/api/dasha',
+                'yogas': '/api/yogas',
+                'doshas': '/api/doshas',
+                'predictions': '/api/predictions',
+                'muhurat': '/api/muhurat',
+                'remedies': '/api/remedies',
+                'profile': '/api/profile',
+                'overview': '/api/overview',
+            };
+
+            if (endpoints[tabName]) {
+                fetchTabData(tabName, endpoints[tabName]);
+            }
+        }
+
+        async function fetchTabData(tabName, endpoint) {
+            const resultEl = document.getElementById(`${tabName}Result`);
+            const emptyEl = document.getElementById(`${tabName}Empty`);
+
+            try {
+                const res = await fetch(endpoint, { method: 'POST' });
+                if (!res.ok) throw new Error('Failed to fetch data');
+
+                const data = await res.json();
+
+                emptyEl.style.display = 'none';
+                resultEl.style.display = 'block';
+
+                switch (tabName) {
+                    case 'dasha': displayDasha(data); break;
+                    case 'yogas': displayYogas(data); break;
+                    case 'doshas': displayDoshas(data); break;
+                    case 'predictions': displayPredictions(data); break;
+                    case 'muhurat': displayMuhurat(data); break;
+                    case 'remedies': displayRemedies(data); break;
+                    case 'profile': displayProfile(data); break;
+                    case 'overview': displayOverview(data); break;
+                }
+            } catch (err) {
+                resultEl.innerHTML = `<div class="empty-state"><div class="icon">⚠</div><p>Error loading data: ${err.message}</p></div>`;
+                resultEl.style.display = 'block';
+                emptyEl.style.display = 'none';
+            }
+        }
+
+        function verdictBadge(v, vh) {
+            if (!v) return '';
+            const colors = { beneficial: '#4CAF50', good: '#4CAF50', excellent: '#4CAF50', challenging: '#f44336', bad: '#f44336', difficult: '#f44336', moderate: '#FF9800', mixed: '#FF9800', neutral: '#9E9E9E', mild: '#9E9E9E' };
+            const c = colors[v] || '#9E9E9E';
+            const label = v.charAt(0).toUpperCase() + v.slice(1);
+            const sanskrit = vh || '';
+            return `<span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:0.75em;background:${c}22;color:${c};border:1px solid ${c}44;margin-left:6px;">${label}${sanskrit ? ' (' + sanskrit + ')' : ''}</span>`;
+        }
+
+        function refBlock(ref) {
+            if (!ref) return '';
+            return `<div style="margin-top:6px;font-size:0.78em;color:#B0B0B0;padding:4px 8px;background:rgba(255,215,0,0.05);border-left:2px solid rgba(255,215,0,0.3);border-radius:3px;">${ref}</div>`;
+        }
+
+        function displayChart(data) {
+            document.getElementById('chartEmpty').style.display = 'none';
+            const container = document.getElementById('chartResult');
+            container.style.display = 'block';
+            let html = '';
+
+            if (data.rasi || data.nakshatra) {
+                html += `
+                    <div class="ascendant-info" style="background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(147,112,219,0.15)); border: 1px solid rgba(255,215,0,0.3);">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%;">
+                            <div>
+                                <div class="ascendant-label">Rasi (Moon Sign)</div>
+                                <div class="ascendant-value" style="color: #FFD700; font-size: 1.5em;">${data.rasi?.sign || 'N/A'} <span style="font-size:0.7em;color:#B0B0B0;">(${data.rasi?.sign_sanskrit || ''})</span></div>
+                                <div class="ascendant-details">Lord: ${data.rasi?.lord || 'N/A'} <span style="color:#B0B0B0;">(${data.rasi?.lord_sanskrit || ''})</span></div>
+                                ${data.rasi?.interpretation ? '<div style="font-size:0.85em;color:#C0C0C0;margin-top:4px;">' + data.rasi.interpretation + '</div>' : ''}
+                                ${data.rasi?.prediction ? '<div style="font-size:0.85em;color:#FFD700;margin-top:4px;padding:4px 8px;background:rgba(255,215,0,0.08);border-left:2px solid #FFD700;">' + data.rasi.prediction + '</div>' : ''}
+                                ${refBlock(data.rasi?.reference)}
+                            </div>
+                            <div>
+                                <div class="ascendant-label">Nakshatra (Birth Star)</div>
+                                <div class="ascendant-value" style="color: #9370DB; font-size: 1.5em;">${data.nakshatra?.moon_nakshatra || 'N/A'} <span style="font-size:0.7em;color:#B0B0B0;">(${data.nakshatra?.moon_nakshatra_sanskrit || ''})</span></div>
+                                <div class="ascendant-details">Pada: ${data.nakshatra?.moon_pada || 'N/A'} | Lord: ${data.nakshatra?.moon_nakshatra_lord || 'N/A'} <span style="color:#B0B0B0;">(${data.nakshatra?.moon_nakshatra_lord_sanskrit || ''})</span></div>
+                                ${data.nakshatra?.interpretation ? '<div style="font-size:0.85em;color:#C0C0C0;margin-top:4px;">' + data.nakshatra.interpretation + '</div>' : ''}
+                                ${data.nakshatra?.prediction ? '<div style="font-size:0.85em;color:#9370DB;margin-top:4px;padding:4px 8px;background:rgba(147,112,219,0.08);border-left:2px solid #9370DB;">' + data.nakshatra.prediction + '</div>' : ''}
+                                ${refBlock(data.nakshatra?.reference)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (data.ascendant) {
+                html += `
+                    <div class="ascendant-info">
+                        <div class="ascendant-label">Ascendant (Lagna)</div>
+                        <div class="ascendant-value">${data.ascendant.sign || data.ascendant} <span style="font-size:0.7em;color:#B0B0B0;">(${data.ascendant.sign_sanskrit || ''})</span></div>
+                        <div class="ascendant-details">${data.ascendant.degree || ''}${data.ascendant.nakshatra ? ' | Nakshatra: ' + data.ascendant.nakshatra + ' (' + (data.ascendant.nakshatra_sanskrit || '') + ')' : ''}</div>
+                        ${data.ascendant.interpretation ? '<div style="font-size:0.85em;color:#C0C0C0;margin-top:4px;">' + data.ascendant.interpretation + '</div>' : ''}
+                        ${data.ascendant.prediction ? '<div style="font-size:0.85em;color:#FFD700;margin-top:4px;padding:4px 8px;background:rgba(255,215,0,0.08);border-left:2px solid #FFD700;">' + data.ascendant.prediction + '</div>' : ''}
+                        ${refBlock(data.ascendant.reference)}
+                    </div>
+                `;
+            }
+
+            if (data.planetary_positions || data.planets) {
+                const planets = data.planetary_positions || data.planets;
+                html += '<div class="section-title">Planetary Positions (Graha Sthiti)</div>';
+                html += '<table class="chart-table"><thead><tr><th>Planet (Graha)</th><th>Sign (Rashi)</th><th>House</th><th>Nakshatra</th><th>Verdict</th></tr></thead><tbody>';
+                const planetList = Array.isArray(planets) ? planets : Object.entries(planets).map(([name, info]) => ({ planet: name, ...info }));
+                planetList.forEach(p => {
+                    const name = p.planet || p.name;
+                    const color = planetColors[name] || '#e0e0e0';
+                    const interp = p.interpretation || {};
+                    html += `
+                        <tr>
+                            <td><span class="planet-badge"><span class="planet-dot" style="background:${color}"></span>${name} <span style="font-size:0.8em;color:#B0B0B0;">(${p.planet_sanskrit || ''})</span></span></td>
+                            <td>${p.sign || '-'} <span style="font-size:0.8em;color:#B0B0B0;">(${p.sign_sanskrit || ''})</span>${p.retrograde ? ' <span style="color:#f44336;font-size:0.8em;">(R)</span>' : ''}</td>
+                            <td>${p.house_text || p.house || '-'}</td>
+                            <td>${p.nakshatra || '-'} <span style="font-size:0.8em;color:#B0B0B0;">(${p.nakshatra_sanskrit || ''})</span></td>
+                            <td>${verdictBadge(interp.verdict, interp.verdict_sanskrit)}</td>
+                        </tr>
+                        ${interp.text ? '<tr><td colspan="5" style="font-size:0.82em;color:#B0B0B0;padding:2px 12px 8px;border-top:none;background:rgba(255,255,255,0.02);">' + interp.text + (interp.reference ? ' 📖 ' + interp.reference : '') + '</td></tr>' : ''}
+                    `;
+                });
+                html += '</tbody></table>';
+            }
+
+            if (data.houses) {
+                html += '<div class="section-title">House Positions (Bhav Sthiti)</div>';
+                html += '<div class="house-grid">';
+                const houses = Array.isArray(data.houses) ? data.houses : Object.entries(data.houses);
+                houses.forEach(h => {
+                    const num = h.house_num || h.number || h[0];
+                    const sign = h.sign || h[1];
+                    const planets_here = h.planets_in_house || [];
+                    const verdict = h.verdict || '';
+                    const verdict_hi = h.verdict_sanskrit || '';
+                    const vBadge = verdictBadge(verdict, verdict_hi);
+                    html += `
+                        <div class="house-item" style="border-top:2px solid ${verdict === 'beneficial' ? '#4CAF50' : verdict === 'challenging' ? '#f44336' : '#666'}">
+                            <div class="house-number">House ${num} <span style="font-size:0.8em;color:#B0B0B0;">(${sign || ''})</span></div>
+                            ${planets_here.length > 0 ? `<div class="house-planet" style="font-size:0.8em;">${planets_here.join(', ')}</div>` : ''}
+                            ${vBadge}
+                            ${h.meaning ? `<div style="font-size:0.75em;color:#B0B0B0;margin-top:2px;">${h.meaning}</div>` : ''}
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+
+            if (data.conjunctions && data.conjunctions.length > 0) {
+                html += '<div class="section-title">Conjunctions (Yoga)</div>';
+                data.conjunctions.forEach(c => {
+                    const pair = (c.planet1 || '') + ' ' + (c.planet1_sanskrit || '') + ' + ' + (c.planet2 || '') + ' ' + (c.planet2_sanskrit || '');
+                    const vBadge = verdictBadge(c.verdict, c.verdict_sanskrit);
+                    html += `<div class="dasha-item"><div class="dasha-planets">${pair} ${vBadge}</div><div class="dasha-period">Strength: ${c.strength || '-'}</div>${c.text ? '<div style="font-size:0.85em;color:#B0B0B0;">' + c.text + '</div>' : ''}${c.prediction ? '<div style="font-size:0.85em;color:#FFD700;margin-top:4px;padding:3px 8px;background:rgba(255,215,0,0.06);border-left:2px solid #FFD700;">' + c.prediction + '</div>' : ''}${refBlock(c.reference)}</div>`;
+                });
+            }
+
+            if (data.oppositions && data.oppositions.length > 0) {
+                html += '<div class="section-title">Oppositions (Drishti)</div>';
+                data.oppositions.forEach(c => {
+                    const pair = c.planet1 && c.planet2 ? c.planet1 + ' vs ' + c.planet2 : (c.planets || c);
+                    const strength = c.strength ? ' (Strength: ' + c.strength + ')' : '';
+                    html += `<div class="dasha-item"><div class="dasha-planets">${pair}${strength}</div></div>`;
+                });
+            }
+
+            if (data.classical_references) {
+                html += '<div class="section-title">Classical Text References (Shastra)</div>';
+                html += '<div style="font-size: 0.85em; opacity: 0.8;">';
+                for (const [key, text] of Object.entries(data.classical_references)) {
+                    html += `<div style="margin-bottom: 6px; padding: 6px 10px; background: rgba(255,255,255,0.03); border-radius: 4px; border-left: 2px solid rgba(255,215,0,0.4);">📖 ${text}</div>`;
+                }
+                html += '</div>';
+            }
+
+            if (data.graha_sthiti) {
+                var gs = data.graha_sthiti;
+                html += '<div class="section-title">Planetary Strength (Graha Bala)</div>';
+                if (gs.planetary_summary) {
+                    html += '<div style="margin-bottom:10px;padding:6px 10px;background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.2);border-radius:4px;font-size:0.85em;color:#D0D0D0;">' + gs.planetary_summary + '</div>';
+                }
+                if (gs.strong_planets && gs.strong_planets.length > 0) {
+                    html += '<div style="margin-bottom:8px;font-size:0.85em;"><span style="color:#4CAF50;font-weight:600;">Strong:</span> <span style="color:#D0D0D0;">' + gs.strong_planets.join(', ') + '</span></div>';
+                }
+                if (gs.weak_planets && gs.weak_planets.length > 0) {
+                    html += '<div style="margin-bottom:8px;font-size:0.85em;"><span style="color:#f44336;font-weight:600;">Weak:</span> <span style="color:#D0D0D0;">' + gs.weak_planets.join(', ') + '</span></div>';
+                }
+                if (gs.planets) {
+                    html += '<div class="grid" style="margin-bottom:10px;">';
+                    gs.planets.forEach(function(p) {
+                        var sColor = p.strength === 'Exalted' ? '#4CAF50' : p.strength === 'Debilitated' ? '#f44336' : p.strength === 'Own Sign' ? '#2196F3' : p.strength === 'Retrograde' ? '#FF9800' : '#B0B0B0';
+                        html += '<div class="grid-item" style="border-left:3px solid ' + sColor + ';"><div style="display:flex;justify-content:space-between;"><span style="font-weight:600;color:#D0D0D0;">' + (p.planet || '') + ' <span style="color:#808080;font-size:0.85em;">(' + (p.planet_sanskrit || '') + ')</span></span><span style="color:' + sColor + ';font-size:0.8em;font-weight:600;">' + (p.strength || '') + '</span></div><div style="font-size:0.8em;color:#808080;margin-top:3px;">' + (p.sign || '') + ' | House ' + (p.house || '') + ' | ' + (p.degree || '') + (p.retrograde ? ' (R)' : '') + '</div></div>';
+                    });
+                    html += '</div>';
+                }
+                html += refBlock(gs.reference);
+            }
+
+            if (data.bhava_sthithulu && data.bhava_sthithulu.length > 0) {
+                html += '<div class="section-title">House Analysis (Bhava Bala)</div>';
+                if (data.bhava_summary) {
+                    html += '<div style="margin-bottom:10px;padding:6px 10px;background:rgba(33,150,243,0.08);border:1px solid rgba(33,150,243,0.2);border-radius:4px;font-size:0.85em;color:#D0D0D0;">' + data.bhava_summary + '</div>';
+                }
+                html += '<div class="grid">';
+                data.bhava_sthithulu.forEach(function(b) {
+                    var eColor = b.effect === 'Positive' ? '#4CAF50' : b.effect === 'Challenging' ? '#f44336' : '#FF9800';
+                    html += '<div class="grid-item" style="border-left:3px solid ' + eColor + ';"><div style="display:flex;justify-content:space-between;"><span style="font-weight:600;color:#D0D0D0;">House ' + b.house_num + ' <span style="color:#808080;font-size:0.85em;">(' + (b.name || '') + ')</span></span><span style="color:' + eColor + ';font-size:0.8em;font-weight:600;">' + (b.effect || '') + '</span></div><div style="font-size:0.8em;color:#808080;margin-top:3px;">' + (b.sign || '') + ' | Lord: ' + (b.lord || '') + '</div>' + (b.planets_in_house && b.planets_in_house.length > 0 ? '<div style="font-size:0.78em;color:#9370DB;margin-top:2px;">' + b.planets_in_house.join(', ') + '</div>' : '') + '</div>';
+                });
+                html += '</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function displayDasha(data) {
+            const container = document.getElementById('dashaResult');
+            let html = '';
+
+            if (data.current_dasha) {
+                const cd = data.current_dasha;
+                const mdColor = '#FFD700';
+                html += `
+                    <div class="ascendant-info" style="border-left:3px solid ${mdColor};">
+                        <div class="ascendant-label">Current Period (Vartaman Dasha)</div>
+                        <div class="ascendant-value" style="color:${mdColor};">${cd.mahadasha || ''} <span style="font-size:0.7em;color:#B0B0B0;">(${cd.mahadasha_sanskrit || ''})</span></div>
+                        <div class="ascendant-details">${cd.start_date || ''} to ${cd.end_date || ''}</div>
+                        ${cd.meaning ? '<div style="font-size:0.88em;color:#C0C0C0;margin-top:4px;">' + cd.meaning + '</div>' : ''}
+                        ${cd.nature ? '<div style="font-size:0.82em;color:#9E9E9E;margin-top:2px;">Nature: ' + cd.nature + '</div>' : ''}
+                        ${cd.effects && cd.effects.length > 0 ? '<ul style="font-size:0.85em;color:#B0B0B0;margin:4px 0;padding-left:16px;">' + cd.effects.map(e => '<li>' + e + '</li>').join('') + '</ul>' : ''}
+                        ${cd.analysis ? '<div style="font-size:0.85em;color:#C0C0C0;margin-top:6px;padding:6px;background:rgba(255,215,0,0.05);border-radius:4px;">' + cd.analysis + '</div>' : ''}
+                        ${refBlock(cd.reference)}
+                        ${cd.antardasha ? `
+                            <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
+                                <div class="ascendant-label">Sub-Period (Antardasha)</div>
+                                <div style="font-size:1.1em;font-weight:600;color:var(--accent-purple);">${cd.antardasha} <span style="font-size:0.7em;color:#B0B0B0;">(${cd.antardasha_sanskrit || ''})</span></div>
+                                <div style="font-size:0.85em;color:#9E9E9E;">${cd.ad_start || ''} to ${cd.ad_end || ''}</div>
+                                ${cd.ad_meaning ? '<div style="font-size:0.85em;color:#C0C0C0;margin-top:2px;">' + cd.ad_meaning + '</div>' : ''}
+                                ${cd.ad_effects && cd.ad_effects.length > 0 ? '<ul style="font-size:0.82em;color:#B0B0B0;margin:2px 0;padding-left:16px;">' + cd.ad_effects.map(e => '<li>' + e + '</li>').join('') + '</ul>' : ''}
+                                ${cd.ad_analysis ? '<div style="font-size:0.82em;color:#C0C0C0;margin-top:4px;padding:4px 8px;background:rgba(147,112,219,0.05);border-radius:4px;">' + cd.ad_analysis + '</div>' : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            if (data.mahadashas && Array.isArray(data.mahadashas)) {
+                data.mahadashas.forEach(md => {
+                    const isCurrent = md.is_current;
+                    const color = planetColors[md.planet] || '#e0e0e0';
+                    html += `
+                        <div class="dasha-item ${isCurrent ? 'current' : ''}" style="border-left:3px solid ${isCurrent ? '#FFD700' : color + '44'};${isCurrent ? 'background:rgba(255,215,0,0.05);' : ''}">
+                            <div class="dasha-header">
+                                <div class="dasha-planets"><span style="color:${color};font-weight:600;">${md.planet || ''}</span> <span style="font-size:0.8em;color:#B0B0B0;">(${md.planet_sanskrit || ''})</span> ${isCurrent ? '<span style="color:#FFD700;font-size:0.8em;">[CURRENT]</span>' : ''}</div>
+                                <div class="dasha-date">${md.start_date || ''} — ${md.end_date || ''}</div>
+                            </div>
+                            <div class="dasha-period">${md.years || ''} years</div>
+                            ${md.meaning ? '<div style="font-size:0.85em;color:#B0B0B0;margin-top:4px;">' + md.meaning + '</div>' : ''}
+                            ${md.nature ? '<div style="font-size:0.78em;color:#9E9E9E;">Nature: ' + md.nature + '</div>' : ''}
+                    `;
+                    if (md.antardashas && isCurrent) {
+                        html += '<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,215,0,0.2);">';
+                        md.antardashas.forEach(ad => {
+                            const adColor = planetColors[ad.planet] || '#e0e0e0';
+                            const adCurrent = ad.is_current;
+                            html += `<div class="dasha-item" style="margin-left:12px;border-left:2px solid ${adCurrent ? '#9370DB' : adColor + '33'};${adCurrent ? 'background:rgba(147,112,219,0.05);' : ''}"><div class="dasha-planets"><span style="color:${adColor};">${ad.planet || ''}</span> <span style="font-size:0.8em;color:#B0B0B0;">(${ad.planet_sanskrit || ''})</span> ${adCurrent ? '<span style="color:#9370DB;font-size:0.75em;">[NOW]</span>' : ''}</div><div class="dasha-date">${ad.start_date || ''} — ${ad.end_date || ''}</div>${ad.meaning ? '<div style="font-size:0.8em;color:#B0B0B0;">' + ad.meaning + '</div>' : ''}</div>`;
+                        });
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                });
+            }
+
+            if (data.dashalu) {
+                var dl = data.dashalu;
+                html += '<div class="section-title">Dasha Classification (Dasha Phalam)</div>';
+                if (dl.current) {
+                    var cl = dl.current;
+                    var clColor = cl.classification && cl.classification.indexOf('Good') >= 0 ? '#4CAF50' : cl.classification && cl.classification.indexOf('Challenging') >= 0 ? '#f44336' : '#FF9800';
+                    html += '<div class="card" style="border-left:3px solid ' + clColor + ';margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:' + clColor + ';margin-bottom:6px;">' + (cl.mahadasha || '') + ' <span style="color:#B0B0B0;">(' + (cl.mahadasha_sanskrit || '') + ')</span> — ' + (cl.classification || '') + '</div>';
+                    html += '<div style="font-size:0.85em;color:#D0D0D0;">' + (cl.start_date || '') + ' to ' + (cl.end_date || '') + '</div>';
+                    if (cl.analysis) html += '<div style="font-size:0.83em;color:#B0B0B0;margin-top:4px;">' + cl.analysis + '</div>';
+                    if (cl.antardasha) {
+                        var adClColor = cl.ad_classification && cl.ad_classification.indexOf('Good') >= 0 ? '#4CAF50' : cl.ad_classification && cl.ad_classification.indexOf('Challenging') >= 0 ? '#f44336' : '#FF9800';
+                        html += '<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.85em;">';
+                        html += '<span style="color:#9370DB;font-weight:600;">Antardasha:</span> ' + (cl.antardasha || '') + ' <span style="color:#B0B0B0;">(' + (cl.antardasha_sanskrit || '') + ')</span>';
+                        html += ' — <span style="color:' + adClColor + ';">' + (cl.ad_classification || '') + '</span>';
+                        html += '<div style="font-size:0.83em;color:#D0D0D0;">' + (cl.ad_start || '') + ' to ' + (cl.ad_end || '') + '</div>';
+                        html += '</div>';
+                    }
+                    if (cl.reasons && cl.reasons.length > 0) {
+                        html += '<div style="margin-top:6px;">';
+                        cl.reasons.forEach(function(r) {
+                            html += '<div style="padding:2px 0 2px 8px;font-size:0.8em;color:#D0D0D0;border-left:2px solid ' + clColor + ';margin-top:2px;">' + r + '</div>';
+                        });
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                }
+                if (dl.upcoming && dl.upcoming.length > 0) {
+                    html += '<div style="margin-top:8px;"><div style="font-weight:600;color:#B0B0B0;margin-bottom:6px;font-size:0.9em;">Upcoming Dashas</div>';
+                    dl.upcoming.forEach(function(u) {
+                        var uColor = u.classification && u.classification.indexOf('Good') >= 0 ? '#4CAF50' : u.classification && u.classification.indexOf('Challenging') >= 0 ? '#f44336' : '#FF9800';
+                        html += '<div style="display:flex;justify-content:space-between;padding:4px 8px;margin-bottom:3px;background:rgba(255,255,255,0.03);border-radius:4px;border-left:2px solid ' + uColor + ';font-size:0.85em;"><span style="color:#D0D0D0;">' + (u.planet || '') + ' <span style="color:#808080;">(' + (u.planet_sanskrit || '') + ')</span></span><span style="color:#808080;">' + (u.start || '') + ' — ' + (u.end || '') + '</span><span style="color:' + uColor + ';">' + (u.classification || '') + '</span></div>';
+                    });
+                    html += '</div>';
+                }
+                html += refBlock(dl.reference);
+            }
+
+            if (!html) html = '<div class="empty-state"><p>No dasha data available. Generate a chart first.</p></div>';
+            container.innerHTML = html;
+        }
+
+        function displayYogas(data) {
+            const container = document.getElementById('yogasResult');
+            const yogas = data.yogas || data;
+            let html = '';
+
+            if (Array.isArray(yogas) && yogas.length > 0) {
+                yogas.forEach(y => {
+                    const type = y.is_beneficial ? 'beneficial' : 'challenging';
+                    const strength = y.strength || 'moderate';
+                    const impact = y.impact || type;
+                    const impactHi = y.impact_sanskrit || '';
+                    const vBadge = verdictBadge(impact, impactHi);
+                    html += `
+                        <div class="yoga-card ${type}">
+                            <div class="yoga-name">${y.name || y} ${vBadge}</div>
+                            <div style="font-size:0.82em;color:#B0B0B0;margin:2px 0;">Planets: ${(y.planets || []).join(', ')} <span style="color:#9E9E9E;">(${(y.planets_sanskrit || []).join(', ')})</span></div>
+                            <div class="yoga-effect">${y.effects || y.description || ''}</div>
+                            ${refBlock(y.reference)}
+                        </div>
+                    `;
+                });
+            } else {
+                html = '<div class="empty-state"><p>No significant yogas detected</p></div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function displayDoshas(data) {
+            const container = document.getElementById('doshasResult');
+            const doshas = data.doshas || data;
+            let html = '';
+
+            if (Array.isArray(doshas) && doshas.length > 0) {
+                doshas.forEach(d => {
+                    const severity = (d.severity || 'mild').toLowerCase();
+                    const impactHi = d.impact_sanskrit || '';
+                    const vBadge = verdictBadge(d.impact || severity, impactHi);
+                    html += `
+                        <div class="dosha-card ${severity}">
+                            <div class="dosha-header">
+                                <div class="dosha-name">${d.name || d} <span style="font-size:0.7em;color:#9E9E9E;">(${d.severity_sanskrit || ''})</span></div>
+                                <span class="severity-badge severity-${severity}">${severity}</span>
+                                ${vBadge}
+                            </div>
+                            <div class="yoga-effect">${d.description || ''}</div>
+                            ${d.effects && d.effects.length > 0 ? '<div style="margin-top:4px;font-size:0.85em;color:#B0B0B0;"><strong>Effects:</strong><ul style="padding-left:16px;">' + d.effects.map(e => '<li>' + e + '</li>').join('') + '</ul></div>' : ''}
+                            ${d.remedies && d.remedies.length > 0 ? `<div class="dosha-remedy"><strong>Remedies:</strong> ${Array.isArray(d.remedies) ? d.remedies.join(', ') : d.remedies}</div>` : ''}
+                            ${refBlock(d.reference)}
+                        </div>
+                    `;
+                });
+            } else {
+                html = '<div class="empty-state"><p>No significant doshas detected</p></div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function displayPredictions(data) {
+            const container = document.getElementById('predictionsResult');
+            const predictions = data.predictions || data;
+            let html = '';
+            const categories = Array.isArray(predictions) ? { all: predictions } : predictions;
+
+            Object.entries(categories).forEach(([category, pred]) => {
+                if (!pred || typeof pred !== 'object') return;
+                const areaHi = pred.area_sanskrit || '';
+                const overallHi = pred.overall_sanskrit || '';
+                const vBadge = verdictBadge(pred.overall?.toLowerCase() || '', overallHi);
+                html += `<div class="prediction-card" style="border-left:3px solid ${pred.score > 70 ? '#4CAF50' : pred.score > 40 ? '#FF9800' : '#f44336'};">`;
+                html += `<div class="prediction-category">${category.charAt(0).toUpperCase() + category.slice(1)} <span style="font-size:0.75em;color:#B0B0B0;">(${areaHi})</span> ${vBadge}</div>`;
+
+                if (pred.overall) {
+                    html += `<div style="font-weight:600;margin-bottom:6px;">${pred.overall} <span style="font-size:0.8em;color:#B0B0B0;">(${overallHi})</span></div>`;
+                }
+
+                if (pred.score !== undefined) {
+                    const scoreColor = pred.score > 70 ? '#4CAF50' : pred.score > 40 ? '#FF9800' : '#f44336';
+                    html += `
+                        <div class="score-bar"><div class="score-fill" style="width:${pred.score}%;background:${scoreColor}"></div></div>
+                        <div style="text-align:right;font-size:0.8em;color:var(--text-muted)">${pred.score}/100</div>
+                    `;
+                }
+
+                if (pred.analysis && Array.isArray(pred.analysis)) {
+                    html += '<ul class="prediction-list">';
+                    pred.analysis.forEach(a => { html += `<li>${a}</li>`; });
+                    html += '</ul>';
+                }
+
+                if (pred.strengths && Array.isArray(pred.strengths)) {
+                    html += '<div style="margin-top:8px;font-weight:600;color:#4CAF50;">Strengths (Labh)</div><ul class="prediction-list">';
+                    pred.strengths.forEach(s => { html += `<li style="color:#4CAF50;">${s}</li>`; });
+                    html += '</ul>';
+                }
+
+                if (pred.challenges && Array.isArray(pred.challenges)) {
+                    html += '<div style="margin-top:8px;font-weight:600;color:#f44336;">Challenges (Kasht)</div><ul class="prediction-list">';
+                    pred.challenges.forEach(c => { html += `<li style="color:#f44336;">${c}</li>`; });
+                    html += '</ul>';
+                }
+
+                if (pred.timing && Array.isArray(pred.timing)) {
+                    html += '<div style="margin-top:8px;font-weight:600;color:var(--accent-purple);">Timing (Samay)</div><ul class="prediction-list">';
+                    pred.timing.forEach(t => { html += `<li style="color:var(--accent-purple);">${t}</li>`; });
+                    html += '</ul>';
+                }
+
+                if (pred.timeline && Array.isArray(pred.timeline) && pred.timeline.length > 0) {
+                    html += '<div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);"><div style="font-weight:600;color:#FFD700;margin-bottom:6px;">Timeline (Patkram)</div>';
+                    pred.timeline.forEach(t => {
+                        html += `<div style="padding:6px 10px;margin:4px 0;background:rgba(255,255,255,0.02);border-radius:4px;border-left:2px solid rgba(255,215,0,0.3);"><span style="font-weight:600;color:#FFD700;">${t.period || ''}</span> <span style="font-size:0.85em;color:#B0B0B0;">${t.planet || ''} <span style="color:#9E9E9E;">(${t.planet_sanskrit || ''})</span></span><div style="font-size:0.85em;color:#C0C0C0;margin-top:2px;">${t.event || ''}</div>${t.reference ? '<div style="font-size:0.75em;color:#9E9E9E;margin-top:2px;">📖 ' + t.reference + '</div>' : ''}</div>`;
+                    });
+                    html += '</div>';
+                }
+
+                if (pred.remedies && Array.isArray(pred.remedies)) {
+                    html += '<div style="margin-top:8px;font-weight:600;">Remedies (Upaya)</div><ul class="prediction-list">';
+                    pred.remedies.forEach(r => { html += `<li>${r}</li>`; });
+                    html += '</ul>';
+                }
+
+                if (pred.references) {
+                    html += '<div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,215,0,0.15);">';
+                    html += '<div style="font-weight:600;font-size:0.85em;color:#B0B0B0;margin-bottom:4px;">Classical References:</div>';
+                    for (const [key, text] of Object.entries(pred.references)) {
+                        html += `<div style="font-size:0.8em;color:#9E9E9E;padding:2px 0;">📖 ${text}</div>`;
+                    }
+                    html += '</div>';
+                }
+
+                if (pred.reference) {
+                    html += refBlock(pred.reference);
+                }
+
+                html += '</div>';
+            });
+
+            if (data.time_framed_predictions) {
+                var tf = data.time_framed_predictions;
+                html += '<div class="section-title">Life Timeline - Time-Framed Predictions (Kala Phalam)</div>';
+
+                var tfSections = [
+                    {key: 'career', label: 'Career & Job (Karma)', color: '#2196F3'},
+                    {key: 'marriage', label: 'Marriage & Relationships (Vivaha)', color: '#E91E63'},
+                    {key: 'children', label: 'Children & Family (Santana)', color: '#00BCD4'},
+                    {key: 'wealth', label: 'Wealth & Finances (Dhana)', color: '#FFD700'},
+                    {key: 'health', label: 'Health & Wellness (Arogya)', color: '#4CAF50'},
+                ];
+                var currentAge = tf.current_age || 0;
+
+                tfSections.forEach(function(sec) {
+                    var items = tf[sec.key];
+                    if (items && items.length > 0) {
+                        html += '<div class="card" style="margin-bottom:10px;border-left:3px solid ' + sec.color + ';">';
+                        html += '<div style="font-weight:600;color:' + sec.color + ';margin-bottom:8px;">' + sec.label + '</div>';
+                        items.forEach(function(item) {
+                            var ageMatch = (item.age_range || '').match(/(\d+)/);
+                            var itemAge = ageMatch ? parseInt(ageMatch[1]) : 0;
+                            var isHere = currentAge > 0 && itemAge > 0 && currentAge >= itemAge && currentAge < itemAge + 10;
+                            html += '<div style="padding:5px 0 5px 10px;font-size:0.85em;border-left:2px solid ' + (isHere ? '#FFD700' : sec.color) + ';margin-bottom:4px;' + (isHere ? 'background:rgba(255,215,0,0.08);' : '') + '">';
+                            html += '<span style="font-weight:600;color:#D0D0D0;">' + (item.age_range || '') + '</span>';
+                            if (isHere) html += ' <span style="color:#FFD700;font-size:0.8em;font-weight:600;">[YOU ARE HERE]</span>';
+                            html += '<div style="font-size:0.83em;color:#B0B0B0;margin-top:2px;">' + (item.event || item.detail || '') + '</div>';
+                            if (item.detail && item.event) html += '<div style="font-size:0.8em;color:#808080;">' + item.detail + '</div>';
+                            if (item.dasha_note) html += '<div style="font-size:0.78em;color:#9370DB;margin-top:1px;">' + item.dasha_note + '</div>';
+                            if (item.likelihood) html += '<div style="font-size:0.78em;color:#808080;">' + item.likelihood + '</div>';
+                            if (item.financial_level) html += '<div style="font-size:0.78em;color:#808080;">' + item.financial_level + '</div>';
+                            if (item.health_level) html += '<div style="font-size:0.78em;color:#808080;">' + item.health_level + '</div>';
+                            html += '</div>';
+                        });
+                        html += '</div>';
+                    }
+                });
+
+                if (tf.old_age && tf.old_age.length > 0) {
+                    html += '<div class="card" style="border-left:3px solid #9C27B0;">';
+                    html += '<div style="font-weight:600;color:#9C27B0;margin-bottom:6px;">Old Age & Sunset Years</div>';
+                    tf.old_age.forEach(function(o) {
+                        html += '<div style="padding:3px 0 3px 10px;font-size:0.85em;color:#D0D0D0;border-left:2px solid #9C27B0;margin-top:2px;">' + o + '</div>';
+                    });
+                    html += '</div>';
+                }
+
+                html += refBlock(tf.reference);
+            }
+
+            if (!html) html = '<div class="empty-state"><p>No predictions available</p></div>';
+            container.innerHTML = html;
+        }
+
+        function displayMuhurat(data) {
+            const container = document.getElementById('muhuratResult');
+            let html = '<div class="muhurat-result">';
+
+            if (data.date) {
+                html += `<div style="font-size:0.9em;color:var(--text-muted);margin-bottom:12px;">Date: ${data.date}</div>`;
+            }
+
+            if (data.score !== undefined) {
+                const color = data.score > 70 ? '#4CAF50' : data.score > 40 ? '#FF9800' : '#f44336';
+                html += `<div class="muhurat-score" style="color:${color}">${data.score}/100</div>`;
+            }
+
+            if (data.overall_quality) {
+                html += `<div class="muhurat-quality">${data.overall_quality} <span style="font-size:0.7em;color:#B0B0B0;">(${data.overall_quality_sanskrit || ''})</span></div>`;
+            }
+
+            if (data.factors) {
+                html += '<div style="margin:16px 0;"><div style="font-weight:600;margin-bottom:8px;">Factors (Karak):</div>';
+                for (const [key, val] of Object.entries(data.factors)) {
+                    html += `<div style="padding:4px 0;font-size:0.9em;"><span style="color:var(--text-muted);">${key.replace(/_/g, ' ')}:</span> ${val}</div>`;
+                }
+                html += '</div>';
+            }
+
+            if (data.muhurat_windows && data.muhurat_windows.length > 0) {
+                html += '<div style="font-weight:600;margin:16px 0 8px;">Auspicious Windows (Shubh Muhurat):</div><div class="muhurat-windows">';
+                data.muhurat_windows.forEach(w => {
+                    const qColor = w.quality?.toLowerCase() === 'excellent' || w.quality?.toLowerCase() === 'good' ? '#4CAF50' : '#FF9800';
+                    html += `
+                        <div class="muhurat-window" style="border-left:3px solid ${qColor};">
+                            <div class="muhurat-time">${w.start_time || ''} — ${w.end_time || ''}</div>
+                            <div class="muhurat-label">${w.quality || ''} <span style="color:#B0B0B0;">(${w.quality_sanskrit || ''})</span></div>
+                            <div style="font-size:0.82em;color:#B0B0B0;">Ruling: ${w.ruling_planet || ''} <span style="color:#9E9E9E;">(${w.ruling_planet_sanskrit || ''})</span></div>
+                            ${w.interpretation ? '<div style="font-size:0.8em;color:#C0C0C0;margin-top:2px;">' + w.interpretation + '</div>' : ''}
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+
+            if (data.notes && data.notes.length > 0) {
+                html += '<div style="margin-top:16px;"><div style="font-weight:600;margin-bottom:8px;">Notes:</div>';
+                data.notes.forEach(n => { html += `<div style="font-size:0.85em;color:var(--text-muted);padding:2px 0;">- ${n}</div>`; });
+                html += '</div>';
+            }
+
+            if (data.panchang) {
+                const p = data.panchang;
+                html += '<div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,215,0,0.2);">';
+                html += '<div style="font-weight:600;margin-bottom:10px;color:#FFD700;">Panchang (Five Limbs of Hindu Calendar)</div>';
+                html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">';
+                html += `<div style="padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:6px;border-left:3px solid #FFD700;"><div style="font-size:0.8em;color:#B0B0B0;">Tithi (Lunar Day)</div><div style="font-weight:600;">${p.tithi || 'N/A'}</div><div style="font-size:0.78em;color:#9E9E9E;">Day ${p.tithi_number || ''} of ${p.tithi_phase || ''} Paksha</div></div>`;
+                html += `<div style="padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:6px;border-left:3px solid #9370DB;"><div style="font-size:0.8em;color:#B0B0B0;">Nakshatra (Star)</div><div style="font-weight:600;">${p.nakshatra || 'N/A'}</div><div style="font-size:0.78em;color:#9E9E9E;">Pada ${p.nakshatra_pada || ''}</div></div>`;
+                html += `<div style="padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:6px;border-left:3px solid ${p.yoga_type === 'Shubha' ? '#4CAF50' : p.yoga_type === 'Ashubha' ? '#f44336' : '#FF9800'};"><div style="font-size:0.8em;color:#B0B0B0;">Yoga (${p.yoga_type || ''})</div><div style="font-weight:600;">${p.yoga || 'N/A'}</div></div>`;
+                html += `<div style="padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:6px;border-left:3px solid ${p.karana === 'Vishti' ? '#f44336' : '#FF9800'};"><div style="font-size:0.8em;color:#B0B0B0;">Karana</div><div style="font-weight:600;">${p.karana || 'N/A'}</div></div>`;
+                html += `<div style="padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:6px;border-left:3px solid #2196F3;"><div style="font-size:0.8em;color:#B0B0B0;">Vara (Day)</div><div style="font-weight:600;">${p.vara || 'N/A'}</div></div>`;
+                html += `<div style="padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:6px;border-left:3px solid #FF9800;"><div style="font-size:0.8em;color:#B0B0B0;">Sunrise / Sunset</div><div style="font-weight:600;">${p.sunrise || 'N/A'} / ${p.sunset || 'N/A'}</div></div>`;
+                html += `<div style="padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:6px;border-left:3px solid #9370DB;"><div style="font-size:0.8em;color:#B0B0B0;">Moonrise / Moonset</div><div style="font-weight:600;">${p.moonrise || 'N/A'} / ${p.moonset || 'N/A'}</div></div>`;
+                html += '</div>';
+                if (p.notes && p.notes.length > 0) {
+                    html += '<div style="margin-top:10px;"><div style="font-size:0.85em;color:#FF9800;font-weight:600;">Panchang Alerts:</div>';
+                    p.notes.forEach(n => { html += `<div style="font-size:0.82em;color:#FF9800;padding:2px 0;">⚠ ${n}</div>`; });
+                    html += '</div>';
+                }
+                html += '</div>';
+            }
+
+            if (data.references) {
+                html += '<div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,215,0,0.15);">';
+                html += '<div style="font-weight:600;margin-bottom:8px;color:#B0B0B0;">Classical References (Shastra)</div>';
+                for (const [key, text] of Object.entries(data.references)) {
+                    html += `<div style="font-size:0.82em;color:#9E9E9E;padding:3px 0;">📖 ${text}</div>`;
+                }
+                html += '</div>';
+            }
+
+            if (data.reference) {
+                html += refBlock(data.reference);
+            }
+
+            if (data.muhurtham_analysis) {
+                var ma = data.muhurtham_analysis;
+                html += '<div style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,215,0,0.2);">';
+                html += '<div style="font-weight:600;color:#FFD700;font-size:1.05em;margin-bottom:12px;">Shubha Muhurtham - Auspicious Time Slots</div>';
+                html += '<div style="font-size:0.85em;color:#B0B0B0;margin-bottom:12px;">Scan period: ' + (ma.scan_period || '') + '</div>';
+
+                if (ma.activities) {
+                    var actKeys = ['marriage', 'travel', 'business', 'property', 'vehicle', 'education'];
+                    actKeys.forEach(function(key) {
+                        var act = ma.activities[key];
+                        if (!act) return;
+                        html += '<div class="card" style="margin-bottom:12px;border-left:3px solid ' + (act.color || '#FFD700') + ';">';
+                        html += '<div style="font-weight:600;color:' + (act.color || '#FFD700') + ';margin-bottom:6px;">' + (act.icon || '') + ' ' + (act.label || key) + ' <span style="font-size:0.8em;color:#B0B0B0;">— Best for: ' + (act.best_for || '') + '</span></div>';
+                        html += '<div style="font-size:0.8em;color:#808080;margin-bottom:6px;">Total auspicious dates found: ' + (act.total_dates || 0) + '</div>';
+                        if (act.months && act.months.length > 0) {
+                            act.months.forEach(function(m) {
+                                html += '<div style="margin-bottom:8px;"><div style="font-weight:600;color:#B0B0B0;font-size:0.9em;margin-bottom:4px;">' + (m.label || '') + '</div>';
+                                if (m.dates && m.dates.length > 0) {
+                                    m.dates.forEach(function(d) {
+                                        var qColor = d.quality === 'Excellent' ? '#4CAF50' : d.quality === 'Good' ? '#2196F3' : d.quality === 'Moderate' ? '#FF9800' : '#f44336';
+                                        html += '<div style="padding:5px 8px;margin-bottom:4px;background:rgba(255,255,255,0.03);border-radius:4px;border-left:2px solid ' + qColor + ';">';
+                                        html += '<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:600;color:#D0D0D0;">' + (d.date || '') + ' <span style="color:#808080;font-size:0.85em;">(' + (d.day || '') + ')</span></span>';
+                                        html += '<span style="padding:2px 8px;border-radius:10px;font-size:0.75em;background:' + qColor + '22;color:' + qColor + ';border:1px solid ' + qColor + '44;">' + (d.quality || '') + ' — Score: ' + (d.score || 0) + '</span></div>';
+                                        html += '<div style="font-size:0.8em;color:#808080;margin-top:2px;">Vara: ' + (d.vara || '') + ' | Nakshatra: ' + (d.nakshatra || '') + ' | Tithi: ' + (d.tithi || '') + '</div>';
+                                        if (d.windows && d.windows.length > 0) {
+                                            d.windows.forEach(function(w) {
+                                                html += '<div style="font-size:0.78em;color:#D0D0D0;margin-top:2px;padding-left:8px;border-left:1px solid ' + qColor + '33;">' + (w.start || '') + ' — ' + (w.end || '') + ' | ' + (w.quality || '') + ' | Ruling: ' + (w.planet || '') + ' <span style="color:#808080;">(' + (w.planet_sanskrit || '') + ')</span></div>';
+                                            });
+                                        }
+                                        if (d.inauspicious && d.inauspicious.length > 0) {
+                                            html += '<div style="font-size:0.78em;color:#f44336;margin-top:2px;padding-left:8px;">Avoid: ' + d.inauspicious.join(', ') + '</div>';
+                                        }
+                                        html += '</div>';
+                                    });
+                                }
+                                html += '</div>';
+                            });
+                        }
+                        html += '</div>';
+                    });
+                }
+
+                if (ma.inauspicious_periods) {
+                    var ip = ma.inauspicious_periods;
+                    html += '<div class="card" style="border-left:3px solid #f44336;">';
+                    html += '<div style="font-weight:600;color:#f44336;margin-bottom:6px;">Periods to Avoid (Inauspicious Times)</div>';
+                    html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">';
+                    html += '<div style="font-size:0.85em;"><span style="color:#B0B0B0;">Rahu Kala:</span> <span style="color:#f44336;">' + (ip.rahu_kala || 'N/A') + '</span></div>';
+                    html += '<div style="font-size:0.85em;"><span style="color:#B0B0B0;">Yamaghanda:</span> <span style="color:#f44336;">' + (ip.yamaghanda || 'N/A') + '</span></div>';
+                    html += '<div style="font-size:0.85em;"><span style="color:#B0B0B0;">Gulika:</span> <span style="color:#f44336;">' + (ip.gulika || 'N/A') + '</span></div>';
+                    html += '</div>';
+                    if (ip.vedic_tips && ip.vedic_tips.length > 0) {
+                        html += '<div style="margin-top:6px;">';
+                        ip.vedic_tips.forEach(function(t) {
+                            html += '<div style="padding:2px 0 2px 8px;font-size:0.8em;color:#D0D0D0;border-left:2px solid #f44336;margin-top:2px;">' + t + '</div>';
+                        });
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                }
+
+                html += refBlock(ma.reference);
+                html += '</div>';
+            }
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function displayRemedies(data) {
+            const container = document.getElementById('remediesResult');
+            const remedies = data.remedies || data;
+            let html = '';
+
+            if (typeof remedies === 'object' && !Array.isArray(remedies)) {
+                const entries = Object.entries(remedies);
+                const sorted = entries.sort((a, b) => {
+                    const prio = { high: 0, medium: 1, low: 2 };
+                    return (prio[a[1].priority] ?? 2) - (prio[b[1].priority] ?? 2);
+                });
+                sorted.forEach(([planetName, r]) => {
+                    const color = planetColors[planetName] || 'var(--accent-gold)';
+                    const isCurrent = r.is_current_dasha;
+                    const prioHi = r.priority_sanskrit || '';
+                    html += `
+                        <div class="remedy-card" style="border-left-color:${color};${isCurrent ? 'background:rgba(255,215,0,0.05);border:1px solid rgba(255,215,0,0.2);' : ''}">
+                            <div class="remedy-planet" style="color:${color}">${planetName} <span style="font-size:0.8em;color:#B0B0B0;">(${r.planet_sanskrit || ''})</span>
+                                ${isCurrent ? '<span style="display:inline-block;padding:1px 6px;background:#FFD70022;color:#FFD700;border:1px solid #FFD70044;border-radius:8px;font-size:0.7em;margin-left:4px;">CURRENT DASHA - HIGH PRIORITY</span>' : ''}
+                                ${r.priority ? '<span style="display:inline-block;padding:1px 6px;border-radius:8px;font-size:0.7em;margin-left:4px;' + (r.priority === 'high' ? 'background:#f4433622;color:#f44336;' : 'background:#9E9E9E22;color:#9E9E9E;') + '">' + r.priority.toUpperCase() + ' (' + prioHi + ')</span>' : ''}
+                            </div>
+                            ${r.current_phase_note ? '<div style="font-size:0.85em;color:#FFD700;margin:4px 0;">' + r.current_phase_note + '</div>' : ''}
+                            ${r.deity ? `<div class="remedy-section"><div class="remedy-label">Deity (Devta)</div><div class="remedy-value">${r.deity}</div></div>` : ''}
+                            ${r.gemstone ? `<div class="remedy-section"><div class="remedy-label">Gemstone (Mani)</div><div class="remedy-value">${typeof r.gemstone === 'object' ? r.gemstone.name || JSON.stringify(r.gemstone) : r.gemstone}</div></div>` : ''}
+                            ${r.mantras && r.mantras.length > 0 ? `<div class="remedy-section"><div class="remedy-label">Mantras</div><div class="remedy-value">${r.mantras.slice(0,2).join(' | ')}</div></div>` : ''}
+                            ${r.charities && r.charities.length > 0 ? `<div class="remedy-section"><div class="remedy-label">Charity (Daan)</div><div class="remedy-value">${r.charities.slice(0,2).join(' | ')}</div></div>` : ''}
+                            ${r.rituals && r.rituals.length > 0 ? `<div class="remedy-section"><div class="remedy-label">Rituals (Anushthan)</div><div class="remedy-value">${r.rituals.slice(0,2).join(' | ')}</div></div>` : ''}
+                            ${r.colors && r.colors.length > 0 ? `<div class="remedy-section"><div class="remedy-label">Favorable Colors</div><div class="remedy-value">${r.colors.join(', ')}</div></div>` : ''}
+                            ${r.days && r.days.length > 0 ? `<div class="remedy-section"><div class="remedy-label">Best Days (Din)</div><div class="remedy-value">${r.days.join(', ')}</div></div>` : ''}
+                            ${refBlock(r.reference)}
+                        </div>
+                    `;
+                });
+            } else if (Array.isArray(remedies)) {
+                remedies.forEach(r => {
+                    const name = r.planet || r.name || 'Unknown';
+                    const color = planetColors[name] || 'var(--accent-gold)';
+                    html += `
+                        <div class="remedy-card" style="border-left-color:${color}">
+                            <div class="remedy-planet" style="color:${color}">${name}</div>
+                            ${r.gemstone ? `<div class="remedy-section"><div class="remedy-label">Gemstone</div><div class="remedy-value">${typeof r.gemstone === 'object' ? r.gemstone.name || '' : r.gemstone}</div></div>` : ''}
+                            ${r.mantras ? `<div class="remedy-section"><div class="remedy-label">Mantra</div><div class="remedy-value">${Array.isArray(r.mantras) ? r.mantras[0] : r.mantras}</div></div>` : ''}
+                        </div>
+                    `;
+                });
+            }
+
+            container.innerHTML = html;
+        }
+
+        function displayProfile(data) {
+            const container = document.getElementById('profileResult');
+            var html = '';
+
+            try {
+            if (data.basic_profile) {
+                var bp = data.basic_profile;
+                var rColor = planetColors[bp.rasi.lord] || '#ccc';
+                var lColor = planetColors[bp.lagna.lord] || '#ccc';
+                var nColor = planetColors[bp.nakshatra.lord] || '#ccc';
+                html += '<div class="section"><div class="section-title">Basic Profile (Prasthutham)</div>';
+                html += '<div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">';
+                html += '<div><span style="color:#B0B0B0;">Rasi:</span> <span style="color:var(--accent-gold);font-weight:600;">' + bp.rasi.sign + '</span> <span style="color:#808080;font-size:0.85em;">(' + bp.rasi.sign_sanskrit + ')</span></div>';
+                html += '<div><span style="color:#B0B0B0;">Rasi Lord:</span> <span style="color:' + rColor + ';">' + bp.rasi.lord + '</span> <span style="color:#808080;font-size:0.85em;">(' + bp.rasi.lord_sanskrit + ')</span></div>';
+                html += '<div><span style="color:#B0B0B0;">Lagna:</span> <span style="color:var(--accent-gold);font-weight:600;">' + bp.lagna.sign + '</span> <span style="color:#808080;font-size:0.85em;">(' + bp.lagna.sign_sanskrit + ')</span></div>';
+                html += '<div><span style="color:#B0B0B0;">Lagna Lord:</span> <span style="color:' + lColor + ';">' + bp.lagna.lord + '</span> <span style="color:#808080;font-size:0.85em;">(' + bp.lagna.lord_sanskrit + ')</span></div>';
+                html += '<div><span style="color:#B0B0B0;">Nakshatra:</span> <span style="color:var(--accent-gold);font-weight:600;">' + bp.nakshatra.name + '</span> <span style="color:#808080;font-size:0.85em;">(' + bp.nakshatra.sanskrit + ')</span></div>';
+                html += '<div><span style="color:#B0B0B0;">Nakshatra Lord:</span> <span style="color:' + nColor + ';">' + bp.nakshatra.lord + '</span> <span style="color:#808080;font-size:0.85em;">(' + bp.nakshatra.lord_sanskrit + ')</span></div>';
+                html += '<div><span style="color:#B0B0B0;">Pada:</span> ' + bp.nakshatra.pada + '</div>';
+                html += '</div>';
+                html += '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #333;font-size:0.9em;color:#D0D0D0;"><strong style="color:var(--accent-gold);">Personality:</strong> ' + bp.personality + '</div>';
+                html += '</div>';
+                html += refBlock(bp.reference);
+                html += '</div>';
+            }
+            } catch(e) { console.error('Profile section basic_profile error:', e); }
+
+            try {
+            if (data.location_travel) {
+                var lt = data.location_travel;
+                var ltColor = '#9E9E9E';
+                if (lt.foreign_settlement.indexOf('Strong') >= 0) ltColor = '#4CAF50';
+                else if (lt.foreign_settlement.indexOf('Moderate') >= 0) ltColor = '#FF9800';
+                var dirHtml = lt.favorable_directions.map(function(d) { return '<span style="color:var(--accent-gold);">' + d + '</span>'; }).join(', ');
+                if (!dirHtml) dirHtml = 'N/A';
+                var countryHtml = lt.favorable_countries.map(function(c) { return '<span style="display:inline-block;padding:2px 8px;margin:2px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.2);border-radius:4px;color:var(--accent-gold);font-size:0.85em;">' + c + '</span>'; }).join('');
+                html += '<div class="section"><div class="section-title">Location &amp; Travel (Sthana Jataka)</div>';
+                html += '<div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">';
+                html += '<div><span style="color:#B0B0B0;">Favorable Directions:</span><br/>' + dirHtml + '</div>';
+                html += '<div><span style="color:#B0B0B0;">Foreign Settlement:</span><br/><span style="color:' + ltColor + ';font-weight:600;">' + lt.foreign_settlement + '</span> <span style="color:#808080;font-size:0.85em;">(' + lt.foreign_settlement_sanskrit + ')</span></div>';
+                html += '</div>';
+                html += '<div style="margin-top:12px;"><span style="color:#B0B0B0;">Favorable Countries:</span><br/>' + countryHtml + '</div>';
+                if (lt.favorable_indian_cities && lt.favorable_indian_cities.length > 0) {
+                    var favCityHtml = lt.favorable_indian_cities.map(function(c) { return '<span style="display:inline-block;padding:2px 8px;margin:2px;background:rgba(76,175,80,0.1);border:1px solid rgba(76,175,80,0.2);border-radius:4px;color:#4CAF50;font-size:0.85em;">' + c + '</span>'; }).join('');
+                    html += '<div style="margin-top:10px;"><span style="color:#B0B0B0;">Favorable Indian Cities:</span><br/>' + favCityHtml + '</div>';
+                }
+                if (lt.south_india && lt.south_india.length > 0) {
+                    var southHtml = lt.south_india.map(function(c) { return '<span style="display:inline-block;padding:2px 8px;margin:2px;background:rgba(33,150,243,0.1);border:1px solid rgba(33,150,243,0.2);border-radius:4px;color:#2196F3;font-size:0.85em;">' + c + '</span>'; }).join('');
+                    html += '<div style="margin-top:10px;"><span style="color:#B0B0B0;">South India Cities:</span><br/>' + southHtml + '</div>';
+                }
+                if (lt.north_india && lt.north_india.length > 0) {
+                    var northHtml = lt.north_india.map(function(c) { return '<span style="display:inline-block;padding:2px 8px;margin:2px;background:rgba(156,39,176,0.1);border:1px solid rgba(156,39,176,0.2);border-radius:4px;color:#9C27B0;font-size:0.85em;">' + c + '</span>'; }).join('');
+                    html += '<div style="margin-top:10px;"><span style="color:#B0B0B0;">North India Cities:</span><br/>' + northHtml + '</div>';
+                }
+                html += '<div style="margin-top:10px;font-size:0.85em;color:#D0D0D0;"><em>' + lt.analysis + '</em></div>';
+                html += '</div>';
+                html += refBlock(lt.reference);
+                html += '</div>';
+            }
+            } catch(e) { console.error('Profile section location_travel error:', e); }
+
+            try {
+            if (data.planet_support) {
+                var ps = data.planet_support;
+                html += '<div class="section"><div class="section-title">Planet Support (Graha Sahayam)</div>';
+                html += '<div class="card"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">';
+                if (ps.supporting && ps.supporting.length > 0) {
+                    html += '<div><div style="font-weight:600;color:#4CAF50;margin-bottom:6px;">Supporting (Anukula)</div>';
+                    ps.supporting.forEach(function(s) {
+                        var reasonText = Array.isArray(s.reasons) ? s.reasons.join('; ') : (s.reason || s.reasons || '');
+                        html += '<div style="padding:4px 0;font-size:0.85em;border-bottom:1px solid #2A2A2A;"><span style="color:' + (planetColors[s.planet] || '#ccc') + ';font-weight:600;">' + s.planet + '</span> <span style="color:#808080;font-size:0.8em;">(' + (s.planet_sanskrit || '') + ')</span><br/><span style="color:#B0B0B0;font-size:0.8em;">' + reasonText + '</span></div>';
+                    });
+                    html += '</div>';
+                }
+                if (ps.neutral && ps.neutral.length > 0) {
+                    html += '<div><div style="font-weight:600;color:#FF9800;margin-bottom:6px;">Neutral (Tatastha)</div>';
+                    ps.neutral.forEach(function(n) {
+                        var reasonText = Array.isArray(n.reasons) ? n.reasons.join('; ') : (n.reason || n.reasons || '');
+                        html += '<div style="padding:4px 0;font-size:0.85em;border-bottom:1px solid #2A2A2A;"><span style="color:' + (planetColors[n.planet] || '#ccc') + ';font-weight:600;">' + n.planet + '</span> <span style="color:#808080;font-size:0.8em;">(' + (n.planet_sanskrit || '') + ')</span><br/><span style="color:#B0B0B0;font-size:0.8em;">' + reasonText + '</span></div>';
+                    });
+                    html += '</div>';
+                }
+                if (ps.obstacle && ps.obstacle.length > 0) {
+                    html += '<div><div style="font-weight:600;color:#f44336;margin-bottom:6px;">Obstacle (Prathipalu)</div>';
+                    ps.obstacle.forEach(function(o) {
+                        var reasonText = Array.isArray(o.reasons) ? o.reasons.join('; ') : (o.reason || o.reasons || '');
+                        html += '<div style="padding:4px 0;font-size:0.85em;border-bottom:1px solid #2A2A2A;"><span style="color:' + (planetColors[o.planet] || '#ccc') + ';font-weight:600;">' + o.planet + '</span> <span style="color:#808080;font-size:0.8em;">(' + (o.planet_sanskrit || '') + ')</span><br/><span style="color:#B0B0B0;font-size:0.8em;">' + reasonText + '</span></div>';
+                    });
+                    html += '</div>';
+                }
+                html += '</div></div>';
+                html += refBlock(ps.reference);
+                html += '</div>';
+            }
+            } catch(e) { console.error('Profile section planet_support error:', e); }
+
+            try {
+            if (data.warnings) {
+                var w = data.warnings;
+                html += '<div class="section"><div class="section-title">Warnings (Savathanam)</div>';
+                html += '<div class="card">';
+                var wSections = [
+                    {key: 'health', label: 'Health', color: '#f44336', predKey: 'health_predictions'},
+                    {key: 'finance', label: 'Finance', color: '#FF9800', predKey: 'finance_predictions'},
+                    {key: 'relationship', label: 'Relationship', color: '#E91E63', predKey: 'relationship_predictions'},
+                    {key: 'careful_periods', label: 'Careful Periods', color: '#9C27B0'}
+                ];
+                wSections.forEach(function(ws) {
+                    var items = w[ws.key];
+                    if (items && items.length > 0) {
+                        html += '<div style="margin-bottom:10px;"><div style="font-weight:600;color:' + ws.color + ';margin-bottom:4px;">' + ws.label + '</div>';
+                        items.forEach(function(item) {
+                            html += '<div style="padding:4px 0 4px 12px;font-size:0.85em;color:#D0D0D0;border-left:2px solid ' + ws.color + ';margin-bottom:3px;">' + item + '</div>';
+                        });
+                        var preds = w[ws.predKey];
+                        if (preds && preds.length > 0) {
+                            preds.forEach(function(p) {
+                                html += '<div style="padding:4px 0 4px 12px;font-size:0.85em;color:#FFD700;border-left:2px solid #FFD700;margin-top:4px;margin-bottom:3px;">' + p + '</div>';
+                            });
+                        }
+                        html += '</div>';
+                    }
+                });
+                html += '</div>';
+                html += refBlock(w.reference);
+                html += '</div>';
+            }
+            } catch(e) { console.error('Profile section warnings error:', e); }
+
+            try {
+            if (data.remedies_detail) {
+                var rd = data.remedies_detail;
+                html += '<div class="section"><div class="section-title">Detailed Remedies (Parikaramulu)</div>';
+                var planetKeys = Object.keys(rd);
+                planetKeys.forEach(function(pk) {
+                    if (pk === 'reference') return;
+                    var r = rd[pk];
+                    if (!r || typeof r !== 'object') return;
+                    var pColor = planetColors[pk] || '#ccc';
+                    var priorityBdr = r.priority === 'high' ? '#f44336' : r.priority === 'medium' ? '#FF9800' : '#4CAF50';
+                    var dashaTag = r.is_current_dasha ? ' <span style="color:#4CAF50;font-size:0.75em;background:rgba(76,175,80,0.1);padding:1px 6px;border-radius:3px;">Current Dasha</span>' : '';
+                    html += '<div class="card" style="margin-bottom:8px;border-left:3px solid ' + priorityBdr + ';">';
+                    html += '<div style="font-weight:600;color:' + pColor + ';margin-bottom:6px;">' + pk + ' <span style="color:#808080;font-size:0.85em;">(' + (r.planet_sanskrit || '') + ')</span>' + dashaTag + '</div>';
+                    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.85em;">';
+                    if (r.gemstone) html += '<div><span style="color:#B0B0B0;">Gemstone:</span> <span style="color:#D0D0D0;">' + r.gemstone + '</span></div>';
+                    if (r.colors && r.colors.length > 0) html += '<div><span style="color:#B0B0B0;">Colors:</span> <span style="color:#D0D0D0;">' + r.colors.join(', ') + '</span></div>';
+                    if (r.days && r.days.length > 0) html += '<div><span style="color:#B0B0B0;">Days:</span> <span style="color:#D0D0D0;">' + r.days.join(', ') + '</span></div>';
+                    if (r.fasting_days && r.fasting_days.length > 0) html += '<div><span style="color:#B0B0B0;">Fasting:</span> <span style="color:#D0D0D0;">' + r.fasting_days.join(', ') + '</span></div>';
+                    html += '</div>';
+                    if (r.mantras && r.mantras.length > 0) {
+                        html += '<div style="margin-top:6px;"><span style="color:#B0B0B0;font-size:0.85em;">Mantras:</span>';
+                        r.mantras.forEach(function(m) { html += '<div style="font-size:0.8em;color:#D0D0D0;padding:2px 0 2px 8px;">' + m + '</div>'; });
+                        html += '</div>';
+                    }
+                    if (r.charities && r.charities.length > 0) {
+                        html += '<div style="margin-top:4px;"><span style="color:#B0B0B0;font-size:0.85em;">Charities:</span> <span style="font-size:0.8em;color:#D0D0D0;">' + r.charities.join(', ') + '</span></div>';
+                    }
+                    if (r.temples && r.temples.length > 0) {
+                        html += '<div style="margin-top:4px;"><span style="color:#B0B0B0;font-size:0.85em;">Temples:</span> <span style="font-size:0.8em;color:#D0D0D0;">' + r.temples.join(', ') + '</span></div>';
+                    }
+                    html += '</div>';
+                });
+                html += refBlock(rd.reference || 'BPHS, Uttara Kalamrita, Jataka Parijata remedies for each Graha.');
+                html += '</div>';
+            }
+            } catch(e) { console.error('Profile section remedies_detail error:', e); }
+
+            try {
+            if (data.dos_and_donts) {
+                var dd = data.dos_and_donts;
+                html += '<div class="section"><div class="section-title">Do\'s and Don\'ts (Chesedalu / Cheyakudadu)</div>';
+                html += '<div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">';
+                html += '<div><div style="font-weight:600;color:#4CAF50;margin-bottom:8px;">Do\'s (Chesedalu)</div>';
+                if (dd.dos && dd.dos.length > 0) {
+                    dd.dos.forEach(function(d) {
+                        html += '<div style="padding:4px 0 4px 12px;font-size:0.85em;color:#D0D0D0;border-left:2px solid #4CAF50;margin-bottom:3px;">' + d + '</div>';
+                    });
+                }
+                html += '</div>';
+                html += '<div><div style="font-weight:600;color:#f44336;margin-bottom:8px;">Don\'ts (Cheyakudadu)</div>';
+                if (dd.donts && dd.donts.length > 0) {
+                    dd.donts.forEach(function(d) {
+                        html += '<div style="padding:4px 0 4px 12px;font-size:0.85em;color:#D0D0D0;border-left:2px solid #f44336;margin-bottom:3px;">' + d + '</div>';
+                    });
+                }
+                html += '</div>';
+                html += '</div></div>';
+                html += refBlock(dd.reference);
+                html += '</div>';
+            }
+            } catch(e) { console.error('Profile section dos_and_donts error:', e); }
+
+            try {
+            if (data.key_planet) {
+                var kp = data.key_planet;
+                var kpColor = planetColors[kp.planet] || '#ccc';
+                html += '<div class="section"><div class="section-title">Key Planet (Mukhya Graha)</div>';
+                html += '<div class="card" style="border-left:3px solid ' + kpColor + ';">';
+                html += '<div style="display:flex;align-items:center;gap:12px;">';
+                html += '<div style="font-size:1.4em;font-weight:700;color:' + kpColor + ';">' + kp.planet + '</div>';
+                html += '<div><span style="color:#808080;font-size:0.9em;">(' + kp.planet_sanskrit + ')</span></div>';
+                html += '<div style="margin-left:auto;padding:4px 12px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);border-radius:4px;font-weight:600;color:var(--accent-gold);">Score: ' + kp.score + '/100</div>';
+                html += '</div>';
+                if (kp.reasons && kp.reasons.length > 0) {
+                    html += '<div style="margin-top:10px;">';
+                    kp.reasons.forEach(function(r) {
+                        html += '<div style="padding:4px 0;font-size:0.85em;color:#D0D0D0;">' + r + '</div>';
+                    });
+                    html += '</div>';
+                }
+                if (kp.strengthen_tips && kp.strengthen_tips.length > 0) {
+                    html += '<div style="margin-top:10px;padding-top:8px;border-top:1px solid #333;"><span style="color:#B0B0B0;font-weight:600;">Strengthen Tips:</span>';
+                    kp.strengthen_tips.forEach(function(t) {
+                        html += '<div style="padding:3px 0 3px 12px;font-size:0.85em;color:#D0D0D0;border-left:2px solid #4CAF50;margin-top:3px;">' + t + '</div>';
+                    });
+                    html += '</div>';
+                }
+                html += '</div>';
+                html += refBlock(kp.reference);
+                html += '</div>';
+            }
+            } catch(e) { console.error('Profile section key_planet error:', e); }
+
+            try {
+            if (data.additional_insights) {
+                var ai = data.additional_insights;
+                html += '<div class="section"><div class="section-title">Additional Insights (Atirikta Aalochana)</div>';
+
+                if (ai.sade_sati && ai.sade_sati.active) {
+                    var ss = ai.sade_sati;
+                    html += '<div class="card" style="border-left:3px solid #f44336;margin-bottom:12px;background:rgba(244,67,54,0.05);">';
+                    html += '<div style="font-weight:600;color:#f44336;margin-bottom:6px;">Sade Sati Alert - ' + ss.phase + '</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;">' + ss.effects + '</div>';
+                    if (ss.remedies && ss.remedies.length > 0) {
+                        html += '<div style="margin-top:6px;"><span style="color:#B0B0B0;font-size:0.85em;">Quick Remedies:</span>';
+                        ss.remedies.forEach(function(r) { html += '<div style="padding:2px 0 2px 12px;font-size:0.85em;color:#D0D0D0;border-left:2px solid #FF9800;margin-top:2px;">' + r + '</div>'; });
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                }
+
+                if (ai.karma && ai.karma.length > 0) {
+                    html += '<div class="card" style="margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:#9C27B0;margin-bottom:6px;">Karma Indicators</div>';
+                    ai.karma.forEach(function(k) {
+                        html += '<div style="padding:4px 0;font-size:0.85em;color:#D0D0D0;">' + k + '</div>';
+                    });
+                    html += '</div>';
+                }
+
+                if (ai.spiritual && ai.spiritual.length > 0) {
+                    html += '<div class="card" style="margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:#E91E63;margin-bottom:6px;">Spiritual Path</div>';
+                    ai.spiritual.forEach(function(s) {
+                        html += '<div style="padding:4px 0;font-size:0.85em;color:#D0D0D0;">' + s + '</div>';
+                    });
+                    html += '</div>';
+                }
+
+                if (ai.hidden_talents && ai.hidden_talents.length > 0) {
+                    html += '<div class="card" style="margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:#00BCD4;margin-bottom:6px;">Hidden Talents</div>';
+                    ai.hidden_talents.forEach(function(t) {
+                        html += '<div style="padding:4px 0;font-size:0.85em;color:#D0D0D0;">' + t + '</div>';
+                    });
+                    html += '</div>';
+                }
+
+                if (ai.sudden_events && ai.sudden_events.length > 0) {
+                    html += '<div class="card" style="margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:#FF5722;margin-bottom:6px;">Sudden Events</div>';
+                    ai.sudden_events.forEach(function(s) {
+                        html += '<div style="padding:4px 0;font-size:0.85em;color:#D0D0D0;">' + s + '</div>';
+                    });
+                    html += '</div>';
+                }
+
+                if (ai.transit_note) {
+                    html += '<div class="card" style="margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:#607D8B;margin-bottom:6px;">Transit Analysis</div>';
+                    html += '<div style="font-size:0.85em;color:#D0D0D0;">' + ai.transit_note + '</div>';
+                    html += '</div>';
+                }
+
+                if (ai.year_predictions && ai.year_predictions.length > 0) {
+                    html += '<div class="card" style="margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:#795548;margin-bottom:6px;">Year Predictions</div>';
+                    ai.year_predictions.forEach(function(yp) {
+                        html += '<div style="padding:4px 0;font-size:0.85em;color:#D0D0D0;border-bottom:1px solid #2A2A2A;">' + yp + '</div>';
+                    });
+                    html += '</div>';
+                }
+
+                if (ai.lucky && (ai.lucky.numbers || ai.lucky.colors || ai.lucky.days)) {
+                    html += '<div class="card" style="margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:var(--accent-gold);margin-bottom:6px;">Lucky Elements</div>';
+                    html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:0.85em;">';
+                    if (ai.lucky.numbers && ai.lucky.numbers.length > 0) html += '<div><span style="color:#B0B0B0;">Numbers:</span> <span style="color:var(--accent-gold);">' + ai.lucky.numbers.join(', ') + '</span></div>';
+                    if (ai.lucky.colors && ai.lucky.colors.length > 0) html += '<div><span style="color:#B0B0B0;">Colors:</span> <span style="color:var(--accent-gold);">' + ai.lucky.colors.join(', ') + '</span></div>';
+                    if (ai.lucky.days && ai.lucky.days.length > 0) html += '<div><span style="color:#B0B0B0;">Days:</span> <span style="color:var(--accent-gold);">' + ai.lucky.days.join(', ') + '</span></div>';
+                    html += '</div></div>';
+                }
+
+                if (ai.decision_timing && ai.decision_timing.length > 0) {
+                    html += '<div class="card" style="margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:#3F51B5;margin-bottom:6px;">Decision Timing</div>';
+                    ai.decision_timing.forEach(function(dt) {
+                        html += '<div style="padding:4px 0;font-size:0.85em;color:#D0D0D0;">' + dt + '</div>';
+                    });
+                    html += '</div>';
+                }
+
+                html += refBlock(ai.reference);
+                html += '</div>';
+            }
+            } catch(e) { console.error('Profile section additional_insights error:', e); }
+
+            try {
+            if (data.asset_timing) {
+                var at = data.asset_timing;
+                html += '<div class="section"><div class="section-title">Asset Buying Timing (Dravya Kraya Samayam)</div>';
+
+                var assetTypes = [
+                    {key: 'property', label: 'Property (Vastu)', icon: '\u{1F3E0}', color: '#4CAF50', desc: 'House, Land, Flat'},
+                    {key: 'vehicle', label: 'Vehicle (Vahana)', icon: '\u{1F697}', color: '#2196F3', desc: 'Car, Bike, Transport'},
+                    {key: 'gold', label: 'Gold & Jewelry (Hiranya)', icon: '\u{1F48E}', color: '#FFD700', desc: 'Gold, Silver, Precious metals'}
+                ];
+
+                assetTypes.forEach(function(asset) {
+                    var a = at[asset.key];
+                    if (!a) return;
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid ' + asset.color + ';">';
+                    html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">';
+                    html += '<span style="font-size:1.3em;">' + asset.icon + '</span>';
+                    html += '<div><div style="font-weight:600;color:' + asset.color + ';font-size:1.05em;">' + asset.label + '</div>';
+                    html += '<div style="font-size:0.8em;color:#808080;">' + asset.desc + '</div></div>';
+                    html += '<div style="margin-left:auto;padding:4px 12px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);border-radius:4px;font-weight:600;color:var(--accent-gold);">Score: ' + a.score + '/100</div>';
+                    html += '</div>';
+
+                    if (a.factors && a.factors.length > 0) {
+                        html += '<div style="margin-bottom:8px;"><span style="color:#B0B0B0;font-weight:600;font-size:0.85em;">Chart Factors:</span>';
+                        a.factors.forEach(function(f) {
+                            html += '<div style="padding:3px 0 3px 10px;font-size:0.83em;color:#D0D0D0;border-left:2px solid ' + asset.color + ';margin-top:2px;">' + f + '</div>';
+                        });
+                        html += '</div>';
+                    }
+
+                    var timingKey = a.best_timing || a.timing;
+                    if (timingKey && timingKey.length > 0) {
+                        html += '<div style="margin-bottom:8px;"><span style="color:#B0B0B0;font-weight:600;font-size:0.85em;">Best Timing:</span>';
+                        timingKey.forEach(function(t) {
+                            html += '<div style="padding:3px 0 3px 10px;font-size:0.83em;color:#FF9800;border-left:2px solid #FF9800;margin-top:2px;">' + t + '</div>';
+                        });
+                        html += '</div>';
+                    }
+
+                    if (a.best_ages) {
+                        html += '<div style="margin-bottom:8px;"><span style="color:#B0B0B0;font-weight:600;font-size:0.85em;">Best Age Range:</span>';
+                        a.best_ages.forEach(function(ag) {
+                            html += '<div style="padding:3px 0;font-size:0.83em;color:#D0D0D0;">' + ag + '</div>';
+                        });
+                        html += '</div>';
+                    }
+
+                    if (a.best_months && a.best_months.length > 0) {
+                        html += '<div style="margin-bottom:8px;"><span style="color:#B0B0B0;font-weight:600;font-size:0.85em;">Auspicious Months:</span> ';
+                        var monthParts = [];
+                        a.best_months.forEach(function(m) { monthParts.push('<span style="color:' + asset.color + ';">' + m + '</span>'); });
+                        html += monthParts.join(', ');
+                        html += '</div>';
+                    }
+
+                    if (a.tips && a.tips.length > 0) {
+                        html += '<div style="margin-top:6px;"><span style="color:#B0B0B0;font-weight:600;font-size:0.85em;">Tips:</span>';
+                        a.tips.forEach(function(tip) {
+                            html += '<div style="padding:3px 0 3px 10px;font-size:0.83em;color:#D0D0D0;border-left:2px solid #4CAF50;margin-top:2px;">' + tip + '</div>';
+                        });
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                });
+                html += refBlock(at.reference);
+                html += '</div>';
+            }
+            } catch(e) { console.error('Profile section asset_timing error:', e); }
+
+            try {
+            if (data.spouse_details) {
+                var sd = data.spouse_details;
+                html += '<div class="section"><div class="section-title">Spouse Astrology (Kalatra Jataka)</div>';
+                html += '<div class="card" style="border-left:3px solid #E91E63;">';
+                html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;">';
+                html += '<div><span style="color:#B0B0B0;">7th House Sign:</span> <span style="color:var(--accent-gold);font-weight:600;">' + sd['7th_house_sign'] + '</span></div>';
+                html += '<div><span style="color:#B0B0B0;">7th House Lord:</span> <span style="color:' + (planetColors[sd['7th_house_lord']] || '#ccc') + ';font-weight:600;">' + sd['7th_house_lord'] + '</span></div>';
+                html += '<div><span style="color:#B0B0B0;">7th Lord in House:</span> <span style="color:#D0D0D0;">' + sd['7th_lord_house'] + '</span></div>';
+                html += '<div><span style="color:#B0B0B0;">Venus Strength:</span> <span style="color:' + (sd.venus_strength === 'Exalted' ? '#4CAF50' : sd.venus_strength === 'Debilitated' ? '#f44336' : '#FF9800') + ';font-weight:600;">' + sd.venus_strength + '</span></div>';
+                html += '<div><span style="color:#B0B0B0;">Manglik Status:</span> <span style="color:' + (sd.manglik_status.indexOf('Yes') >= 0 ? '#f44336' : '#4CAF50') + ';font-weight:600;">' + sd.manglik_status + '</span></div>';
+                html += '</div>';
+
+                var spouseSections = [
+                    {key: 'spouse_nature', label: 'Spouse Nature & Character', color: '#E91E63'},
+                    {key: 'spouse_appearance', label: 'Spouse Appearance', color: '#9C27B0'},
+                    {key: 'ideal_marriage_age', label: 'Ideal Marriage Age', color: '#FF9800'}
+                ];
+                spouseSections.forEach(function(ss) {
+                    var items = sd[ss.key];
+                    if (items && items.length > 0) {
+                        html += '<div style="margin-bottom:10px;"><div style="font-weight:600;color:' + ss.color + ';margin-bottom:4px;">' + ss.label + '</div>';
+                        items.forEach(function(item) {
+                            html += '<div style="padding:4px 0 4px 12px;font-size:0.85em;color:#D0D0D0;border-left:2px solid ' + ss.color + ';margin-bottom:3px;">' + item + '</div>';
+                        });
+                        html += '</div>';
+                    }
+                });
+                html += '</div>';
+                html += refBlock(sd.reference);
+                html += '</div>';
+            }
+            } catch(e) { console.error('Profile section spouse_details error:', e); }
+
+            try {
+            if (data.children_details) {
+                var cd = data.children_details;
+                html += '<div class="section"><div class="section-title">Children Astrology (Putra Jataka)</div>';
+                html += '<div class="card" style="border-left:3px solid #00BCD4;">';
+                html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;">';
+                html += '<div><span style="color:#B0B0B0;">5th House Sign:</span> <span style="color:var(--accent-gold);font-weight:600;">' + cd['5th_house_sign'] + '</span></div>';
+                html += '<div><span style="color:#B0B0B0;">5th House Lord:</span> <span style="color:' + (planetColors[cd['5th_house_lord']] || '#ccc') + ';font-weight:600;">' + cd['5th_house_lord'] + '</span></div>';
+                html += '<div><span style="color:#B0B0B0;">5th Lord in House:</span> <span style="color:#D0D0D0;">' + cd['5th_lord_house'] + '</span></div>';
+                html += '<div><span style="color:#B0B0B0;">Jupiter Status:</span> <span style="color:' + (cd.jupiter_status === 'Exalted' ? '#4CAF50' : cd.jupiter_status === 'Debilitated' ? '#f44336' : '#FF9800') + ';font-weight:600;">' + cd.jupiter_status + '</span></div>';
+                html += '</div>';
+
+                var childSections = [
+                    {key: 'possibility', label: 'Children Possibility', color: '#00BCD4'},
+                    {key: 'expected_count', label: 'Expected Children Count', color: '#4CAF50'},
+                    {key: 'children_nature', label: 'Children Nature & Character', color: '#9C27B0'},
+                    {key: 'children_education', label: 'Children Education', color: '#2196F3'},
+                    {key: 'children_career', label: 'Children Career Prospects', color: '#FF9800'},
+                    {key: 'children_health', label: 'Children Health', color: '#f44336'},
+                    {key: 'children_relationship', label: 'Children Relationship with Family', color: '#E91E63'},
+                    {key: 'challenges', label: 'Challenges & Remedies', color: '#f44336'},
+                    {key: 'ideal_age', label: 'Ideal Age for Children', color: '#FF9800'}
+                ];
+                childSections.forEach(function(cs) {
+                    var items = cd[cs.key];
+                    if (items && items.length > 0) {
+                        html += '<div style="margin-bottom:10px;"><div style="font-weight:600;color:' + cs.color + ';margin-bottom:4px;">' + cs.label + '</div>';
+                        items.forEach(function(item) {
+                            html += '<div style="padding:4px 0 4px 12px;font-size:0.85em;color:#D0D0D0;border-left:2px solid ' + cs.color + ';margin-bottom:3px;">' + item + '</div>';
+                        });
+                        html += '</div>';
+                    }
+                });
+                html += '</div>';
+                html += refBlock(cd.reference);
+                html += '</div>';
+            }
+            } catch(e) { console.error('Profile section children_details error:', e); }
+
+            container.innerHTML = html;
+        }
+
+        function displayOverview(data) {
+            var el = document.getElementById('overviewResult');
+            var html = '';
+
+            try {
+            html += '<div class="section"><div class="section-title">Complete Life Overview (Jeevana Sarvasam)</div>';
+
+            if (data.life_summary) {
+                var ls = data.life_summary;
+                var phaseColor = ls.current_phase && ls.current_phase.indexOf('Positive') >= 0 ? '#4CAF50' : ls.current_phase && ls.current_phase.indexOf('Challenging') >= 0 ? '#f44336' : '#FF9800';
+
+                html += '<div class="card" style="border-left:3px solid ' + phaseColor + ';margin-bottom:16px;">';
+                html += '<div style="font-weight:700;color:' + phaseColor + ';font-size:1.05em;margin-bottom:8px;">Current Life Phase: ' + (ls.current_phase || '') + '</div>';
+                html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + (ls.analysis || '') + '</div>';
+                html += '</div>';
+
+                if (ls.opportunities && ls.opportunities.length > 0) {
+                    html += '<div class="card" style="margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:#4CAF50;margin-bottom:8px;">Your Strengths & Opportunities</div>';
+                    ls.opportunities.forEach(function(o) {
+                        html += '<div style="padding:5px 0 5px 12px;font-size:0.88em;color:#D0D0D0;border-left:2px solid #4CAF50;margin-bottom:4px;line-height:1.5;">' + o + '</div>';
+                    });
+                    html += '</div>';
+                }
+                if (ls.risks && ls.risks.length > 0) {
+                    html += '<div class="card" style="margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:#f44336;margin-bottom:8px;">Areas to Watch Out For</div>';
+                    ls.risks.forEach(function(r) {
+                        html += '<div style="padding:5px 0 5px 12px;font-size:0.88em;color:#D0D0D0;border-left:2px solid #f44336;margin-bottom:4px;line-height:1.5;">' + r + '</div>';
+                    });
+                    html += '</div>';
+                }
+
+                if (ls.year_by_year && ls.year_by_year.length > 0) {
+                    html += '<div class="card" style="margin-bottom:12px;">';
+                    html += '<div style="font-weight:600;color:#9C27B0;margin-bottom:8px;">Year-by-Year Outlook</div>';
+                    ls.year_by_year.forEach(function(y) {
+                        html += '<div style="padding:6px 0 6px 12px;font-size:0.85em;color:#D0D0D0;border-left:2px solid #9C27B0;margin-bottom:4px;"><span style="color:var(--accent-gold);font-weight:600;">' + y.year + ' (Age ' + y.age + '):</span> ' + y.summary + '</div>';
+                    });
+                    html += '</div>';
+                }
+                html += '</div>';
+            }
+            html += '</div>';
+
+            if (data.overall_summary) {
+                var os = data.overall_summary;
+                var scoreColor = os.overall_score >= 75 ? '#4CAF50' : os.overall_score >= 50 ? '#FF9800' : '#f44336';
+
+                html += '<div class="section"><div class="section-title">Your Complete Life Summary (Sarvasam Jataka Phalam)</div>';
+
+                html += '<div class="card" style="border-left:3px solid var(--accent-gold);margin-bottom:16px;">';
+                html += '<div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">';
+                html += '<div style="width:80px;height:80px;border-radius:50%;border:4px solid ' + scoreColor + ';display:flex;align-items:center;justify-content:center;font-size:1.6em;font-weight:700;color:' + scoreColor + ';background:rgba(0,0,0,0.3);">' + os.overall_score + '</div>';
+                html += '<div><div style="font-size:1.1em;font-weight:700;color:' + scoreColor + ';">' + (os.overall_rating || '') + '</div>';
+                html += '<div style="font-size:0.85em;color:#B0B0B0;margin-top:2px;">This score reflects the overall strength and harmony of your birth chart</div>';
+                html += '</div></div>';
+                html += '</div>';
+
+                if (os.personality) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #FFD700;">';
+                    html += '<div style="font-weight:600;color:#FFD700;margin-bottom:8px;">Your Personality</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + os.personality + '</div>';
+                    html += '</div>';
+                }
+
+                if (os.career_summary) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #2196F3;">';
+                    html += '<div style="font-weight:600;color:#2196F3;margin-bottom:8px;">Career & Professional Life</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + os.career_summary + '</div>';
+                    html += '</div>';
+                }
+
+                if (os.wealth_summary) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #4CAF50;">';
+                    html += '<div style="font-weight:600;color:#4CAF50;margin-bottom:8px;">Wealth & Financial Life</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + os.wealth_summary + '</div>';
+                    html += '</div>';
+                }
+
+                if (os.marriage_summary) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #E91E63;">';
+                    html += '<div style="font-weight:600;color:#E91E63;margin-bottom:8px;">Marriage & Relationships</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + os.marriage_summary + '</div>';
+                    html += '</div>';
+                }
+
+                if (os.health_summary) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #f44336;">';
+                    html += '<div style="font-weight:600;color:#f44336;margin-bottom:8px;">Health & Wellness</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + os.health_summary + '</div>';
+                    html += '</div>';
+                }
+
+                if (os.children_summary) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #00BCD4;">';
+                    html += '<div style="font-weight:600;color:#00BCD4;margin-bottom:8px;">Children & Family</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + os.children_summary + '</div>';
+                    html += '</div>';
+                }
+
+                if (os.travel_summary) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #607D8B;">';
+                    html += '<div style="font-weight:600;color:#607D8B;margin-bottom:8px;">Travel & Location</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + os.travel_summary + '</div>';
+                    html += '</div>';
+                }
+
+                if (os.spiritual_summary) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #9C27B0;">';
+                    html += '<div style="font-weight:600;color:#9C27B0;margin-bottom:8px;">Spiritual Path & Growth</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + os.spiritual_summary + '</div>';
+                    html += '</div>';
+                }
+
+                if (os.doshas_summary) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #FF9800;">';
+                    html += '<div style="font-weight:600;color:#FF9800;margin-bottom:8px;">Special Formations (Doshas)</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + os.doshas_summary + '</div>';
+                    html += '</div>';
+                }
+
+                if (os.remedies_summary) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #00BCD4;">';
+                    html += '<div style="font-weight:600;color:#00BCD4;margin-bottom:8px;">Simple Remedies to Improve Your Life</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + os.remedies_summary + '</div>';
+                    html += '</div>';
+                }
+
+                if (os.lucky_summary) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid var(--accent-gold);">';
+                    html += '<div style="font-weight:600;color:var(--accent-gold);margin-bottom:8px;">Your Lucky Elements</div>';
+                    html += '<div style="font-size:0.9em;color:#D0D0D0;line-height:1.6;">' + os.lucky_summary + '</div>';
+                    html += '</div>';
+                }
+
+                if (os.key_life_advice && os.key_life_advice.length > 0) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #4CAF50;">';
+                    html += '<div style="font-weight:600;color:#4CAF50;margin-bottom:8px;">Important Life Advice</div>';
+                    os.key_life_advice.forEach(function(a, i) {
+                        html += '<div style="padding:5px 0 5px 12px;font-size:0.88em;color:#D0D0D0;border-left:2px solid #4CAF50;margin-bottom:4px;"><span style="color:var(--accent-gold);font-weight:600;">' + (i+1) + '.</span> ' + a + '</div>';
+                    });
+                    html += '</div>';
+                }
+
+                html += refBlock(os.reference);
+                html += '</div>';
+            }
+
+            el.innerHTML = html;
+            } catch(e) { console.error('Overview display error:', e); el.innerHTML = '<div style="color:#f44336;">Error displaying overview: ' + e.message + '</div>'; }
+        }
+
+        function addChild() {
+            var container = document.getElementById('childrenContainer');
+            var count = container.querySelectorAll('.child-entry').length + 1;
+            var div = document.createElement('div');
+            div.className = 'child-entry';
+            div.style.cssText = 'margin-bottom:16px;padding:12px;background:rgba(0,188,212,0.08);border:1px solid rgba(0,188,212,0.2);border-radius:6px;';
+            div.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div style="font-weight:600;color:#00BCD4;">Child ' + count + '</div><button onclick="removeChild(this)" style="padding:2px 8px;background:rgba(244,67,54,0.2);border:1px solid rgba(244,67,54,0.4);border-radius:4px;color:#f44336;cursor:pointer;font-size:0.8em;">Remove</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div><label style="color:#B0B0B0;font-size:0.85em;">Name</label><input type="text" class="child-name" value="Child ' + count + '" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div><div><label style="color:#B0B0B0;font-size:0.85em;">Birth Date</label><input type="date" class="child-date" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div><div><label style="color:#B0B0B0;font-size:0.85em;">Birth Time</label><input type="time" class="child-time" value="08:00" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div><div><label style="color:#B0B0B0;font-size:0.85em;">Birth Place</label><input type="text" class="child-place" value="New Delhi" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div><div><label style="color:#B0B0B0;font-size:0.85em;">Latitude</label><input type="number" class="child-lat" step="0.0001" value="28.6139" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div><div><label style="color:#B0B0B0;font-size:0.85em;">Longitude</label><input type="number" class="child-lon" step="0.0001" value="77.2090" style="width:100%;padding:6px 10px;background:#1a1a2e;border:1px solid #333;border-radius:4px;color:#fff;font-size:0.9em;"></div></div>';
+            container.appendChild(div);
+        }
+
+        function removeChild(btn) {
+            btn.closest('.child-entry').remove();
+        }
+
+        async function runFamilyAnalysis() {
+            var btn = document.getElementById('familyAnalyzeBtn');
+            btn.textContent = 'Analyzing...';
+            btn.disabled = true;
+
+            var children = [];
+            document.querySelectorAll('.child-entry').forEach(function(entry) {
+                var date = entry.querySelector('.child-date').value;
+                if (date) {
+                    children.push({
+                        name: entry.querySelector('.child-name').value,
+                        birth_datetime: date + 'T' + entry.querySelector('.child-time').value,
+                        latitude: parseFloat(entry.querySelector('.child-lat').value),
+                        longitude: parseFloat(entry.querySelector('.child-lon').value),
+                        place_name: entry.querySelector('.child-place').value,
+                    });
+                }
+            });
+
+            var payload = {
+                primary: {
+                    name: document.getElementById('fp-name').value,
+                    birth_datetime: document.getElementById('fp-date').value + 'T' + document.getElementById('fp-time').value,
+                    latitude: parseFloat(document.getElementById('fp-lat').value),
+                    longitude: parseFloat(document.getElementById('fp-lon').value),
+                    place_name: document.getElementById('fp-place').value,
+                },
+                spouse: {
+                    name: document.getElementById('fs-name').value,
+                    birth_datetime: document.getElementById('fs-date').value + 'T' + document.getElementById('fs-time').value,
+                    latitude: parseFloat(document.getElementById('fs-lat').value),
+                    longitude: parseFloat(document.getElementById('fs-lon').value),
+                    place_name: document.getElementById('fs-place').value,
+                },
+                children: children,
+            };
+
+            try {
+                var res = await fetch('/api/family-analysis', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload),
+                });
+                if (!res.ok) throw new Error('Failed');
+                var data = await res.json();
+                document.getElementById('familyForm').style.display = 'none';
+                document.getElementById('familyResult').style.display = 'block';
+                displayFamilyAnalysis(data);
+            } catch(e) {
+                alert('Error: ' + e.message);
+            }
+            btn.textContent = 'Analyze Family';
+            btn.disabled = false;
+        }
+
+        function displayFamilyAnalysis(data) {
+            var el = document.getElementById('familyResult');
+            var html = '';
+
+            try {
+            html += '<div class="section"><div class="section-title">Family Compatibility & Analysis (Kutumba Jataka)</div>';
+
+            var pc = data.spouse_compatibility;
+            var guna = pc.guna_milan;
+            html += '<div class="card" style="border-left:3px solid ' + pc.verdict_color + ';margin-bottom:16px;">';
+            html += '<div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">';
+            html += '<div style="width:80px;height:80px;border-radius:50%;border:4px solid ' + pc.verdict_color + ';display:flex;align-items:center;justify-content:center;font-size:1.6em;font-weight:700;color:' + pc.verdict_color + ';background:rgba(0,0,0,0.3);">' + guna.total_score + '/' + guna.max_score + '</div>';
+            html += '<div><div style="font-size:1.1em;font-weight:700;color:' + pc.verdict_color + ';">' + pc.verdict + '</div>';
+            html += '<div style="font-size:0.9em;color:#D0D0D0;margin-top:4px;">Ashtakoot Guna Milan Score</div></div></div>';
+
+            html += '<div class="grid" style="margin-bottom:12px;">';
+            guna.factors.forEach(function(f) {
+                var barColor = f.score >= f.max * 0.7 ? '#4CAF50' : f.score >= f.max * 0.4 ? '#FF9800' : '#f44336';
+                html += '<div class="grid-item" style="border-left:3px solid ' + barColor + ';"><div style="display:flex;justify-content:space-between;"><span style="font-weight:600;color:#D0D0D0;">' + f.name + '</span><span style="color:' + barColor + ';font-weight:600;">' + f.score + '/' + f.max + '</span></div><div style="font-size:0.8em;color:#808080;margin-top:3px;">' + f.detail + '</div></div>';
+            });
+            html += '</div>';
+
+            if (guna.doshas && guna.doshas.length > 0) {
+                html += '<div style="margin-bottom:8px;"><span style="color:#f44336;font-weight:600;">Doshas:</span>';
+                guna.doshas.forEach(function(d) {
+                    html += '<div style="padding:3px 0 3px 10px;font-size:0.85em;color:#D0D0D0;border-left:2px solid #f44336;margin-top:2px;">' + d + '</div>';
+                });
+                html += '</div>';
+            }
+            html += '</div>';
+
+            var compatSections = [
+                {label: 'Emotional Compatibility', items: pc.emotional, color: '#E91E63'},
+                {label: 'Financial Compatibility', items: pc.financial, color: '#FFD700'},
+                {label: 'Communication & Conflict', items: pc.communication, color: '#2196F3'},
+            ];
+            compatSections.forEach(function(s) {
+                html += '<div class="card" style="margin-bottom:10px;border-left:3px solid ' + s.color + ';">';
+                html += '<div style="font-weight:600;color:' + s.color + ';margin-bottom:6px;">' + s.label + '</div>';
+                s.items.forEach(function(item) {
+                    html += '<div style="padding:4px 0 4px 10px;font-size:0.85em;color:#D0D0D0;border-left:2px solid ' + s.color + ';margin-bottom:3px;">' + item + '</div>';
+                });
+                html += '</div>';
+            });
+            html += '</div>';
+
+            html += '<div class="section"><div class="section-title">Family Energy Analysis (Kutumba Shakti)</div>';
+            var fe = data.family_energy;
+            html += '<div class="card" style="border-left:3px solid var(--accent-gold);">';
+            html += '<div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">';
+            html += '<div style="width:70px;height:70px;border-radius:50%;border:3px solid var(--accent-gold);display:flex;align-items:center;justify-content:center;font-size:1.4em;font-weight:700;color:var(--accent-gold);background:rgba(0,0,0,0.3);">' + fe.harmony_score + '</div>';
+            html += '<div><div style="font-size:1.05em;font-weight:700;color:var(--accent-gold);">Harmony Level: ' + fe.harmony_level + '</div>';
+            html += '<div style="font-size:0.85em;color:#D0D0D0;">Overall family compatibility score</div></div></div>';
+            html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">';
+            html += '<div><span style="color:#B0B0B0;font-size:0.85em;">Strongest Person:</span><br/><span style="color:#4CAF50;font-weight:600;">' + fe.strongest.name + '</span><br/><span style="color:#808080;font-size:0.8em;">(' + fe.strongest.planet + ' ' + fe.strongest.planet_sanskrit + ')</span></div>';
+            html += '<div><span style="color:#B0B0B0;font-size:0.85em;">Most Stable:</span><br/><span style="color:#2196F3;font-weight:600;">' + fe.most_stable.name + '</span><br/><span style="color:#808080;font-size:0.8em;">(Score: ' + fe.most_stable.score + ')</span></div>';
+            html += '<div><span style="color:#B0B0B0;font-size:0.85em;">Highest Risk:</span><br/><span style="color:#f44336;font-weight:600;">' + fe.most_risk.name + '</span><br/><span style="color:#808080;font-size:0.8em;">(Score: ' + fe.most_risk.score + ')</span></div>';
+            html += '</div></div></div>';
+
+            if (data.children_analysis && data.children_analysis.length > 0) {
+                html += '<div class="section"><div class="section-title">Children Analysis (Santana Jataka)</div>';
+                data.children_analysis.forEach(function(ch) {
+                    html += '<div class="card" style="margin-bottom:12px;border-left:3px solid #00BCD4;">';
+                    html += '<div style="font-weight:600;color:#00BCD4;margin-bottom:8px;">' + ch.name + '</div>';
+                    var chSections = [
+                        {label: 'Relationship with Parents', items: ch.relationship_with_parents, color: '#E91E63'},
+                        {label: 'Education & Career Inclination', items: ch.education_career, color: '#4CAF50'},
+                    ];
+                    chSections.forEach(function(s) {
+                        html += '<div style="margin-bottom:6px;"><span style="color:' + s.color + ';font-weight:600;font-size:0.9em;">' + s.label + ':</span>';
+                        s.items.forEach(function(item) {
+                            html += '<div style="padding:3px 0 3px 10px;font-size:0.83em;color:#D0D0D0;border-left:2px solid ' + s.color + ';margin-top:2px;">' + item + '</div>';
+                        });
+                        html += '</div>';
+                    });
+                    html += '</div>';
+                });
+                html += '</div>';
+            }
+
+            html += '<div class="section"><div class="section-title">Business & Financial Decisions (Vyapaaram)</div>';
+            var br = data.business_recommendations;
+            html += '<div class="card" style="border-left:3px solid #FFD700;">';
+            var bizItems = [
+                {label: 'Lead Business', value: br.best_business_person, color: '#4CAF50'},
+                {label: 'Investment on Name', value: br.investment_person, color: '#FFD700'},
+                {label: 'Property Registration', value: br.property_person, color: '#2196F3'},
+            ];
+            html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;">';
+            bizItems.forEach(function(b) {
+                html += '<div><span style="color:#B0B0B0;font-size:0.85em;">' + b.label + ':</span><br/><span style="color:' + b.color + ';font-weight:600;font-size:1.05em;">' + b.value + '</span></div>';
+            });
+            html += '</div>';
+            html += '<div style="font-size:0.85em;color:#D0D0D0;padding:8px;background:rgba(255,255,255,0.03);border-radius:4px;">' + br.reasoning + '</div>';
+            html += '<div style="margin-top:8px;font-size:0.85em;color:#808080;">Primary Strength: ' + br.primary_strength + ' | Spouse Strength: ' + br.spouse_strength + '</div>';
+            html += '</div></div>';
+
+            html += '<div class="section"><div class="section-title">Timing - Shubha & Ashubha Dashalu</div>';
+            var tm = data.timing;
+            html += '<div class="card"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">';
+            var timingSections = [
+                {label: 'Good Periods', items: tm.good, color: '#4CAF50', icon: '\u2714'},
+                {label: 'Moderate Periods', items: tm.moderate, color: '#FF9800', icon: '\u26A0'},
+                {label: 'Risk Periods', items: tm.risk, color: '#f44336', icon: '\u2718'},
+            ];
+            timingSections.forEach(function(ts) {
+                html += '<div><div style="font-weight:600;color:' + ts.color + ';margin-bottom:6px;">' + ts.icon + ' ' + ts.label + '</div>';
+                if (ts.items && ts.items.length > 0) {
+                    ts.items.forEach(function(item) {
+                        html += '<div style="padding:4px 0 4px 10px;font-size:0.83em;color:#D0D0D0;border-left:2px solid ' + ts.color + ';margin-bottom:3px;">' + item + '</div>';
+                    });
+                } else {
+                    html += '<div style="font-size:0.83em;color:#808080;">None identified</div>';
+                }
+                html += '</div>';
+            });
+            html += '</div></div></div>';
+
+            html += '<div class="section"><div class="section-title">Family Risks & Caution (Savathanam)</div>';
+            var rk = data.risks;
+            html += '<div class="card">';
+            var riskSections = [
+                {label: 'Financial Risks', items: rk.financial, color: '#FFD700'},
+                {label: 'Relationship Issues', items: rk.relationship, color: '#E91E63'},
+                {label: 'Health Concerns', items: rk.health, color: '#f44336'},
+            ];
+            riskSections.forEach(function(rs) {
+                if (rs.items && rs.items.length > 0) {
+                    html += '<div style="margin-bottom:10px;"><div style="font-weight:600;color:' + rs.color + ';margin-bottom:4px;">' + rs.label + '</div>';
+                    rs.items.forEach(function(item) {
+                        html += '<div style="padding:4px 0 4px 10px;font-size:0.85em;color:#D0D0D0;border-left:2px solid ' + rs.color + ';margin-bottom:3px;">' + item + '</div>';
+                    });
+                    html += '</div>';
+                }
+            });
+            if ((!rk.financial || rk.financial.length === 0) && (!rk.relationship || rk.relationship.length === 0) && (!rk.health || rk.health.length === 0)) {
+                html += '<div style="font-size:0.85em;color:#4CAF50;">No major family risks detected</div>';
+            }
+            html += '</div></div>';
+
+            html += '<div class="section"><div class="section-title">Family Remedies (Parikaramulu)</div>';
+            html += '<div class="card" style="border-left:3px solid #9C27B0;">';
+            if (data.remedies && data.remedies.length > 0) {
+                data.remedies.forEach(function(r) {
+                    html += '<div style="padding:5px 0 5px 12px;font-size:0.85em;color:#D0D0D0;border-left:2px solid #9C27B0;margin-bottom:4px;">' + r + '</div>';
+                });
+            }
+            html += '</div></div>';
+
+            html += '<div class="section"><div class="section-title">Final Action Plan (Charama Sri)</div>';
+            html += '<div class="card" style="border-left:3px solid #4CAF50;background:rgba(76,175,80,0.05);">';
+            if (data.final_action_plan && data.final_action_plan.length > 0) {
+                data.final_action_plan.forEach(function(a, i) {
+                    html += '<div style="padding:6px 0 6px 12px;font-size:0.9em;color:#D0D0D0;border-left:2px solid #4CAF50;margin-bottom:4px;"><span style="color:#4CAF50;font-weight:600;">' + (i + 1) + '.</span> ' + a + '</div>';
+                });
+            }
+            html += '</div></div>';
+
+            html += refBlock(data.reference);
+            el.innerHTML = html;
+            } catch(e) { console.error('Family analysis display error:', e); el.innerHTML = '<div style="color:#f44336;">Error displaying results: ' + e.message + '</div>'; }
+        }
+
+        function toggleSettings() {
+            const panel = document.getElementById('settingsPanel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+
+        async function saveGroqKey() {
+            const key = document.getElementById('groqKeyInput').value.trim();
+            if (!key) return;
+            try {
+                await fetch('/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ groq_api_key: key })
+                });
+                document.getElementById('apiKeyStatus').textContent = 'Groq connected! AI answers active.';
+                document.getElementById('apiKeyStatus').style.color = '#6ee7b7';
+                document.getElementById('aiStatusText').textContent = 'AI-powered astrologer (Groq)';
+                document.getElementById('aiStatusText').style.color = '#6ee7b7';
+            } catch (e) {
+                document.getElementById('apiKeyStatus').textContent = 'Failed to save.';
+                document.getElementById('apiKeyStatus').style.color = '#f87171';
+            }
+        }
+
+        async function saveGeminiKey() {
+            const key = document.getElementById('geminiKeyInput').value.trim();
+            if (!key) return;
+            try {
+                await fetch('/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ gemini_api_key: key })
+                });
+                document.getElementById('apiKeyStatus').textContent = 'Gemini connected! AI answers active.';
+                document.getElementById('apiKeyStatus').style.color = '#6ee7b7';
+                document.getElementById('aiStatusText').textContent = 'AI-powered astrologer (Gemini)';
+                document.getElementById('aiStatusText').style.color = '#6ee7b7';
+            } catch (e) {
+                document.getElementById('apiKeyStatus').textContent = 'Failed to save.';
+                document.getElementById('apiKeyStatus').style.color = '#f87171';
+            }
+        }
+
+        async function clearAllKeys() {
+            document.getElementById('groqKeyInput').value = '';
+            document.getElementById('geminiKeyInput').value = '';
+            try {
+                await fetch('/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ gemini_api_key: '', groq_api_key: '' })
+                });
+                document.getElementById('apiKeyStatus').textContent = 'AI disabled. Using rule-based answers.';
+                document.getElementById('apiKeyStatus').style.color = '#fbbf24';
+                document.getElementById('aiStatusText').textContent = 'Ask questions about your horoscope';
+                document.getElementById('aiStatusText').style.color = '';
+            } catch (e) {}
+        }
+
+        async function loadApiKeyStatus() {
+            try {
+                const res = await fetch('/api/settings');
+                const data = await res.json();
+                if (data.has_api_key) {
+                    const p = data.provider || 'unknown';
+                    document.getElementById('aiStatusText').textContent = 'AI-powered astrologer (' + p + ')';
+                    document.getElementById('aiStatusText').style.color = '#6ee7b7';
+                    let msg = p.toUpperCase() + ' connected';
+                    if (data.groq_key_preview) msg += ' | Groq: ' + data.groq_key_preview;
+                    if (data.gemini_key_preview) msg += ' | Gemini: ' + data.gemini_key_preview;
+                    document.getElementById('apiKeyStatus').textContent = msg;
+                    document.getElementById('apiKeyStatus').style.color = '#6ee7b7';
+                }
+            } catch (e) {}
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addChatMessage(text, 'user');
+            input.value = '';
+
+            addChatMessage('Analyzing your question against your birth chart...', 'system');
+
+            try {
+                const res = await fetch('/api/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: text })
+                });
+
+                if (!res.ok) throw new Error('Failed to get response');
+
+                const data = await res.json();
+                const messages = document.querySelectorAll('.chat-message.system');
+
+                const lastSystemMsg = messages[messages.length - 1];
+                if (lastSystemMsg) {
+                    lastSystemMsg.remove();
+                }
+
+                let answer = data.answer || data.response || data.message || 'I need your birth chart to answer that. Please generate it first.';
+                if (data.source === 'gemini') {
+                    answer = answer;
+                }
+
+                addChatMessage(answer, 'system');
+            } catch (err) {
+                const messages = document.querySelectorAll('.chat-message.system');
+                const lastSystemMsg = messages[messages.length - 1];
+                if (lastSystemMsg) lastSystemMsg.remove();
+
+                addChatMessage('Sorry, I encountered an error. Please try again.', 'system');
+            }
+        }
+
+        function askQuickQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+
+        function addChatMessage(text, sender) {
+            const container = document.getElementById('chatMessages');
+
+            const greeting = container.querySelector('.chat-greeting');
+            if (greeting) greeting.remove();
+
+            const msg = document.createElement('div');
+            msg.className = `chat-message ${sender}`;
+
+            const avatar = sender === 'user' ? '👤' : '🔮';
+
+            msg.innerHTML = `
+                <div class="chat-avatar">${avatar}</div>
+                <div class="chat-bubble">${text}</div>
+            `;
+
+            container.appendChild(msg);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+
+        function showNotification(message, type) {
+            const colors = {
+                success: 'var(--success)',
+                error: 'var(--danger)',
+                info: 'var(--info)'
+            };
+
+            const note = document.createElement('div');
+            note.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                padding: 14px 24px;
+                background: var(--bg-card);
+                border: 1px solid ${colors[type] || colors.info};
+                border-radius: 12px;
+                color: ${colors[type] || colors.info};
+                font-size: 0.9em;
+                z-index: 2000;
+                animation: slideUp 0.4s ease;
+                backdrop-filter: blur(10px);
+            `;
+            note.textContent = message;
+            document.body.appendChild(note);
+
+            setTimeout(() => {
+                note.style.opacity = '0';
+                note.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => note.remove(), 300);
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            createStars();
+            loadApiKeyStatus();
+
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function () {
+                    loadTab(this.dataset.tab);
+                });
+            });
+
+            // Load saved birth details from localStorage
+            const saved = localStorage.getItem('vedic_birth_details');
+            if (saved) {
+                try {
+                    const d = JSON.parse(saved);
+                    if (d.dob) document.getElementById('dob').value = d.dob;
+                    if (d.tob) document.getElementById('tob').value = d.tob;
+                    if (d.placeName) document.getElementById('placeName').value = d.placeName;
+                    if (d.latitude) document.getElementById('latitude').value = d.latitude;
+                    if (d.longitude) document.getElementById('longitude').value = d.longitude;
+                } catch (e) {}
+            } else {
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('dob').value = today;
+            }
+
+            restoreFamilyForm();
+        });
+
+        function saveFamilyForm() {
+            try {
+                var children = [];
+                document.querySelectorAll('.child-entry').forEach(function(entry) {
+                    children.push({
+                        name: entry.querySelector('.child-name') ? entry.querySelector('.child-name').value : '',
+                        date: entry.querySelector('.child-date') ? entry.querySelector('.child-date').value : '',
+                        time: entry.querySelector('.child-time') ? entry.querySelector('.child-time').value : '',
+                        place: entry.querySelector('.child-place') ? entry.querySelector('.child-place').value : '',
+                        lat: entry.querySelector('.child-lat') ? entry.querySelector('.child-lat').value : '',
+                        lon: entry.querySelector('.child-lon') ? entry.querySelector('.child-lon').value : '',
+                    });
+                });
+                localStorage.setItem('vedic_family_form', JSON.stringify({
+                    fp_name: document.getElementById('fp-name') ? document.getElementById('fp-name').value : '',
+                    fp_date: document.getElementById('fp-date') ? document.getElementById('fp-date').value : '',
+                    fp_time: document.getElementById('fp-time') ? document.getElementById('fp-time').value : '',
+                    fp_place: document.getElementById('fp-place') ? document.getElementById('fp-place').value : '',
+                    fp_lat: document.getElementById('fp-lat') ? document.getElementById('fp-lat').value : '',
+                    fp_lon: document.getElementById('fp-lon') ? document.getElementById('fp-lon').value : '',
+                    fs_name: document.getElementById('fs-name') ? document.getElementById('fs-name').value : '',
+                    fs_date: document.getElementById('fs-date') ? document.getElementById('fs-date').value : '',
+                    fs_time: document.getElementById('fs-time') ? document.getElementById('fs-time').value : '',
+                    fs_place: document.getElementById('fs-place') ? document.getElementById('fs-place').value : '',
+                    fs_lat: document.getElementById('fs-lat') ? document.getElementById('fs-lat').value : '',
+                    fs_lon: document.getElementById('fs-lon') ? document.getElementById('fs-lon').value : '',
+                    children: children,
+                }));
+            } catch (e) {}
+        }
+
+        function restoreFamilyForm() {
+            try {
+                var saved = localStorage.getItem('vedic_family_form');
+                if (!saved) return;
+                var d = JSON.parse(saved);
+                if (d.fp_name && document.getElementById('fp-name')) document.getElementById('fp-name').value = d.fp_name;
+                if (d.fp_date && document.getElementById('fp-date')) document.getElementById('fp-date').value = d.fp_date;
+                if (d.fp_time && document.getElementById('fp-time')) document.getElementById('fp-time').value = d.fp_time;
+                if (d.fp_place && document.getElementById('fp-place')) document.getElementById('fp-place').value = d.fp_place;
+                if (d.fp_lat && document.getElementById('fp-lat')) document.getElementById('fp-lat').value = d.fp_lat;
+                if (d.fp_lon && document.getElementById('fp-lon')) document.getElementById('fp-lon').value = d.fp_lon;
+                if (d.fs_name && document.getElementById('fs-name')) document.getElementById('fs-name').value = d.fs_name;
+                if (d.fs_date && document.getElementById('fs-date')) document.getElementById('fs-date').value = d.fs_date;
+                if (d.fs_time && document.getElementById('fs-time')) document.getElementById('fs-time').value = d.fs_time;
+                if (d.fs_place && document.getElementById('fs-place')) document.getElementById('fs-place').value = d.fs_place;
+                if (d.fs_lat && document.getElementById('fs-lat')) document.getElementById('fs-lat').value = d.fs_lat;
+                if (d.fs_lon && document.getElementById('fs-lon')) document.getElementById('fs-lon').value = d.fs_lon;
+                if (d.children && d.children.length > 0) {
+                    var container = document.getElementById('childrenContainer');
+                    container.innerHTML = '';
+                    d.children.forEach(function(child, idx) {
+                        addChild();
+                        var entries = container.querySelectorAll('.child-entry');
+                        var entry = entries[entries.length - 1];
+                        if (child.name && entry.querySelector('.child-name')) entry.querySelector('.child-name').value = child.name;
+                        if (child.date && entry.querySelector('.child-date')) entry.querySelector('.child-date').value = child.date;
+                        if (child.time && entry.querySelector('.child-time')) entry.querySelector('.child-time').value = child.time;
+                        if (child.place && entry.querySelector('.child-place')) entry.querySelector('.child-place').value = child.place;
+                        if (child.lat && entry.querySelector('.child-lat')) entry.querySelector('.child-lat').value = child.lat;
+                        if (child.lon && entry.querySelector('.child-lon')) entry.querySelector('.child-lon').value = child.lon;
+                    });
+                }
+            } catch (e) {}
+        }
+    </script>
+</body>
+</html>

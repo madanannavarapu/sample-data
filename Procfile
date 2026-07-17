@@ -1,0 +1,1 @@
+web: gunicorn vedic_astrology.web.app:app

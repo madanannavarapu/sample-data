@@ -1,0 +1,10 @@
+# Vedic Astrology System - Dependencies
+# All dependencies are free and open-source
+
+# Swiss Ephemeris for planetary calculations
+# Free for non-commercial use
+pyswisseph>=2.10.3.2
+
+# No other dependencies required
+# The system is designed to work with minimal dependencies
+# and can even run without pyswisseph (with approximate calculations)

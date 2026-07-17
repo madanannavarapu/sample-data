@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: vedic-astrology
+    runtime: python
+    buildCommand: pip install -r vedic_astrology/web/requirements.txt
+    startCommand: gunicorn vedic_astrology.web.app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
