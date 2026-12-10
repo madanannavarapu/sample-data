@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYROS Café — 3D Render</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a2e; overflow: hidden; font-family: system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; top: 16px; left: 16px; z-index: 10;
+    background: rgba(0,0,0,0.7); border-radius: 12px; padding: 16px 20px;
+    color: #e2e8f0; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);
+    max-width: 280px;
+  }
+  #ui h1 { font-size: 16px; font-weight: 600; margin-bottom: 4px; color: #f8fafc; }
+  #ui p { font-size: 11px; color: #94a3b8; margin-bottom: 12px; }
+  #ui .stat { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  #ui .stat span:last-child { color: #4ade80; font-weight: 600; }
+  #controls {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+    display: flex; gap: 8px;
+  }
+  #controls button {
+    padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.6); color: #e2e8f0; cursor: pointer; font-size: 12px;
+    backdrop-filter: blur(10px); transition: all 0.2s;
+  }
+  #controls button:hover { background: rgba(255,255,255,0.1); border-color: #4ade80; }
+  #controls button.active { background: #16a34a; border-color: #16a34a; color: #fff; }
+  #screenshot-btn { position: fixed; top: 16px; right: 16px; z-index: 10; }
+</style>
+</head>
+<body>
+
+<div id="ui">
+  <h1>GYROS Café</h1>
+  <p>104-Seat 3D Layout · Drag to rotate · Scroll to zoom</p>
+  <div class="stat"><span>West Banquette</span><span>20 seats</span></div>
+  <div class="stat"><span>Central Double Spine</span><span>40 seats</span></div>
+  <div class="stat"><span>SW L-Booth</span><span>8 seats</span></div>
+  <div class="stat"><span>South Window</span><span>14 seats</span></div>
+  <div class="stat"><span>East / Pillar</span><span>6 seats</span></div>
+  <div class="stat"><span>Counter Stools</span><span>6 seats</span></div>
+  <div class="stat"><span>Kitchen / Misc</span><span>10 seats</span></div>
+  <div class="stat" style="border-top: 1px solid rgba(255,255,255,0.2); margin-top: 4px; padding-top: 8px;"><span style="font-weight:700">TOTAL</span><span style="font-size:14px">104 seats</span></div>
+</div>
+
+<div id="controls">
+  <button class="active" onclick="setView('iso')">Isometric</button>
+  <button onclick="setView('top')">Top Down</button>
+  <button onclick="setView('front')">Front</button>
+  <button onclick="setView('side')">Side</button>
+  <button onclick="toggleRoof()">Toggle Roof</button>
+  <button onclick="toggleLighting()">Toggle Lights</button>
+</div>
+
+<button id="screenshot-btn" onclick="takeScreenshot()">📸 Screenshot</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ===== SCENE SETUP =====
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1a2e);
+scene.fog = new THREE.Fog(0x1a1a2e, 30, 60);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+document.body.appendChild(renderer.domElement);
+
+// ===== MATERIALS =====
+const floorMat = new THREE.MeshStandardMaterial({ color: 0xd4c4b0, roughness: 0.8, metalness: 0.05 });
+const wallMat = new THREE.MeshStandardMaterial({ color: 0xf0ebe4, roughness: 0.9 });
+const wallSideMat = new THREE.MeshStandardMaterial({ color: 0xe0dbd4, roughness: 0.9 });
+const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xa8d8f0, transparent: true, opacity: 0.25, roughness: 0.05, metalness: 0.1, transmission: 0.8 });
+const woodMat = new THREE.MeshStandardMaterial({ color: 0xc4956a, roughness: 0.5, metalness: 0.05 });
+const woodDarkMat = new THREE.MeshStandardMaterial({ color: 0x8b6040, roughness: 0.6, metalness: 0.05 });
+const leatherMat = new THREE.MeshStandardMaterial({ color: 0x4a2818, roughness: 0.6, metalness: 0.0 });
+const leatherBackMat = new THREE.MeshStandardMaterial({ color: 0x3a2010, roughness: 0.7, metalness: 0.0 });
+const chairMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.3 });
+const chairLegMat = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.3, metalness: 0.5 });
+const counterMat = new THREE.MeshStandardMaterial({ color: 0xe8d8c0, roughness: 0.4, metalness: 0.05 });
+const counterBaseMat = new THREE.MeshStandardMaterial({ color: 0x6b4830, roughness: 0.5, metalness: 0.05 });
+const kitchenMat = new THREE.MeshStandardMaterial({ color: 0x5b6270, roughness: 0.5, metalness: 0.2 });
+const kitchenSideMat = new THREE.MeshStandardMaterial({ color: 0x4b5260, roughness: 0.5, metalness: 0.2 });
+const stoolMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.5, metalness: 0.1 });
+const pillarMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.6, metalness: 0.15 });
+const greenBadge = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.3, metalness: 0.1 });
+
+// ===== HELPERS =====
+function box(w, h, d, mat) {
+  const g = new THREE.BoxGeometry(w, h, d);
+  const m = new THREE.Mesh(g, mat);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  return m;
+}
+
+function cyl(rTop, rBot, h, mat, segs = 16) {
+  const g = new THREE.CylinderGeometry(rTop, rBot, h, segs);
+  const m = new THREE.Mesh(g, mat);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  return m;
+}
+
+function chair(x, y, z) {
+  const g = new THREE.Group();
+  // Seat
+  const seat = box(0.28, 0.04, 0.28, chairMat);
+  seat.position.set(0, 0.44, 0);
+  g.add(seat);
+  // Back
+  const back = box(0.28, 0.28, 0.04, chairMat);
+  back.position.set(0, 0.58, -0.12);
+  g.add(back);
+  // Legs
+  const legGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.44, 8);
+  const positions = [[-0.1, 0.22, -0.1], [0.1, 0.22, -0.1], [-0.1, 0.22, 0.1], [0.1, 0.22, 0.1]];
+  positions.forEach(p => {
+    const leg = new THREE.Mesh(legGeo, chairLegMat);
+    leg.position.set(...p);
+    g.add(leg);
+  });
+  g.position.set(x, y, z);
+  g.castShadow = true;
+  return g;
+}
+
+function table2(x, y, z, rotY = 0) {
+  const g = new THREE.Group();
+  // Top
+  const top = box(0.6, 0.035, 0.5, woodMat);
+  top.position.set(0, 0.74, 0);
+  g.add(top);
+  // Pedestal
+  const ped = cyl(0.04, 0.04, 0.74, chairLegMat);
+  ped.position.set(0, 0.37, 0);
+  g.add(ped);
+  // Base
+  const base = box(0.35, 0.02, 0.35, chairLegMat);
+  base.position.set(0, 0.01, 0);
+  g.add(base);
+  g.position.set(x, y, z);
+  g.rotation.y = rotY;
+  g.castShadow = true;
+  return g;
+}
+
+function table4(x, y, z, rotY = 0) {
+  const g = new THREE.Group();
+  const top = box(0.75, 0.035, 0.6, woodMat);
+  top.position.set(0, 0.74, 0);
+  g.add(top);
+  const ped = cyl(0.05, 0.05, 0.74, chairLegMat);
+  ped.position.set(0, 0.37, 0);
+  g.add(ped);
+  const base = box(0.4, 0.02, 0.4, chairLegMat);
+  base.position.set(0, 0.01, 0);
+  g.add(base);
+  g.position.set(x, y, z);
+  g.rotation.y = rotY;
+  g.castShadow = true;
+  return g;
+}
+
+// ===== ROOM =====
+const roomW = 10.3;  // 33.9 ft
+const roomD = 17.4;  // 57.2 ft
+const wallH = 3.5;
+
+// Floor
+const floor = box(roomW, 0.1, roomD, floorMat);
+floor.position.set(0, -0.05, 0);
+floor.receiveShadow = true;
+scene.add(floor);
+
+// North wall
+const northWall = box(roomW, wallH, 0.15, wallMat);
+northWall.position.set(0, wallH/2, -roomD/2);
+scene.add(northWall);
+
+// East wall
+const eastWall = box(0.15, wallH, roomD, wallSideMat);
+eastWall.position.set(roomW/2, wallH/2, 0);
+scene.add(eastWall);
+
+// West glass facade (angled slightly)
+const glassGroup = new THREE.Group();
+for (let i = 0; i < 8; i++) {
+  const panel = box(0.08, wallH - 0.3, roomD / 8 - 0.1, glassMat);
+  panel.position.set(-roomW/2 + 0.04, wallH/2, -roomD/2 + (roomD/8) * i + roomD/16);
+  glassGroup.add(panel);
+  // Mullion
+  const mullion = box(0.03, wallH, 0.04, chairLegMat);
+  mullion.position.set(-roomW/2 + 0.015, wallH/2, -roomD/2 + (roomD/8) * (i+1));
+  glassGroup.add(mullion);
+}
+scene.add(glassGroup);
+
+// South wall (partial - has windows)
+const southWall = box(roomW, wallH, 0.15, wallMat);
+southWall.position.set(0, wallH/2, roomD/2);
+scene.add(southWall);
+
+// ===== KITCHEN =====
+const kitchenG = new THREE.Group();
+const kFloor = box(3.5, 0.15, 4, kitchenMat);
+kFloor.position.set(roomW/2 - 1.75, 0.075, -roomD/2 + 2);
+kitchenG.add(kFloor);
+const kWall1 = box(3.5, wallH, 0.12, kitchenSideMat);
+kWall1.position.set(roomW/2 - 1.75, wallH/2, -roomD/2 + 4);
+kitchenG.add(kWall1);
+const kWall2 = box(0.12, wallH, 4, kitchenSideMat);
+kWall2.position.set(roomW/2 - 3.5, wallH/2, -roomD/2 + 2);
+kitchenG.add(kWall2);
+// Kitchen equipment
+const fridge = box(0.8, 1.8, 0.7, kitchenMat);
+fridge.position.set(roomW/2 - 0.5, 0.9, -roomD/2 + 1);
+kitchenG.add(fridge);
+const stove = box(1.2, 0.9, 0.7, kitchenMat);
+stove.position.set(roomW/2 - 1.5, 0.45, -roomD/2 + 1);
+kitchenG.add(stove);
+scene.add(kitchenG);
+
+// ===== JUICE BAR COUNTER =====
+const counterG = new THREE.Group();
+// Counter top
+const cTop = box(5, 0.08, 0.8, counterMat);
+cTop.position.set(-1, 1.1, -roomD/2 + 2);
+counterG.add(cTop);
+// Counter base
+const cBase = box(5, 1.1, 0.75, counterBaseMat);
+cBase.position.set(-1, 0.55, -roomD/2 + 2);
+counterG.add(cBase);
+// Bar stools
+for (let i = 0; i < 6; i++) {
+  const stoolSeat = cyl(0.15, 0.15, 0.06, stoolMat);
+  stoolSeat.position.set(-3 + i * 0.8, 0.75, -roomD/2 + 1.5);
+  counterG.add(stoolSeat);
+  const stoolLeg = cyl(0.02, 0.025, 0.75, chairLegMat);
+  stoolLeg.position.set(-3 + i * 0.8, 0.375, -roomD/2 + 1.5);
+  counterG.add(stoolLeg);
+  const stoolBase = cyl(0.12, 0.12, 0.02, chairLegMat);
+  stoolBase.position.set(-3 + i * 0.8, 0.01, -roomD/2 + 1.5);
+  counterG.add(stoolBase);
+}
+scene.add(counterG);
+
+// ===== WEST BANQUETTE — 5 pods × 4 seats = 20 =====
+for (let i = 0; i < 5; i++) {
+  const z = -roomD/2 + 5 + i * 2.8;
+  const x = -roomW/2 + 0.8;
+  
+  // Banquette seat
+  const seat = box(0.55, 0.45, 1.2, leatherMat);
+  seat.position.set(x, 0.225, z);
+  scene.add(seat);
+  
+  // Banquette backrest
+  const back = box(0.08, 0.7, 1.2, leatherBackMat);
+  back.position.set(x - 0.24, 0.6, z);
+  scene.add(back);
+  
+  // Backrest top detail
+  const backTop = box(0.12, 0.08, 1.2, leatherMat);
+  backTop.position.set(x - 0.2, 0.98, z);
+  scene.add(backTop);
+  
+  // Table
+  scene.add(table2(x + 0.65, 0, z, 0));
+  
+  // Chairs (2)
+  scene.add(chair(x + 1.0, 0, z - 0.3));
+  scene.add(chair(x + 1.0, 0, z + 0.3));
+}
+
+// ===== CENTRAL DOUBLE BANQUETTE — 40 seats =====
+const centralX = -0.5;
+const centralStartZ = -roomD/2 + 6;
+const centralEndZ = roomD/2 - 4;
+const banquetteLen = centralEndZ - centralStartZ;
+
+// Banquette A (north side) - backrest facing north
+const banqA_back = box(0.1, 0.7, banquetteLen, leatherBackMat);
+banqA_back.position.set(centralX + 0.4, 0.6, (centralStartZ + centralEndZ) / 2);
+scene.add(banqA_back);
+
+const banqA_seat = box(0.55, 0.45, banquetteLen, leatherMat);
+banqA_seat.position.set(centralX + 0.4, 0.225, (centralStartZ + centralEndZ) / 2);
+scene.add(banqA_seat);
+
+const banqA_backTop = box(0.12, 0.08, banquetteLen, leatherMat);
+banqA_backTop.position.set(centralX + 0.36, 0.98, (centralStartZ + centralEndZ) / 2);
+scene.add(banqA_backTop);
+
+// Banquette B (south side) - backrest facing south
+const banqB_back = box(0.1, 0.7, banquetteLen, leatherBackMat);
+banqB_back.position.set(centralX - 0.4, 0.6, (centralStartZ + centralEndZ) / 2);
+scene.add(banqB_back);
+
+const banqB_seat = box(0.55, 0.45, banquetteLen, leatherMat);
+banqB_seat.position.set(centralX - 0.4, 0.225, (centralStartZ + centralEndZ) / 2);
+scene.add(banqB_seat);
+
+const banqB_backTop = box(0.12, 0.08, banquetteLen, leatherMat);
+banqB_backTop.position.set(centralX - 0.36, 0.98, (centralStartZ + centralEndZ) / 2);
+scene.add(banqB_backTop);
+
+// 10 tables between the two banquettes (5 per row)
+for (let i = 0; i < 5; i++) {
+  const z = centralStartZ + 1.5 + i * (banquetteLen / 5);
+  // Tables on east side
+  scene.add(table2(centralX + 0.1, 0, z, Math.PI/2));
+  // Tables on west side
+  scene.add(table2(centralX - 0.1, 0, z, Math.PI/2));
+}
+
+// Chairs for central spine
+for (let i = 0; i < 5; i++) {
+  const z = centralStartZ + 1.5 + i * (banquetteLen / 5);
+  // East chairs (facing west toward banquette A)
+  scene.add(chair(centralX + 0.9, 0, z));
+  // West chairs (facing east toward banquette B)
+  scene.add(chair(centralX - 0.9, 0, z));
+}
+
+// ===== SW L-SHAPED BOOTH — 8 seats =====
+const boothX = -roomW/2 + 1.5;
+const boothZ = roomD/2 - 3;
+
+// Horizontal banquette (along south wall direction)
+const boothH = box(2.5, 0.45, 0.55, leatherMat);
+boothH.position.set(boothX + 0.5, 0.225, boothZ - 0.5);
+scene.add(boothH);
+
+const boothH_back = box(2.5, 0.7, 0.08, leatherBackMat);
+boothH_back.position.set(boothX + 0.5, 0.6, boothZ - 0.76);
+scene.add(boothH_back);
+
+const boothH_backTop = box(2.5, 0.08, 0.12, leatherMat);
+boothH_backTop.position.set(boothX + 0.5, 0.98, boothZ - 0.72);
+scene.add(boothH_backTop);
+
+// Vertical banquette (along west wall direction)
+const boothV = box(0.55, 0.45, 1.8, leatherMat);
+boothV.position.set(boothX - 0.7, 0.225, boothZ + 0.4);
+scene.add(boothV);
+
+const boothV_back = box(0.08, 0.7, 1.8, leatherBackMat);
+boothV_back.position.set(boothX - 0.96, 0.6, boothZ + 0.4);
+scene.add(boothV_back);
+
+const boothV_backTop = box(0.12, 0.08, 1.8, leatherMat);
+boothV_backTop.position.set(boothX - 0.92, 0.98, boothZ + 0.4);
+scene.add(boothV_backTop);
+
+// Booth table
+scene.add(table4(boothX + 0.1, 0, boothZ + 0.1));
+
+// Booth chairs
+scene.add(chair(boothX + 0.8, 0, boothZ - 0.3));
+scene.add(chair(boothX + 0.8, 0, boothZ + 0.5));
+scene.add(chair(boothX + 0.1, 0, boothZ + 0.8));
+scene.add(chair(boothX - 0.4, 0, boothZ + 0.8));
+
+// ===== SOUTH WINDOW TABLES — 14 seats (7 × 2-top) =====
+for (let i = 0; i < 7; i++) {
+  const x = -roomW/2 + 2.5 + i * 1.1;
+  const z = roomD/2 - 1.2;
+  scene.add(table2(x, 0, z));
+  scene.add(chair(x, 0, z - 0.4));
+  scene.add(chair(x, 0, z + 0.4));
+}
+
+// ===== EAST PERIMETER — 6 seats (3 × 2-top) =====
+for (let i = 0; i < 3; i++) {
+  const z = -roomD/2 + 6 + i * 2.5;
+  const x = roomW/2 - 0.8;
+  scene.add(table2(x, 0, z));
+  scene.add(chair(x - 0.4, 0, z));
+  scene.add(chair(x + 0.4, 0, z));
+}
+
+// Pillars
+for (let i = 0; i < 2; i++) {
+  const z = -roomD/2 + 6 + i * 5;
+  const pillar = cyl(0.15, 0.15, wallH, pillarMat);
+  pillar.position.set(roomW/2 - 0.3, wallH/2, z);
+  scene.add(pillar);
+}
+
+// ===== LIGHTING =====
+const ambientLight = new THREE.AmbientLight(0xfff5e6, 0.4);
+scene.add(ambientLight);
+
+// Main sunlight from glass facade
+const sunLight = new THREE.DirectionalLight(0xfff8f0, 1.2);
+sunLight.position.set(-15, 12, 5);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.width = 2048;
+sunLight.shadow.mapSize.height = 2048;
+sunLight.shadow.camera.near = 0.5;
+sunLight.shadow.camera.far = 50;
+sunLight.shadow.camera.left = -15;
+sunLight.shadow.camera.right = 15;
+sunLight.shadow.camera.top = 15;
+sunLight.shadow.camera.bottom = -15;
+scene.add(sunLight);
+
+// Warm pendant lights above central spine
+const pendantPositions = [
+  [centralX, 2.8, centralStartZ + 2],
+  [centralX, 2.8, centralStartZ + banquetteLen * 0.33],
+  [centralX, 2.8, centralStartZ + banquetteLen * 0.66],
+  [centralX, 2.8, centralEndZ - 2],
+];
+
+const pendantLights = [];
+pendantPositions.forEach(pos => {
+  // Pendant fixture
+  const fixture = cyl(0.15, 0.2, 0.12, chairLegMat);
+  fixture.position.set(pos[0], pos[1], pos[2]);
+  scene.add(fixture);
+  
+  // Cord
+  const cord = cyl(0.005, 0.005, 0.7, chairLegMat);
+  cord.position.set(pos[0], pos[1] + 0.4, pos[2]);
+  scene.add(cord);
+  
+  // Point light
+  const pLight = new THREE.PointLight(0xffd699, 0.8, 8, 2);
+  pLight.position.set(pos[0], pos[1] - 0.2, pos[2]);
+  pLight.castShadow = true;
+  scene.add(pLight);
+  pendantLights.push(pLight);
+});
+
+// Fill light from south
+const fillLight = new THREE.DirectionalLight(0xfff0e0, 0.3);
+fillLight.position.set(5, 8, 15);
+scene.add(fillLight);
+
+// ===== CAMERA CONTROLS (manual orbit) =====
+let isDragging = false;
+let prevMouse = { x: 0, y: 0 };
+let cameraAngle = { theta: Math.PI * 0.25, phi: Math.PI * 0.3 };
+let cameraDistance = 22;
+
+function updateCamera() {
+  camera.position.x = cameraDistance * Math.sin(cameraAngle.theta) * Math.cos(cameraAngle.phi);
+  camera.position.y = cameraDistance * Math.sin(cameraAngle.phi);
+  camera.position.z = cameraDistance * Math.cos(cameraAngle.theta) * Math.cos(cameraAngle.phi);
+  camera.lookAt(0, 1, 0);
+}
+updateCamera();
+
+renderer.domElement.addEventListener('mousedown', (e) => { isDragging = true; prevMouse = { x: e.clientX, y: e.clientY }; });
+renderer.domElement.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
+  const dx = e.clientX - prevMouse.x;
+  const dy = e.clientY - prevMouse.y;
+  cameraAngle.theta -= dx * 0.005;
+  cameraAngle.phi = Math.max(0.1, Math.min(Math.PI * 0.45, cameraAngle.phi + dy * 0.005));
+  prevMouse = { x: e.clientX, y: e.clientY };
+  updateCamera();
+});
+renderer.domElement.addEventListener('mouseup', () => isDragging = false);
+renderer.domElement.addEventListener('mouseleave', () => isDragging = false);
+renderer.domElement.addEventListener('wheel', (e) => {
+  cameraDistance = Math.max(8, Math.min(40, cameraDistance + e.deltaY * 0.02));
+  updateCamera();
+});
+
+// ===== VIEW PRESETS =====
+function setView(view) {
+  document.querySelectorAll('#controls button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  switch(view) {
+    case 'iso':
+      cameraAngle = { theta: Math.PI * 0.25, phi: Math.PI * 0.3 };
+      cameraDistance = 22;
+      break;
+    case 'top':
+      cameraAngle = { theta: 0, phi: Math.PI * 0.48 };
+      cameraDistance = 20;
+      break;
+    case 'front':
+      cameraAngle = { theta: Math.PI * 0.5, phi: Math.PI * 0.15 };
+      cameraDistance = 24;
+      break;
+    case 'side':
+      cameraAngle = { theta: 0, phi: Math.PI * 0.15 };
+      cameraDistance = 24;
+      break;
+  }
+  updateCamera();
+}
+
+let roofVisible = false;
+let roofGroup;
+function toggleRoof() {
+  if (!roofGroup) {
+    roofGroup = box(roomW, 0.15, roomD, new THREE.MeshStandardMaterial({ color: 0xf5f0e8, roughness: 0.9, transparent: true, opacity: 0.4 }));
+    roofGroup.position.set(0, wallH, 0);
+  }
+  roofVisible = !roofVisible;
+  roofGroup.visible = roofVisible;
+  scene.add(roofGroup);
+}
+
+let lightsOn = true;
+function toggleLighting() {
+  lightsOn = !lightsOn;
+  ambientLight.intensity = lightsOn ? 0.4 : 0.1;
+  sunLight.intensity = lightsOn ? 1.2 : 0.2;
+  pendantLights.forEach(l => l.intensity = lightsOn ? 0.8 : 0);
+}
+
+function takeScreenshot() {
+  renderer.render(scene, camera);
+  const link = document.createElement('a');
+  link.download = 'gyros-cafe-3d.png';
+  link.href = renderer.domElement.toDataURL('image/png');
+  link.click();
+}
+
+// ===== ANIMATE =====
+function animate() {
+  requestAnimationFrame(animate);
+  renderer.render(scene, camera);
+}
+animate();
+
+// ===== RESIZE =====
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

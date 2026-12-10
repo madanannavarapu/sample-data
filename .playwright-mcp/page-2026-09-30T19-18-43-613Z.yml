@@ -1,0 +1,369 @@
+- generic [active] [ref=f3e1]:
+  - generic:
+    - link "Skip to Content":
+      - /url: "#main"
+  - generic [ref=f3e2]:
+    - banner [ref=f3e3]:
+      - generic [ref=f3e5]:
+        - link [ref=f3e6] [cursor=pointer]:
+          - /url: /in/partners
+          - img "Shopify" [ref=f3e7]
+        - navigation "Main" [ref=f3e8]:
+          - list [ref=f3e9]:
+            - listitem [ref=f3e10]:
+              - link "Find a partner" [ref=f3e12] [cursor=pointer]:
+                - /url: /in/partners/directory
+        - list [ref=f3e14]:
+          - listitem [ref=f3e15]:
+            - 'link "External source: Log in" [ref=f3e16] [cursor=pointer]':
+              - /url: https://partners.shopify.com/organizations
+              - text: Log in
+          - listitem [ref=f3e17]:
+            - link "Sign up" [ref=f3e18] [cursor=pointer]:
+              - /url: https://partners.shopify.com/signup?locale=en-IN
+    - main [ref=f3e19]:
+      - generic [ref=f3e21]:
+        - generic [ref=f3e23]:
+          - generic [ref=f3e24]:
+            - heading "Shopify partner program" [level=1] [ref=f3e25]
+            - paragraph [ref=f3e26]: Build fast. Earn more. Grow together.
+            - generic [ref=f3e27]: From your first app to your hundredth store, Shopify helps turn your best work into lasting income.
+          - 'link "External source: Become a partner (Opens in a new window)" [ref=f3e31] [cursor=pointer]':
+            - /url: https://partners.shopify.com/signup?locale=en-IN
+            - text: Become a partner
+        - img "Compilation of screenshots showing using Cursor AI to create a Shopify Hydrogen project" [ref=f3e34]
+      - generic [ref=f3e36]:
+        - generic [ref=f3e38]:
+          - heading "Get paid" [level=2] [ref=f3e39]
+          - paragraph [ref=f3e40]: $1,300,000,000 USD paid to partners in 2025
+        - generic [ref=f3e41]: Earn on apps, themes, store builds, referrals and more. Multiple revenue streams mean you control how you grow.
+      - generic [ref=f3e47]:
+        - generic [ref=f3e48]:
+          - img "A pile of Shopify app icons" [ref=f3e51]
+          - generic [ref=f3e52]:
+            - heading [level=3] [ref=f3e54]:
+              - link "Build apps" [ref=f3e55] [cursor=pointer]:
+                - /url: https://shopify.dev/docs/apps/build
+            - link "Shape how the world shops and sells. Build for buyers, merchants, or POS users and deploy your app across checkout, storefronts, and beyond." [ref=f3e58] [cursor=pointer]:
+              - /url: https://shopify.dev/docs/apps/build
+          - link "Link to the Shopify App documentation" [ref=f3e59] [cursor=pointer]:
+            - /url: https://shopify.dev/docs/apps/build
+        - generic [ref=f3e60]:
+          - img "Various store brand themes on a mobile device" [ref=f3e63]
+          - generic [ref=f3e64]:
+            - heading [level=3] [ref=f3e66]:
+              - link "Build stores" [ref=f3e67] [cursor=pointer]:
+                - /url: https://shopify.dev/docs/storefronts
+            - link "Transform how brands show up online. Create bespoke storefronts for merchants or sell public themes using Shopify’s flexible frameworks and APIs." [ref=f3e70] [cursor=pointer]:
+              - /url: https://shopify.dev/docs/storefronts
+          - link "Link to the Storefront documentation" [ref=f3e71] [cursor=pointer]:
+            - /url: https://shopify.dev/docs/storefronts
+        - generic [ref=f3e72]:
+          - img "Animation showing merchant revenue growing as partner services are applied." [ref=f3e75]
+          - generic [ref=f3e76]:
+            - heading [level=3] [ref=f3e78]:
+              - link "Build businesses" [ref=f3e79] [cursor=pointer]:
+                - /url: https://help.shopify.com/en/partners/partner-program/how-to-earn
+            - link "Deliver expert services that help merchants grow. Launch stores, migrate platforms, drive traffic, and everything in between." [ref=f3e82] [cursor=pointer]:
+              - /url: https://help.shopify.com/en/partners/partner-program/how-to-earn
+          - link "Link to the Shopify Partner Program" [ref=f3e83] [cursor=pointer]:
+            - /url: https://help.shopify.com/en/partners/partner-program/how-to-earn
+      - generic [ref=f3e85]:
+        - heading "Build for millions of merchants worldwide" [level=2] [ref=f3e87]
+        - group "Logos" [ref=f3e88]:
+          - list [ref=f3e89]:
+            - listitem [ref=f3e90]:
+              - img "Alo" [ref=f3e92]
+            - listitem [ref=f3e93]:
+              - img "vuori" [ref=f3e95]
+            - listitem [ref=f3e96]:
+              - img "Mejuri" [ref=f3e98]
+            - listitem [ref=f3e99]:
+              - img "MUJI" [ref=f3e101]
+            - listitem [ref=f3e102]:
+              - img "Glossier" [ref=f3e104]
+            - listitem [ref=f3e105]:
+              - img "Mattel" [ref=f3e107]
+            - listitem [ref=f3e108]:
+              - img "Gymshark" [ref=f3e110]
+            - listitem [ref=f3e111]:
+              - img "Poppi" [ref=f3e113]
+            - listitem [ref=f3e114]:
+              - img "Brooklinen" [ref=f3e116]
+            - listitem [ref=f3e117]:
+              - img "Dr Squatch" [ref=f3e119]
+            - listitem [ref=f3e120]:
+              - img "Leesa" [ref=f3e122]
+            - listitem [ref=f3e123]:
+              - img "Monos" [ref=f3e125]
+            - listitem [ref=f3e126]:
+              - img "Ruggable" [ref=f3e128]
+          - list [aria-hidden] [ref=f3e129]:
+            - listitem [ref=f3e130]
+            - listitem [ref=f3e133]
+            - listitem [ref=f3e136]
+            - listitem [ref=f3e139]
+            - listitem [ref=f3e142]
+            - listitem [ref=f3e145]
+            - listitem [ref=f3e148]
+            - listitem [ref=f3e151]
+            - listitem [ref=f3e154]
+            - listitem [ref=f3e157]
+            - listitem [ref=f3e160]
+            - listitem [ref=f3e163]
+            - listitem [ref=f3e166]
+      - generic [ref=f3e169]:
+        - generic [ref=f3e170]:
+          - generic [ref=f3e174]:
+            - heading "When merchants win, you win" [level=3] [ref=f3e175]
+            - generic [ref=f3e176]:
+              - text: Shopify converts up to 36% better than competitors
+              - superscript [ref=f3e177]: "1"
+              - text: . Better results drive higher retention, referrals, and recurring revenue.
+          - generic [ref=f3e181]:
+            - heading "Endless opportunity" [level=3] [ref=f3e182]
+            - generic [ref=f3e183]:
+              - text: Merchants make their first sale every 26 seconds
+              - superscript [ref=f3e184]: "2"
+              - text: . We ship 100s of new features every six months. Unlimited ways to earn.
+          - generic [ref=f3e188]:
+            - heading "Ship faster, earn sooner" [level=3] [ref=f3e189]
+            - generic [ref=f3e190]: Modern APIs, complete docs, and CLI tools get you from idea to launch in days, not weeks.
+        - paragraph [ref=f3e192]:
+          - superscript [ref=f3e193]: "1"
+          - text: Based on a study completed in April 2023 in partnership with a Big Three global management consulting company.
+          - superscript [ref=f3e194]: "2"
+          - text: On average, based on Shopify data from January to September 2025
+      - generic [ref=f3e195]:
+        - heading "Real partners. Real wins." [level=2] [ref=f3e200]
+        - region "Testimonials" [ref=f3e201]:
+          - group "Navigate testimonials" [ref=f3e202]:
+            - button "Previous Testimonial" [ref=f3e203] [cursor=pointer]
+            - button "Play Testimonial" [ref=f3e205] [cursor=pointer]
+            - button "Next Testimonial" [ref=f3e210] [cursor=pointer]
+          - group "1 of 5" [ref=f3e212]:
+            - img "Image of Emili Horncastle, Co-founder of Zapiet." [ref=f3e215]
+            - blockquote [ref=f3e217]:
+              - paragraph [ref=f3e218]: Shopify’s powerful APIs and world class documentation have helped us ship exceptional products at light speed, unlocking growth for our team and our merchants.
+              - generic [ref=f3e219]:
+                - paragraph [ref=f3e220]: Zapiet
+                - generic [ref=f3e221]:
+                  - strong [ref=f3e222]: Emili Horncastle
+                  - text: — Co-founder
+          - group [aria-hidden] [ref=f3e223]:
+            - generic [ref=f3e227]:
+              - blockquote:
+                - paragraph: We see higher win rates, stronger market demand, and stronger retention because we invest in the platform that is building exclusively for commerce.
+                - generic:
+                  - paragraph: Domaine
+                  - generic:
+                    - strong: Marko Bon
+                    - text: — Co-founder
+                  - link:
+                    - /url: /partners/blog/domaine-doubles-their-client-base-and-team-by-building-a-shopify-practice
+                    - text: Case study
+          - group [aria-hidden] [ref=f3e228]:
+            - generic [ref=f3e232]:
+              - blockquote:
+                - paragraph: Aligning closely with Shopify’s standards and product direction helped us create a faster, smoother app experience for merchants, and gave us more room to grow together.
+                - generic:
+                  - paragraph: Judge.me
+                  - generic:
+                    - strong: PJ Cellis
+                    - text: — Founder and CEO
+          - group [aria-hidden] [ref=f3e233]:
+            - generic [ref=f3e237]:
+              - blockquote:
+                - paragraph: One of the best things about the Shopify community is that it’s genuinely collaborative and open. There’s a ‘blue ocean’ of opportunity to build and partner as the market keeps expanding.
+                - generic:
+                  - paragraph: The Working Party
+                  - generic:
+                    - strong: Cal Wilson
+                    - text: — Founder and CEO
+          - group [aria-hidden] [ref=f3e238]:
+            - generic [ref=f3e242]:
+              - blockquote:
+                - paragraph: Shopify’s developer-friendly tools and active community make it easy to get started and keep building. If you want to build serious commerce features, this is the place.
+                - generic:
+                  - paragraph: Loop
+                  - generic:
+                    - strong: Hannah Bravo
+                    - text: — Founder and CEO
+      - generic [ref=f3e243]:
+        - generic [ref=f3e247]:
+          - heading "Community & Resources" [level=2] [ref=f3e248]
+          - paragraph [ref=f3e249]: Built to help you build.
+        - generic [ref=f3e250]:
+          - generic [ref=f3e251]:
+            - generic [ref=f3e255]:
+              - heading [level=3] [ref=f3e256]:
+                - link "Dev Docs" [ref=f3e257] [cursor=pointer]:
+                  - /url: https://shopify.dev/docs
+              - generic [ref=f3e258]: Get unstuck fast. Complete API references, guides, and code samples for every use case.
+            - generic [ref=f3e262]:
+              - heading [level=3] [ref=f3e263]:
+                - link "Dev Community Forum" [ref=f3e264] [cursor=pointer]:
+                  - /url: https://community.shopify.dev
+              - generic [ref=f3e265]: 100,000+ builders. Get help, swap solutions, and meet builders like you.
+            - generic [ref=f3e269]:
+              - heading [level=3] [ref=f3e270]:
+                - link "Partner Blog" [ref=f3e271] [cursor=pointer]:
+                  - /url: /partners/blog
+              - generic [ref=f3e272]: Partner success stories, best practices, and announcements to help you grow your business.
+            - generic [ref=f3e276]:
+              - heading [level=3] [ref=f3e277]:
+                - link "Shopify Devs on X" [ref=f3e278] [cursor=pointer]:
+                  - /url: https://x.com/ShopifyDevs
+              - generic [ref=f3e279]: New features, launches, and community highlights. Straight from @ShopifyDevs.
+            - generic [ref=f3e283]:
+              - heading [level=3] [ref=f3e284]:
+                - link "Built for Shopify" [ref=f3e285] [cursor=pointer]:
+                  - /url: https://shopify.dev/docs/built-for-shopify
+              - generic [ref=f3e286]: Build apps to Shopify’s highest quality standards and unlock exclusive growth opportunities.
+            - generic [ref=f3e290]:
+              - heading [level=3] [ref=f3e291]:
+                - link "Shopify Academy" [ref=f3e292] [cursor=pointer]:
+                  - /url: https://www.shopifyacademy.com
+              - generic [ref=f3e293]: Level up with courses, training, and certifications. Build the expertise merchants look for.
+          - generic [ref=f3e294]:
+            - generic [ref=f3e298]:
+              - heading [level=3] [ref=f3e299]:
+                - link "Shopify Editions" [ref=f3e300] [cursor=pointer]:
+                  - /url: /editions
+              - generic [ref=f3e301]: Every 6 months, Shopify rolls out 100s of new features and updates.
+            - generic [ref=f3e304]:
+              - heading [level=3] [ref=f3e305]:
+                - link "dot dev" [ref=f3e306] [cursor=pointer]:
+                  - /url: https://www.youtube.com/watch?v=IRuQRRc8Npo&list=PLvQF73bM4-5Wr_LdFZkrXqD9hpGhl8pjo&index=16
+              - generic [ref=f3e307]: Join us IRL. New features, live demos, and thousands of partners building on Shopify.
+      - generic [ref=f3e310]:
+        - generic [ref=f3e311]:
+          - heading "Shopify Partner Program" [level=2] [ref=f3e312]
+          - paragraph [ref=f3e313]: Ready to grow with Shopify?
+          - generic [ref=f3e314]: Join 100,000+ partners turning apps, storefronts, and services into lasting revenue.
+        - 'link "External source: Become a partner (Opens in a new window)" [ref=f3e318] [cursor=pointer]':
+          - /url: https://partners.shopify.com/signup?locale=en-IN
+          - text: Become a partner
+    - contentinfo [ref=f3e319]:
+      - link "Back to the top" [ref=f3e320] [cursor=pointer]:
+        - /url: "#main"
+      - list [ref=f3e321]:
+        - listitem [ref=f3e322]:
+          - heading "Shopify" [level=3] [ref=f3e323]
+          - list [ref=f3e324]:
+            - listitem [ref=f3e325]:
+              - link "What is Shopify?" [ref=f3e326] [cursor=pointer]:
+                - /url: /in/blog/what-is-shopify
+            - listitem [ref=f3e327]:
+              - link "Shopify Editions" [ref=f3e328] [cursor=pointer]:
+                - /url: /editions
+            - listitem [ref=f3e329]:
+              - link "Careers" [ref=f3e330] [cursor=pointer]:
+                - /url: https://www.shopify.com/careers
+            - listitem [ref=f3e331]:
+              - link "Investors" [ref=f3e332] [cursor=pointer]:
+                - /url: https://www.shopify.com/investors
+            - listitem [ref=f3e333]:
+              - link "Newsroom" [ref=f3e334] [cursor=pointer]:
+                - /url: https://www.shopify.com/news
+            - listitem [ref=f3e335]:
+              - link "Sustainability" [ref=f3e336] [cursor=pointer]:
+                - /url: /in/climate
+        - listitem [ref=f3e337]:
+          - heading "Ecosystem" [level=3] [ref=f3e338]
+          - list [ref=f3e339]:
+            - listitem [ref=f3e340]:
+              - link "Developer Docs" [ref=f3e341] [cursor=pointer]:
+                - /url: https://shopify.dev/docs
+            - listitem [ref=f3e342]:
+              - link "Theme Store" [ref=f3e343] [cursor=pointer]:
+                - /url: https://themes.shopify.com/
+            - listitem [ref=f3e344]:
+              - link "App Store" [ref=f3e345] [cursor=pointer]:
+                - /url: https://apps.shopify.com/
+            - listitem [ref=f3e346]:
+              - link "Partners" [ref=f3e347] [cursor=pointer]:
+                - /url: /in/partners
+            - listitem [ref=f3e348]:
+              - link "Affiliates" [ref=f3e349] [cursor=pointer]:
+                - /url: /in/affiliates
+        - listitem [ref=f3e350]:
+          - heading "Resources" [level=3] [ref=f3e351]
+          - list [ref=f3e352]:
+            - listitem [ref=f3e353]:
+              - link "Blog" [ref=f3e354] [cursor=pointer]:
+                - /url: /in/blog
+            - listitem [ref=f3e355]:
+              - link "Compare Shopify" [ref=f3e356] [cursor=pointer]:
+                - /url: /in/compare
+            - listitem [ref=f3e357]:
+              - link "Guides" [ref=f3e358] [cursor=pointer]:
+                - /url: /in/blog/topics/guides
+            - listitem [ref=f3e359]:
+              - link "Courses" [ref=f3e360] [cursor=pointer]:
+                - /url: https://www.shopifyacademy.com
+            - listitem [ref=f3e361]:
+              - link "Free Tools" [ref=f3e362] [cursor=pointer]:
+                - /url: /in/tools
+            - listitem [ref=f3e363]:
+              - link "Changelog" [ref=f3e364] [cursor=pointer]:
+                - /url: https://changelog.shopify.com
+        - listitem [ref=f3e365]:
+          - heading "Support" [level=3] [ref=f3e366]
+          - list [ref=f3e367]:
+            - listitem [ref=f3e368]:
+              - link "Shopify Help Center" [ref=f3e369] [cursor=pointer]:
+                - /url: https://help.shopify.com/en
+            - listitem [ref=f3e370]:
+              - link "Community Forum" [ref=f3e371] [cursor=pointer]:
+                - /url: https://community.shopify.com/
+            - listitem [ref=f3e372]:
+              - link "Hire a Partner" [ref=f3e373] [cursor=pointer]:
+                - /url: /in/partners/directory
+            - listitem [ref=f3e374]:
+              - link "Service Status" [ref=f3e375] [cursor=pointer]:
+                - /url: https://shopifystatus.com
+      - generic [ref=f3e376]:
+        - 'button "Region Navigation. Current: India" [ref=f3e379] [cursor=pointer]':
+          - generic [ref=f3e380]: India | English
+        - list [ref=f3e385]:
+          - listitem [ref=f3e386]:
+            - link "Terms of Service" [ref=f3e387] [cursor=pointer]:
+              - /url: /in/legal/terms
+          - listitem [ref=f3e388]:
+            - link "Legal" [ref=f3e389] [cursor=pointer]:
+              - /url: /in/legal
+          - listitem [ref=f3e390]:
+            - link "Privacy Policy" [ref=f3e391] [cursor=pointer]:
+              - /url: /in/legal/privacy
+          - listitem [ref=f3e392]:
+            - link "Sitemap" [ref=f3e393] [cursor=pointer]:
+              - /url: /in/sitemap
+          - listitem [ref=f3e394]:
+            - link [ref=f3e395] [cursor=pointer]:
+              - /url: https://privacy.shopify.com/en
+              - generic [ref=f3e396]:
+                - text: Your Privacy Choices
+                - img "California Consumer Privacy Act (CCPA) Opt-Out Icon" [ref=f3e397]
+        - list [ref=f3e398]:
+          - listitem [ref=f3e399]:
+            - 'link "External source: Facebook (Opens in a new window)" [ref=f3e400] [cursor=pointer]':
+              - /url: https://www.facebook.com/shopify
+          - listitem [ref=f3e401]:
+            - 'link "External source: Twitter (Opens in a new window)" [ref=f3e402] [cursor=pointer]':
+              - /url: https://twitter.com/shopify
+          - listitem [ref=f3e403]:
+            - 'link "External source: YouTube (Opens in a new window)" [ref=f3e404] [cursor=pointer]':
+              - /url: https://www.youtube.com/user/shopify
+          - listitem [ref=f3e405]:
+            - 'link "External source: Instagram (Opens in a new window)" [ref=f3e406] [cursor=pointer]':
+              - /url: https://www.instagram.com/shopify/
+          - listitem [ref=f3e407]:
+            - 'link "External source: TikTok (Opens in a new window)" [ref=f3e408] [cursor=pointer]':
+              - /url: https://www.tiktok.com/@shopify
+          - listitem [ref=f3e409]:
+            - 'link "External source: LinkedIn (Opens in a new window)" [ref=f3e410] [cursor=pointer]':
+              - /url: https://www.linkedin.com/company/shopify
+          - listitem [ref=f3e411]:
+            - 'link "External source: Pinterest (Opens in a new window)" [ref=f3e412] [cursor=pointer]':
+              - /url: https://www.pinterest.com/shopify/

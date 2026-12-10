@@ -1,0 +1,7 @@
+site_name: FastAPI Template
+theme: material
+nav:
+  - Home: index.md
+  - Setup: setup.md
+  - Architecture: architecture.md
+  - API: api.md

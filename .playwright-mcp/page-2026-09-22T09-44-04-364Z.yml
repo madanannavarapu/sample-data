@@ -1,0 +1,76 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e3]:
+    - generic [ref=f3e4]: 🕉
+    - heading "Vedic Astrology - Jyotish Shastra" [level=1] [ref=f3e5]
+    - paragraph [ref=f3e6]: Based on BPHS, Saravali, Phaladeepika, Surya Siddhanta
+    - generic [ref=f3e7]: ✦ ✦ ✦ ✦ ✦
+  - generic [ref=f3e8]:
+    - complementary [ref=f3e9]:
+      - generic [ref=f3e10]:
+        - generic [ref=f3e11]:
+          - generic [ref=f3e12]: natal-chart
+          - text: Birth Details
+        - generic [ref=f3e13]:
+          - button "Delhi" [ref=f3e14] [cursor=pointer]
+          - button "Mumbai" [ref=f3e15] [cursor=pointer]
+          - button "Kolkata" [ref=f3e16] [cursor=pointer]
+          - button "Chennai" [ref=f3e17] [cursor=pointer]
+        - generic [ref=f3e18]:
+          - generic [ref=f3e19]:
+            - generic [ref=f3e20]: Date of Birth
+            - textbox "Date of Birth" [ref=f3e21]: 1990-01-15
+          - generic [ref=f3e22]:
+            - generic [ref=f3e23]: Time of Birth
+            - textbox "Time of Birth" [ref=f3e24]: 10:30
+          - generic [ref=f3e25]:
+            - generic [ref=f3e26]: Place Name
+            - textbox "Place Name" [ref=f3e27]:
+              - /placeholder: e.g. Delhi, India
+              - text: Delhi, India
+          - generic [ref=f3e28]:
+            - generic [ref=f3e29]:
+              - generic [ref=f3e30]: Latitude
+              - spinbutton "Latitude" [ref=f3e31]: "28.6139"
+            - generic [ref=f3e32]:
+              - generic [ref=f3e33]: Longitude
+              - spinbutton "Longitude" [ref=f3e34]: "77.2090"
+          - button "✨ Generate Chart" [ref=f3e35] [cursor=pointer]
+    - main [ref=f3e37]:
+      - generic [ref=f3e38]:
+        - generic [ref=f3e39]:
+          - button "Chart" [ref=f3e40] [cursor=pointer]
+          - button "Profile" [ref=f3e41] [cursor=pointer]
+          - button "Dasha" [ref=f3e42] [cursor=pointer]
+          - button "Yogas" [ref=f3e43] [cursor=pointer]
+          - button "Doshas" [ref=f3e44] [cursor=pointer]
+          - button "Predictions" [ref=f3e45] [cursor=pointer]
+          - button "Muhurat" [ref=f3e46] [cursor=pointer]
+          - button "Remedies" [ref=f3e47] [cursor=pointer]
+          - button "Overview" [ref=f3e48] [cursor=pointer]
+          - button "Family" [ref=f3e49] [cursor=pointer]
+        - generic [ref=f3e52]:
+          - generic [ref=f3e53]: 🌟
+          - paragraph [ref=f3e54]: Generate your birth chart to see your cosmic blueprint
+  - generic [ref=f3e56]:
+    - generic [ref=f3e57]:
+      - generic [ref=f3e58]: 🔮
+      - generic [ref=f3e59]:
+        - heading "Astrologer AI" [level=3] [ref=f3e60]
+        - paragraph [ref=f3e61]: AI-powered astrologer (groq)
+      - button "⚙" [ref=f3e62] [cursor=pointer]
+    - generic [ref=f3e64]:
+      - generic [ref=f3e65]: 🕉
+      - paragraph [ref=f3e66]: Welcome, seeker of cosmic wisdom.Generate your chart first, then ask me anything about your destiny.
+    - generic [ref=f3e67]:
+      - generic [ref=f3e68]:
+        - button "Marriage timing?" [ref=f3e69] [cursor=pointer]
+        - button "Career prospects?" [ref=f3e70] [cursor=pointer]
+        - button "Mangal Dosha?" [ref=f3e71] [cursor=pointer]
+        - button "Investment timing?" [ref=f3e72] [cursor=pointer]
+        - button "Gemstone advice?" [ref=f3e73] [cursor=pointer]
+        - button "Current Dasha?" [ref=f3e74] [cursor=pointer]
+        - button "Saturday auspicious?" [ref=f3e75] [cursor=pointer]
+        - button "Health outlook?" [ref=f3e76] [cursor=pointer]
+      - generic [ref=f3e77]:
+        - textbox "Ask anything about your horoscope..." [ref=f3e78]
+        - button "➤" [ref=f3e79] [cursor=pointer]

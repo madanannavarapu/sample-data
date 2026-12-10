@@ -1,0 +1,2 @@
+thesis_id,date_filed,instrument,direction,horizon,current_price,buy_low,buy_high,target_low,target_high,hold_duration,invalidation,expected_down_pct,risk_reward,position_size,confidence_raw,confidence_bucket,confidence_calibrated,drivers,evidence,event_note,resolution_date,outcome,actual_return,source,filed_ts
+T20260928222028681200,2026-09-28,HDFCBANK,▲ UP,3M,719.05,700.0,750.0,800.0,850.0,3M,680.0,-6.21,2.22,1.5,65.0,moderate,,trend+delivery,live seed,,,,,session,2026-09-28T22:20:28.681187

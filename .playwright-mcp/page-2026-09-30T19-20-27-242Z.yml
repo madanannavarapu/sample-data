@@ -1,0 +1,9 @@
+- generic [ref=f9e12]:
+  - generic [ref=f9e15]:
+    - img "Shopify Partners logo" [ref=f9e17]
+    - generic [ref=f9e21]:
+      - status
+  - generic [ref=f9e30]:
+    - text: Logged in as .
+    - link "Log out" [ref=f9e34] [cursor=pointer]:
+      - /url: /auth/logout

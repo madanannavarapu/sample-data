@@ -1,0 +1,220 @@
+- generic [ref=f12e2]:
+  - generic [ref=f12e3]:
+    - generic:
+      - link "Skip to content":
+        - /url: "#AppFrameMain"
+    - generic [ref=f12e5]:
+      - link [ref=f12e7] [cursor=pointer]:
+        - /url: /5036476
+        - img "Return to home page" [ref=f12e8]
+      - generic [ref=f12e9]:
+        - generic [ref=f12e11]:
+          - generic [ref=f12e12]: Search
+          - searchbox "Search" [ref=f12e13]
+        - button [ref=f12e18] [cursor=pointer]:
+          - link "Notifications" [ref=f12e19]:
+            - /url: /5036476/notifications
+        - button [ref=f12e26] [cursor=pointer]:
+          - img "Avatar with initials N I" [ref=f12e28]:
+            - img [ref=f12e30]:
+              - generic [ref=f12e31]: NI
+          - generic [ref=f12e32]:
+            - paragraph [ref=f12e33]: NiaDat
+            - paragraph [ref=f12e34]: Madan Mohan
+    - generic "Navigation" [ref=f12e35]:
+      - navigation [ref=f12e36]:
+        - generic [ref=f12e37]:
+          - list [ref=f12e39]:
+            - listitem [ref=f12e40]:
+              - link "ALL APPS" [ref=f12e43] [cursor=pointer]:
+                - /url: /5036476/apps
+          - heading "Compliance Engine" [level=2] [ref=f12e51]
+          - list [ref=f12e53]:
+            - listitem [ref=f12e54]:
+              - link "Overview" [ref=f12e57] [cursor=pointer]:
+                - /url: /5036476/apps/401586978817/overview
+            - listitem [ref=f12e59]:
+              - link "API access requests" [ref=f12e62] [cursor=pointer]:
+                - /url: /5036476/apps/401586978817/api_access
+            - listitem [ref=f12e64]:
+              - link "Distribution" [ref=f12e67] [cursor=pointer]:
+                - /url: /5036476/apps/401586978817/distribution
+            - listitem [ref=f12e69]:
+              - link "App history" [ref=f12e72] [cursor=pointer]:
+                - /url: /5036476/apps/401586978817/history
+    - main [ref=f12e76]:
+      - generic [ref=f12e89]:
+        - generic [ref=f12e92]:
+          - navigation [ref=f12e95]:
+            - link "Click to go back" [ref=f12e96] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/overview
+          - heading "App Store review" [level=1] [ref=f12e104]
+        - generic [ref=f12e105]:
+          - generic [ref=f12e107]:
+            - generic [ref=f12e109]:
+              - generic [ref=f12e110]: Attention
+              - generic [ref=f12e111]: Draft
+            - generic [ref=f12e112]:
+              - paragraph [ref=f12e114]: Complete preliminary steps to prepare your submission
+              - generic [ref=f12e115]:
+                - button "Submit for review" [disabled]
+          - generic [ref=f12e116]:
+            - heading "Preliminary steps" [level=2] [ref=f12e118]
+            - generic [ref=f12e120]:
+              - heading "Queries supported API versions" [level=3] [ref=f12e135]
+              - heading "Fixed requirement issues with configuration" [level=3] [ref=f12e150]
+              - heading "Added an emergency contact for your account" [level=3] [ref=f12e165]
+              - generic [ref=f12e175]:
+                - generic [ref=f12e177]:
+                  - heading "Complete your listing content (English)" [level=3] [ref=f12e179]
+                  - button "Change language" [ref=f12e181] [cursor=pointer]
+                - paragraph [ref=f12e183]: You started working on your listing content, but it's still incomplete or has errors. Finish it up, or address the errors.
+                - link "Complete" [ref=f12e186] [cursor=pointer]:
+                  - /url: /5036476/apps/401586978817/edit_listing/en
+              - generic [ref=f12e201]:
+                - heading "Completed request to access protected customer data" [level=3] [ref=f12e203]
+                - link "Review" [ref=f12e205] [cursor=pointer]:
+                  - /url: /5036476/apps/401586978817/customer_data
+              - generic [ref=f12e206]:
+                - generic [ref=f12e207]: Run an automated check for common errors
+                - generic [ref=f12e216]:
+                  - heading "Automated checks for common errors" [level=3] [ref=f12e220]
+                  - paragraph [ref=f12e222]: Checks expire after 30 days, so we recommend doing this last.
+                  - list [ref=f12e224]:
+                    - listitem [ref=f12e225]:
+                      - generic [ref=f12e233]:
+                        - text: Immediately
+                        - link "authenticates after install" [ref=f12e234] [cursor=pointer]:
+                          - /url: https://shopify.dev/docs/apps/launch/app-requirements-checklist#a-authentication
+                    - listitem [ref=f12e235]:
+                      - generic [ref=f12e243]:
+                        - text: Immediately
+                        - link "redirects to app UI" [ref=f12e244] [cursor=pointer]:
+                          - /url: https://shopify.dev/docs/apps/launch/app-requirements-checklist#b-permissions
+                        - text: after authentication
+                    - listitem [ref=f12e245]:
+                      - generic [ref=f12e253]:
+                        - text: Provides mandatory
+                        - link "compliance webhooks" [ref=f12e254] [cursor=pointer]:
+                          - /url: https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance#mandatory-compliance-webhooks
+                    - listitem [ref=f12e255]:
+                      - generic [ref=f12e263]:
+                        - text: Verifies webhooks with
+                        - link "HMAC signatures" [ref=f12e264] [cursor=pointer]:
+                          - /url: https://shopify.dev/docs/apps/build/webhooks/verify-deliveries#hmac-verification
+                    - listitem [ref=f12e265]:
+                      - generic [ref=f12e273]:
+                        - text: Uses a
+                        - link "valid TLS certificate" [ref=f12e274] [cursor=pointer]:
+                          - /url: https://shopify.dev/docs/apps/store/security/tls-certificates
+                  - button "Run" [ref=f12e277] [cursor=pointer]
+              - generic [ref=f12e289]:
+                - heading "Select your app's capabilities to show personalized review requirements" [level=3] [ref=f12e293]
+                - paragraph [ref=f12e295]: Some apps may have special requirements based on how they'll help merchants.
+                - button "Select" [ref=f12e298] [cursor=pointer]
+              - generic [ref=f12e310]:
+                - heading "Embedded app checks" [level=3] [ref=f12e314]
+                - paragraph [ref=f12e316]: Auto-checked every 2 hours. Log in and interact with your app on a dev store to generate session data.
+                - paragraph [ref=f12e330]: Using the latest App Bridge script loaded from Shopify's CDN
+                - paragraph [ref=f12e344]:
+                  - text: Using
+                  - link "session tokens" [ref=f12e345] [cursor=pointer]:
+                    - /url: https://shopify.dev/docs/apps/build/authentication-authorization/session-tokens
+                  - text: for user authentication
+              - generic [ref=f12e355]:
+                - heading "Run AI self review and confirm all App Store Requirements are met" [level=3] [ref=f12e359]
+                - paragraph [ref=f12e361]:
+                  - generic [ref=f12e362]:
+                    - generic [ref=f12e363]: Use your AI assistant to run through the app review checks and get feedback before you submit. This can reduce review time and increase your chances of approval.
+                    - generic [ref=f12e364]:
+                      - text: Install the
+                      - link "Shopify AI Toolkit" [ref=f12e365] [cursor=pointer]:
+                        - /url: https://shopify.dev/docs/apps/build/ai-toolkit
+                      - text: "if you haven't already, then run this command:"
+                - generic [ref=f12e367]:
+                  - generic [ref=f12e369]:
+                    - generic [ref=f12e372]:
+                      - generic [ref=f12e373]: Shopify AI Toolkit command
+                      - generic [ref=f12e378]:
+                        - alert "Shopify AI Toolkit command Copy text to clipboard" [ref=f12e379]: /shopify-app-store-review
+                        - button "Copy text to clipboard" [ref=f12e382] [cursor=pointer]
+                    - button "Mark as done" [ref=f12e390] [cursor=pointer]
+                  - generic [ref=f12e392] [cursor=pointer]:
+                    - checkbox "I've reviewed all the App Store Requirements" [ref=f12e395]
+                    - generic [ref=f12e398]:
+                      - text: I've reviewed all the
+                      - link "App Store Requirements" [ref=f12e399]:
+                        - /url: https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - dialog "What capabilities does your app have?" [active]:
+              - generic [ref=f12e401]:
+                - generic [ref=f12e403]:
+                  - heading "What capabilities does your app have?" [level=2] [ref=f12e405]
+                  - button "Close" [ref=f12e406] [cursor=pointer]
+                - generic [ref=f12e414]:
+                  - generic [ref=f12e416]:
+                    - generic [ref=f12e417] [cursor=pointer]:
+                      - checkbox "Blockchain" [ref=f12e420]
+                      - generic [ref=f12e422]: Blockchain
+                    - generic [ref=f12e423]: Exposes merchants or their customers to blockchain-based assets or functionality.
+                  - generic [ref=f12e426]:
+                    - generic [ref=f12e427] [cursor=pointer]:
+                      - checkbox "Checkout UI extension" [ref=f12e430]
+                      - generic [ref=f12e432]: Checkout UI extension
+                    - generic [ref=f12e433]: Lets merchants add custom UI or content to the checkout process.
+                  - generic [ref=f12e436]:
+                    - generic [ref=f12e437] [cursor=pointer]:
+                      - checkbox "Donation distribution" [ref=f12e440]
+                      - generic [ref=f12e442]: Donation distribution
+                    - generic [ref=f12e443]: Collect funds for charitable causes and integrate donation options into a merchant's store.
+                  - generic [ref=f12e453]:
+                    - generic [ref=f12e454]: Embedded
+                    - generic [ref=f12e455]: Uses App Bridge to create an App Home which merchants can use directly in the Shopify admin, or the Shopify POS.
+                  - generic [ref=f12e457]:
+                    - generic [ref=f12e458] [cursor=pointer]:
+                      - checkbox "Mobile app builder" [ref=f12e461]
+                      - generic [ref=f12e463]: Mobile app builder
+                    - generic [ref=f12e464]: Helps merchants transform their online stores into mobile apps for iOS and Android.
+                  - generic [ref=f12e467]:
+                    - generic [ref=f12e468] [cursor=pointer]:
+                      - checkbox "Online store" [ref=f12e471]
+                      - generic [ref=f12e473]: Online store
+                    - generic [ref=f12e474]: Modifies a merchant's online store (theme) using Theme App Extensions or Shopify's APIs.
+                  - generic [ref=f12e477]:
+                    - generic [ref=f12e478] [cursor=pointer]:
+                      - checkbox "Payment facilitator" [ref=f12e481]
+                      - generic [ref=f12e483]: Payment facilitator
+                    - generic [ref=f12e484]: Informs customers about payment options throughout the purchase journey, such as on product pages or at checkout.
+                  - generic [ref=f12e487]:
+                    - generic [ref=f12e488] [cursor=pointer]:
+                      - checkbox "Payments" [ref=f12e491]
+                      - generic [ref=f12e493]: Payments
+                    - generic [ref=f12e494]: Integrates with the Shopify checkout to provide payment processing services.
+                  - generic [ref=f12e497]:
+                    - generic [ref=f12e498] [cursor=pointer]:
+                      - checkbox "Post purchase" [ref=f12e501]
+                      - generic [ref=f12e503]: Post purchase
+                    - generic [ref=f12e504]: Allows merchants to add a post-purchase page, such as an upsell offer or surveys, to the checkout flow after the buyer completes the purchase.
+                  - generic [ref=f12e507]:
+                    - generic [ref=f12e508] [cursor=pointer]:
+                      - checkbox "Product sourcing" [ref=f12e511]
+                      - generic [ref=f12e513]: Product sourcing
+                    - generic [ref=f12e514]: Supplies or connects merchants to diverse sources of inventory for their shops, such as dropshipping, wholesale, and print-on-demand products.
+                  - generic [ref=f12e517]:
+                    - generic [ref=f12e518] [cursor=pointer]:
+                      - checkbox "Purchase option" [ref=f12e521]
+                      - generic [ref=f12e523]: Purchase option
+                    - generic [ref=f12e524]: Allows merchants and customers to sell and buy products as a one-time purchase, a recurring subscription, or a pre-order.
+                  - generic [ref=f12e527]:
+                    - generic [ref=f12e528] [cursor=pointer]:
+                      - checkbox "Sales channel" [ref=f12e531]
+                      - generic [ref=f12e533]: Sales channel
+                    - generic [ref=f12e534]: Enables merchants to publish their products from their Shopify admin to your platform, whether they're marketing and selling online, on mobile apps, or through social media.
+                  - generic [ref=f12e537]:
+                    - checkbox "My app doesn't have any of these capabilities" [disabled] [ref=f12e540]
+                    - generic [ref=f12e542]: My app doesn't have any of these capabilities
+                - button "Show review requirements" [ref=f12e547] [cursor=pointer]

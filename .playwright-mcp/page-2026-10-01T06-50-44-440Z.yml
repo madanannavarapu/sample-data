@@ -1,0 +1,34 @@
+- generic [ref=f1e3]:
+  - generic [ref=f1e4]:
+    - status:
+      - paragraph [ref=f1e5]
+    - generic [ref=f1e8]:
+      - heading "App Orchestrator" [level=1] [ref=f1e10]
+      - paragraph [ref=f1e12]: Enterprise Shopify App Stack Audit & Governance Platform
+  - generic [ref=f1e14]:
+    - tablist [ref=f1e22]:
+      - tab "Dashboard" [ref=f1e23] [cursor=pointer]
+      - tab "Scanner" [ref=f1e26] [cursor=pointer]
+      - tab "Consent" [active] [selected] [ref=f1e29] [cursor=pointer]
+      - tab "DSR" [ref=f1e32] [cursor=pointer]
+      - tab "Settings" [ref=f1e35] [cursor=pointer]
+    - generic [ref=f1e129]:
+      - tablist [ref=f1e134]:
+        - tab "Purposes (0)" [selected] [ref=f1e135] [cursor=pointer]
+        - tab "Records (0)" [ref=f1e138] [cursor=pointer]
+        - tab "Statistics" [ref=f1e141] [cursor=pointer]
+      - generic [ref=f1e145]:
+        - generic [ref=f1e146]:
+          - heading "Consent Purposes" [level=3] [ref=f1e147]
+          - generic [ref=f1e148]:
+            - button "Seed Defaults" [ref=f1e149] [cursor=pointer]
+            - button "Add Purpose" [ref=f1e151] [cursor=pointer]
+        - table [ref=f1e156]:
+          - rowgroup [ref=f1e157]:
+            - row [ref=f1e158]:
+              - columnheader "Name" [ref=f1e159]
+              - columnheader "Label" [ref=f1e160]
+              - columnheader "Required" [ref=f1e161]
+              - columnheader "Active" [ref=f1e162]
+              - columnheader "Actions" [ref=f1e163]
+          - rowgroup

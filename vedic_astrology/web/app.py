@@ -94,10 +94,18 @@ from vedic_astrology.constants import (
     DASHA_MEANINGS,
     EXALTATION,
     DEBILITATION,
+    MOOLATRIKONA,
     OWN_SIGNS,
+    FRIENDLY_SIGNS,
+    ENEMY_SIGNS,
     SIGN_ELEMENTS,
+    PLANET_MANTRAS,
 )
 from vedic_astrology.calculations import PlanetaryCalculator
+from vedic_astrology.remedies import YAMA_NIYAMA
+from vedic_astrology.remedy_router import RemedyRouter, RemedyCandidate, mudra_adhikara
+from vedic_astrology.context_filter import ContextFilter, FilteringContext, FilteringSummary
+from vedic_astrology.remedy_intelligence import RemedyIntelligence
 
 
 # --- Gemini AI Functions ---
@@ -533,9 +541,15 @@ def generate_chart():
         latitude = float(data["latitude"])
         longitude = float(data["longitude"])
         place_name = data.get("place_name", "Unknown")
+        tz = data.get("timezone", "UTC")
+
+        # Convert local birth time to UTC for astronomical calculations
+        from zoneinfo import ZoneInfo
+        _local_dt = birth_dt.replace(tzinfo=ZoneInfo(tz))
+        _utc_dt = _local_dt.astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
 
         chart_generator = BirthChart()
-        chart = chart_generator.generate_chart(birth_dt, latitude, longitude, place_name)
+        chart = chart_generator.generate_chart(_utc_dt, latitude, longitude, place_name)
 
         dasha_calculator = VimshottariDasha()
         moon_pos = chart.planet_positions.get(Planet.MOON)
@@ -874,6 +888,14 @@ def dasha():
 
         dasha_calc = VimshottariDasha()
 
+        def _effect_list(meaning):
+            # DASHA_MEANINGS stores effects as a comma-separated string;
+            # the renderer needs an array, so normalize once here.
+            eff = meaning.get("effects", [])
+            if isinstance(eff, str):
+                return [e.strip() for e in eff.split(",") if e.strip()]
+            return list(eff)
+
         mahadashas_out = []
         for md in mahadashas:
             md_planet = md.planet
@@ -888,7 +910,7 @@ def dasha():
                 "years": md.years,
                 "meaning": md_meaning.get("meaning", ""),
                 "nature": md_meaning.get("nature", ""),
-                "effects": md_meaning.get("effects", []),
+                "effects": _effect_list(md_meaning),
                 "reference": md_meaning.get("reference", ""),
                 "is_current": is_current,
             }
@@ -933,7 +955,7 @@ def dasha():
                 "end_date": current_md.end_date.strftime("%Y-%m-%d"),
                 "meaning": md_meaning.get("meaning", ""),
                 "nature": md_meaning.get("nature", ""),
-                "effects": md_meaning.get("effects", []),
+                "effects": _effect_list(md_meaning),
                 "reference": md_meaning.get("reference", ""),
                 "analysis": "Currently in {} ({}) Mahadasha. This is a {} period. {}".format(
                     planet_name(current_md.planet),
@@ -949,7 +971,7 @@ def dasha():
             current_info["ad_start"] = current_ad.start_date.strftime("%Y-%m-%d")
             current_info["ad_end"] = current_ad.end_date.strftime("%Y-%m-%d")
             current_info["ad_meaning"] = ad_meaning.get("meaning", "")
-            current_info["ad_effects"] = ad_meaning.get("effects", [])
+            current_info["ad_effects"] = _effect_list(ad_meaning)
             current_info["ad_analysis"] = "Sub-period of {} ({}) within {} Mahadasha. {}".format(
                 planet_name(current_ad.antardasha_lord),
                 hindi_planet(current_ad.antardasha_lord),
@@ -976,7 +998,7 @@ def dasha():
                 "start_date": current_md.start_date.strftime("%Y-%m-%d"),
                 "end_date": current_md.end_date.strftime("%Y-%m-%d"),
                 "classification": cl, "classification_sanskrit": cl_sk,
-                "reasons": md_meaning_d.get("effects", []),
+                "reasons": _effect_list(md_meaning_d),
                 "analysis": md_meaning_d.get("meaning", ""),
             }
             if current_ad:
@@ -988,7 +1010,7 @@ def dasha():
                 dashalu_current["ad_end"] = current_ad.end_date.strftime("%Y-%m-%d")
                 dashalu_current["ad_classification"] = ad_cl
                 dashalu_current["ad_classification_sanskrit"] = ad_cl_sk
-                dashalu_current["ad_reasons"] = ad_meaning_d.get("effects", [])
+                dashalu_current["ad_reasons"] = _effect_list(ad_meaning_d)
 
         upcoming_dashas = []
         if mahadashas:
@@ -1295,71 +1317,106 @@ def predictions():
 @app.route("/api/muhurat", methods=["POST"])
 def muhurat():
     try:
+        from datetime import time as dt_time
+        from zoneinfo import ZoneInfo
+
+        from vedic_astrology.astronomical import Location, Status
+        from vedic_astrology.muhurta_engine import MuhurtaEngine
+        from vedic_astrology.panchanga_engine import PanchangaEngine
+
         data = request.get_json(silent=True) or {}
         date_str = data.get("date")
         event_type = data.get("event_type", "general")
 
-        muhurat_calc = MuhuratCalculator()
+        latitude = float(data.get("latitude", chart_data.get("latitude", 28.6139)))
+        longitude = float(data.get("longitude", chart_data.get("longitude", 77.2090)))
+        timezone = data.get("timezone") or "Asia/Kolkata"
+        location = Location(latitude=latitude, longitude=longitude, timezone=timezone)
+        tz = ZoneInfo(timezone)
 
+        # Anchor a date-only request at local noon: the day's representative
+        # instant for nakshatra/karana, which flip around sunrise/midday.
         if date_str:
-            check_date = datetime.strptime(date_str, "%Y-%m-%d")
+            check_date = datetime.combine(datetime.strptime(date_str, "%Y-%m-%d").date(), dt_time(12, 0), tzinfo=tz)
         else:
-            check_date = datetime.now()
+            check_date = datetime.now(tz)
 
-        result = muhurat_calc.check_auspiciousness(check_date, event_type)
+        panchang = PanchangaEngine().calculate(check_date, location)
+        muhurta = MuhurtaEngine().calculate(check_date, location)
 
-        windows_out = []
-        for w in result.muhurat_windows:
-            windows_out.append({
-                "start_time": w.start_time.strftime("%H:%M"),
-                "end_time": w.end_time.strftime("%H:%M"),
-                "quality": w.quality,
-                "quality_sanskrit": {"excellent": "Atyamgashreshtha", "good": "Shubha", "average": "Madhyama", "poor": "Ashubha"}.get(w.quality.lower(), "Madhyama"),
-                "ruling_planet": planet_name(w.ruling_planet),
-                "ruling_planet_sanskrit": hindi_planet(w.ruling_planet),
-                "interpretation": "Ruling planet {} ({}) governs this muhurat. {} time is {}".format(
-                    planet_name(w.ruling_planet), hindi_planet(w.ruling_planet),
-                    "This" if w.quality.lower() == "good" else "Caution:",
-                    "auspicious for starting new activities" if w.quality.lower() in ["good", "excellent"] else "may bring challenges"
-                ),
-            })
+        def _time_str(evt):
+            return evt.datetime_local.strftime("%H:%M") if evt.status is Status.AVAILABLE and evt.datetime_local else None
 
-        quality_sanskrit = {"excellent": "Atyamgashreshtha", "good": "Shubha", "average": "Madhyama", "poor": "Ashubha"}.get(result.overall_quality.lower(), "Madhyama")
+        def _window_dict(w):
+            return {
+                "start_time": w.start_local.strftime("%H:%M") if w.status is Status.AVAILABLE and w.start_local else None,
+                "end_time": w.end_local.strftime("%H:%M") if w.status is Status.AVAILABLE and w.end_local else None,
+                "quality": None,
+                "quality_sanskrit": None,
+                "ruling_planet": None,
+                "ruling_planet_sanskrit": None,
+                "interpretation": None,
+            }
 
-        # Calculate Panchang data
-        from vedic_astrology.panchang import PanchangCalculator
-        panchang_calc = PanchangCalculator()
-        panchang = panchang_calc.calculate(check_date, chart_data.get("latitude", 28.6139), chart_data.get("longitude", 77.2090))
+        # SPEC 8 muhurta windows: the two shubh muhurtas shown as windows;
+        # rahu/yamaganda/gulika inauspicious kalas stay in factors.
+        windows_out = [
+            _window_dict(muhurta.brahma_muhurta),
+            _window_dict(muhurta.abhijit),
+        ]
+
+        def _span(w):
+            if w.status is not Status.AVAILABLE or not w.start_local or not w.end_local:
+                return None
+            return "{} - {}".format(w.start_local.strftime("%H:%M"), w.end_local.strftime("%H:%M"))
+
+        factors = {
+            "rahu_kala": _span(muhurta.rahu_kalam),
+            "yamaghanda": _span(muhurta.yamaganda),
+            "gulika_kala": _span(muhurta.gulika),
+        }
+
+        # Tithi number is 1-15 within the paksha (frontend renders
+        # "Day N of {paksha} Paksha"); PanchangaEngine returns 1-30.
+        tithi_number = panchang.tithi.number
+        if tithi_number > 15:
+            tithi_number -= 15
+
+        # TithiInfo.name already carries the paksha prefix
+        # ("Shukla Ekadashi"); strip it to keep the legacy shape.
+        tithi_base = panchang.tithi.name
+        if tithi_base.startswith(panchang.tithi.paksha + " "):
+            tithi_base = tithi_base[len(panchang.tithi.paksha) + 1:]
 
         return jsonify({
             "status": "success",
-            "date": result.date.strftime("%Y-%m-%d"),
-            "score": result.score,
-            "overall_quality": result.overall_quality,
-            "overall_quality_sanskrit": quality_sanskrit,
-            "factors": result.factors,
+            "date": check_date.strftime("%Y-%m-%d"),
+            "score": None,
+            "overall_quality": None,
+            "overall_quality_sanskrit": None,
+            "factors": factors,
             "muhurat_windows": windows_out,
-            "notes": result.notes,
+            "notes": [],
             "panchang": {
-                "tithi": panchang.tithi_name,
-                "tithi_number": panchang.tithi_number,
-                "tithi_phase": panchang.tithi_phase,
-                "nakshatra": panchang.nakshatra,
-                "nakshatra_pada": panchang.nakshatra_pada,
-                "yoga": panchang.yoga,
-                "yoga_type": panchang.yoga_type,
-                "karana": panchang.karana,
-                "vara": panchang.vara,
-                "sunrise": panchang.sunrise_time,
-                "sunset": panchang.sunset_time,
-                "moonrise": panchang.moonrise_time,
-                "moonset": panchang.moonset_time,
-                "notes": panchang.notes,
+                "tithi": "{} ({})".format(tithi_base, panchang.tithi.paksha),
+                "tithi_number": tithi_number,
+                "tithi_phase": panchang.tithi.paksha,
+                "nakshatra": panchang.nakshatra.name,
+                "nakshatra_pada": panchang.nakshatra.pada,
+                "yoga": panchang.yoga.name,
+                "yoga_type": None,
+                "karana": panchang.karana.name,
+                "vara": panchang.vara.name,
+                "sunrise": _time_str(panchang.sunrise),
+                "sunset": _time_str(panchang.sunset),
+                "moonrise": _time_str(panchang.moonrise),
+                "moonset": _time_str(panchang.moonset),
+                "notes": [],
             },
-            "reference": "Vedanga Jyotisha: Muhurat calculation based on Tithi, Nakshatra, and planetary rulers. BPHS Ch.9 details auspicious timing. Panchang data from Surya Siddhanta lunar calculations.",
+            "reference": "SPEC 8 PanchangaEngine (deterministic astronomical panchang limbs) and MuhurtaEngine (rahu kalam, yamaganda, gulika, abhijit, brahma muhurta). No daily recommendation or auspiciousness interpretation in this phase.",
             "references": {
-                "primary": "Vedanga Jyotisha — Muhurat calculation based on Tithi, Nakshatra, and planetary rulers",
-                "panchang": "Surya Siddhanta Ch.1-2 — Lunar calculations for Tithi, Yoga, Karana determination",
+                "primary": "SPEC 8 PanchangaEngine — deterministic Vara, Tithi, Nakshatra, Yoga, Karana from astronomical longitudes",
+                "panchang": "SPEC 8 MuhurtaEngine — Rahu Kalam, Yamaganda, Gulika, Abhijit, Brahma Muhurta windows",
                 "bphs": "BPHS Ch.9 — Auspicious timing for events based on Panchang factors",
             },
             "muhurtham_analysis": _get_muhurtham_analysis(
@@ -1370,6 +1427,180 @@ def muhurat():
 
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 400
+
+
+@app.route("/api/procedures", methods=["POST"])
+def procedures():
+    try:
+        from vedic_astrology.procedure_engine import ProcedureResolver, merge_procedures
+        from vedic_astrology.scripture_grounding import claim_metadata
+        from vedic_astrology.source_evidence import BPHS_87_4_13_PROCEDURE_CLAIM
+
+        data = request.get_json(silent=True) or {}
+        planet = _resolve_planet(str(data.get("planet", "")))
+        if planet is None:
+            return jsonify({"status": "error", "message": "Unknown planet: " + str(data.get("planet"))}), 400
+        category = data.get("category", "general") or "general"
+        remedy_name = data.get("remedy_name") or "{} remedy".format(planet_name(planet))
+
+        general = ProcedureResolver().resolve(planet, "general", remedy_name, data.get("priority"))
+        gemstone = ProcedureResolver().resolve(planet, "gemstone", remedy_name, data.get("priority"))
+        m = merge_procedures(general, gemstone)
+        m["planet"] = planet_name(planet)
+
+        return jsonify({
+            "status": "success",
+            "planet": m["planet"],
+            "category": m["category"],
+            "remedy_name": m["remedy_name"],
+            "procedure_status": m["procedure_status"],
+            "resolved": m["resolved"],
+            "associations": m["associations"],
+            "unresolved_fields": m["unresolved_fields"],
+            "deferred_fields": m["deferred_fields"],
+            "conflicts": m["conflicts"],
+            "sources": [
+                {"field": s.field, "rule_id": s.rule_id,
+                 "source_type": s.source_type, "value": s.value}
+                for s in m["sources"]
+            ],
+            "priority": m["priority"],
+            "references": {
+                "procedure": "SPEC 7 ProcedureResolver — deterministic field resolution from existing project constants",
+                "claim": BPHS_87_4_13_PROCEDURE_CLAIM.claim_id,
+            },
+            "claim_metadata": claim_metadata(BPHS_87_4_13_PROCEDURE_CLAIM.claim_id),
+        })
+
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+
+
+@app.route("/api/graha-reference", methods=["GET"])
+def graha_reference():
+    try:
+        from vedic_astrology.graha_reference import (COLUMN_ORDER, SYMPTOM_COLUMNS,
+                                                     build_grid, build_symptoms)
+        return jsonify({
+            "status": "success",
+            "columns": [{"key": k, "label": lab} for k, lab in COLUMN_ORDER],
+            "rows": build_grid(),
+            "symptom_columns": [{"key": k, "label": lab} for k, lab in SYMPTOM_COLUMNS],
+            "symptoms": build_symptoms(),
+        })
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+
+@app.route("/api/deity-reference", methods=["GET", "POST"])
+def deity_reference_route():
+    try:
+        from vedic_astrology.deity_reference import deity_reference, deity_reference_all
+        if request.method == "POST":
+            data = request.get_json(silent=True) or {}
+            graha_id = data.get("graha_id") or data.get("graha") or data.get("planet")
+        else:
+            graha_id = request.args.get("graha_id") or request.args.get("graha") or request.args.get("planet")
+        if not graha_id:
+            # No graha specified — return all
+            return jsonify({"status": "success", "profiles": deity_reference_all()})
+        profile = deity_reference(graha_id)
+        return jsonify({"status": "success", "profile": profile})
+    except ValueError as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+
+@app.route("/api/deity-resolution", methods=["GET", "POST"])
+def deity_resolution_route():
+    try:
+        from vedic_astrology.deity_resolution import deity_resolution
+        if request.method == "POST":
+            data = request.get_json(silent=True) or {}
+            chart_trigger = data.get("chart_trigger", "active graha")
+            graha_id = data.get("graha_id") or data.get("graha") or data.get("planet")
+        else:
+            chart_trigger = request.args.get("chart_trigger", "active graha")
+            graha_id = request.args.get("graha_id") or request.args.get("graha") or request.args.get("planet")
+        if not graha_id:
+            return jsonify({"status": "error", "message": "graha_id is required"}), 400
+        result = deity_resolution(chart_trigger, graha_id)
+        return jsonify({"status": "success", "resolution": result})
+    except ValueError as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+
+@app.route("/api/derived-remedies", methods=["POST"])
+def derived_remedies_route():
+    try:
+        from vedic_astrology.derived_logic import derived_remedy_resolution
+        data = request.get_json(silent=True) or {}
+        # Build a minimal chart context from the request
+        # The caller provides birth data; we compute triggers
+        birth_dt = data.get("birth_datetime")
+        lat = data.get("latitude")
+        lon = data.get("longitude")
+        tz = data.get("timezone", "Asia/Kolkata")
+        if not birth_dt or lat is None or lon is None:
+            return jsonify({"status": "error", "message": "birth_datetime, latitude, longitude required"}), 400
+        from vedic_astrology.report_context import build_report_context
+        ctx = build_report_context(birth_dt, float(lat), float(lon), tz, data.get("place_name", "Unknown"))
+        result = derived_remedy_resolution(ctx.chart, ctx.doshas, ctx.current_mahadasha)
+        return jsonify({"status": "success", "derived": result})
+    except ValueError as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+
+@app.route("/api/report", methods=["POST"])
+def report():
+    try:
+        from vedic_astrology.report import ReportBuildError, build_unified_report
+
+        data = request.get_json(silent=True) or {}
+        payload = build_unified_report(
+            data.get("birth_datetime"),
+            data.get("latitude"),
+            data.get("longitude"),
+            data.get("timezone"),
+            data.get("place_name", "Unknown"),
+            data.get("life_area"),
+            data.get("practice_context"),
+        )
+        return jsonify(payload)
+    except ValueError as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+    except ReportBuildError as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+
+@app.route("/api/daily_guide", methods=["POST"])
+def daily_guide():
+    try:
+        from vedic_astrology.report import ReportBuildError, build_daily_guide_for_date
+
+        data = request.get_json(silent=True) or {}
+        payload = build_daily_guide_for_date(
+            data.get("birth_datetime"),
+            data.get("latitude"),
+            data.get("longitude"),
+            data.get("timezone"),
+            data.get("place_name", "Unknown"),
+            data.get("guide_date"),
+        )
+        return jsonify(payload)
+    except ValueError as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+    except ReportBuildError as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
 
 
 @app.route("/api/overview", methods=["POST"])
@@ -1403,6 +1634,111 @@ def overview():
         return jsonify({"status": "error", "message": str(e)}), 400
 
 
+@app.route("/api/birth-facts", methods=["GET"])
+def birth_facts_api():
+    """[Vedic Astrology] Birth facts projection (SPEC 8 Phase 1R).
+
+    A stateless, read-only endpoint consuming the Phase 1Q projection exactly:
+    the frozen PanchangaEngine-derived BirthFacts are evaluated against the
+    four production source rules and returned with full provenance. This is
+    the single authoritative evaluation path; the endpoint does not
+    independently judge or reinterpret any rule.
+
+    Input query parameters (all required):
+      birth_datetime ... local wall-clock birth instant, format
+                         YYYY-MM-DDTHH:MM (same format as /api/generate-chart)
+      latitude ......... observer latitude in decimal degrees
+      longitude ........ observer longitude in decimal degrees
+      timezone ......... IANA timezone name (e.g. "Asia/Kolkata"); the
+                         Location range checks and IANA validation apply
+
+    Response: {"birth_facts": {...}, "source_rules": [...]} — exactly two
+    sections. birth_facts carries the deterministic facts; source_rules is a
+    one-element list holding the projected BirthRuleResult (rule_id, status,
+    trigger_facts, output, source/claim/locator, evidence_status,
+    verification_status, convention). No recommendation, no daily remedies,
+    no invention of unknown facts.
+
+    Error shape follows the project standard:
+      {"status": "error", "message": str}, HTTP 400.
+    """
+    try:
+        from dataclasses import fields, is_dataclass
+        from enum import Enum
+        from zoneinfo import ZoneInfo
+
+        from vedic_astrology.astronomical import Location
+        from vedic_astrology.birth_facts import build_birth_facts
+        from vedic_astrology.birth_rule_projection import evaluate_birth_facts
+
+        birth_datetime_str = request.args.get("birth_datetime")
+        latitude_str = request.args.get("latitude")
+        longitude_str = request.args.get("longitude")
+        timezone_str = request.args.get("timezone")
+
+        missing = [
+            name
+            for name, value in (
+                ("birth_datetime", birth_datetime_str),
+                ("latitude", latitude_str),
+                ("longitude", longitude_str),
+                ("timezone", timezone_str),
+            )
+            if value is None or str(value).strip() == ""
+        ]
+        if missing:
+            return jsonify({
+                "status": "error",
+                "message": "Missing required parameter(s): " + ", ".join(missing),
+            }), 400
+
+        try:
+            birth_dt_local = datetime.strptime(birth_datetime_str, "%Y-%m-%dT%H:%M")
+        except ValueError:
+            return jsonify({
+                "status": "error",
+                "message": "birth_datetime must be formatted as YYYY-MM-DDTHH:MM",
+            }), 400
+
+        latitude = float(latitude_str)
+        longitude = float(longitude_str)
+
+        location = Location(
+            latitude=latitude,
+            longitude=longitude,
+            timezone=timezone_str,
+        )
+        birth_dt = birth_dt_local.replace(tzinfo=ZoneInfo(timezone_str))
+
+        facts = build_birth_facts(birth_dt, location)
+        result = evaluate_birth_facts(facts)
+
+        def _json_safe(value):
+            """Recursively convert datetimes and enums to JSON-safe values."""
+            if isinstance(value, datetime):
+                return value.isoformat()
+            if isinstance(value, Enum):
+                return value.name
+            if is_dataclass(value):
+                return {
+                    field.name: _json_safe(getattr(value, field.name))
+                    for field in fields(value)
+                }
+            if isinstance(value, dict):
+                return {key: _json_safe(item) for key, item in value.items()}
+            if isinstance(value, (list, tuple)):
+                return [_json_safe(item) for item in value]
+            return value
+
+        return jsonify({
+            "birth_facts": _json_safe(facts),
+            "source_rules": [result.to_dict()],
+        })
+
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+
+
 @app.route("/api/remedies", methods=["POST"])
 def remedies():
     try:
@@ -1421,38 +1757,122 @@ def remedies():
                     current_md_planet = current_md.planet
 
         if planet_str == "all":
+            dosha_detector = DoshaDetector()
+            doshas = dosha_detector.detect_all_doshas(
+                chart,
+                saturn_sign=chart_data.get("saturn_sign"),
+                saturn_retrograde=chart_data.get("saturn_retro", False),
+            ) if chart else []
+
+            router = RemedyRouter(chart, doshas, current_md_planet, db)
+            candidates = router.route()
+
+            _filter_ctx = FilteringContext(
+                chart=chart,
+                current_md_planet=current_md_planet,
+                doshas=doshas,
+            )
+            _filtered = ContextFilter().filter(candidates, _filter_ctx)
+            _summary = FilteringSummary.from_filtered(_filtered)
+
+            # --- SPEC 6: Remedy Intelligence ---
+            functional_benefics = set()
+            functional_malefics = set()
+            from vedic_astrology.yogas import YogaDetector
+            _yoga_det = YogaDetector()
+            _yoga_results = _yoga_det.detect_all_yogas(chart) if chart else []
+            for yr in _yoga_results:
+                if hasattr(yr, 'effects'):
+                    pass
+            _intelligencer = RemedyIntelligence(
+                chart=chart,
+                doshas=doshas,
+                current_md_planet=current_md_planet,
+                functional_benefics=functional_benefics,
+                functional_malefics=functional_malefics,
+            )
+            _life_area = data.get("life_area")
+            _intelligent = _intelligencer.analyze(_filtered, requested_life_area=_life_area)
+
             all_remedies = {}
-            for p in [
-                Planet.SUN, Planet.MOON, Planet.MARS, Planet.MERCURY,
-                Planet.JUPITER, Planet.VENUS, Planet.SATURN,
-                Planet.RAHU, Planet.KETU,
-            ]:
-                remedy = db.get_remedy(p)
-                if remedy:
-                    is_current = (p == current_md_planet)
-                    priority = "high" if is_current else "medium"
-                    priority_sanskrit = "Atyadhika" if is_current else "Madhyama"
-                    all_remedies[planet_name(p)] = {
-                        "planet_sanskrit": hindi_planet(p),
-                        "deity": remedy.deity,
-                        "gemstone": remedy.gemstone_details,
-                        "mantras": remedy.mantras,
-                        "charities": remedy.charities,
-                        "rituals": remedy.rituals,
-                        "colors": remedy.colors,
-                        "days": remedy.days,
-                        "priority": priority,
-                        "priority_sanskrit": priority_sanskrit,
-                        "is_current_dasha": is_current,
-                        "current_phase_note": "This remedy is HIGH PRIORITY as {} is your current Mahadasha lord.".format(planet_name(p)) if is_current else "",
-                        "reference": "BPHS Ch.{}: {} remedies based on classical Parashari system.".format(
-                            {"Sun": "5", "Moon": "35", "Mars": "36", "Mercury": "5",
-                             "Jupiter": "5", "Venus": "37", "Saturn": "45",
-                             "Rahu": "38", "Ketu": "38"}.get(planet_name(p), "5"),
-                            planet_name(p)
-                        ),
-                    }
-            return jsonify({"status": "success", "remedies": all_remedies})
+            _PRIORITY_SANSKRIT = {"high": "Pradhana", "medium": "Madhyama", "low": "Hina"}
+            _BPHS_CH = {"Sun": "5", "Moon": "35", "Mars": "36", "Mercury": "5",
+                         "Jupiter": "5", "Venus": "37", "Saturn": "45",
+                         "Rahu": "38", "Ketu": "38"}
+
+            for ic in _intelligent:
+                if ic.conflict.status == "duplicate":
+                    continue
+                fc = ic.filtered
+                if fc.feasibility == "hard_stop":
+                    continue
+                c = fc.candidate
+                p_name = planet_name(c.planet)
+                if p_name not in all_remedies:
+                    entry = dict(c.remedy_fields)
+                    entry["priority"] = ic.priority
+                    entry["priority_sanskrit"] = _PRIORITY_SANSKRIT.get(ic.priority, "Madhyama")
+                    entry["is_current_dasha"] = c.is_current_dasha
+                    entry["current_phase_note"] = (
+                        "This remedy is HIGH PRIORITY as {} is your current Mahadasha lord.".format(p_name)
+                        if c.is_current_dasha else ""
+                    )
+                    entry["reference"] = "BPHS Ch.{}: {} remedies based on classical Parashari system.".format(
+                        _BPHS_CH.get(p_name, "5"), p_name
+                    )
+                    if c.condition_note:
+                        entry["condition_note"] = c.condition_note
+                    if c.pacification:
+                        entry["pacification"] = c.pacification
+                    entry["relevance"] = fc.relevance
+                    entry["applicable"] = fc.applicable
+                    entry["filter_reasons"] = fc.filter_reasons
+                    entry["feasibility"] = fc.feasibility
+                    if fc.adjusted_params:
+                        entry["adjusted_params"] = fc.adjusted_params
+                    # SPEC 6 enrichment
+                    entry["priority_reasons"] = ic.priority_reasons
+                    entry["rule_ids"] = ic.rule_ids
+                    if _life_area:
+                        la_rel = [la for la in ic.life_area_relevance if la.area == _life_area]
+                        if la_rel:
+                            entry["life_area"] = _life_area
+                            entry["life_area_relevance"] = la_rel[0].relevance
+                    if ic.deity_context.deity_alignment != "neutral":
+                        entry["deity_alignment"] = ic.deity_context.deity_alignment
+                    if ic.conflict.status != "none":
+                        entry["conflict"] = ic.conflict.status
+                    all_remedies[p_name] = entry
+                else:
+                    existing = all_remedies[p_name]
+                    p_order = {"primary": 0, "supporting": 1, "contextual": 2}
+                    if p_order.get(ic.priority, 2) < p_order.get(existing.get("priority"), 2):
+                        existing["priority"] = ic.priority
+                        existing["priority_sanskrit"] = _PRIORITY_SANSKRIT.get(ic.priority, "Madhyama")
+                    if c.condition_note and c.condition_note not in existing.get("condition_note", ""):
+                        merged = existing.get("condition_note", "").rstrip(".") + " " + c.condition_note
+                        existing["condition_note"] = merged
+                    if c.pacification and not existing.get("pacification"):
+                        existing["pacification"] = c.pacification
+                    if c.is_current_dasha:
+                        existing["is_current_dasha"] = True
+                        existing["current_phase_note"] = (
+                            "This remedy is HIGH PRIORITY as {} is your current Mahadasha lord.".format(p_name)
+                        )
+
+            return jsonify({
+                "status": "success",
+                "remedies": all_remedies,
+                "yama_niyama": YAMA_NIYAMA,
+                "filtering": {
+                    "total_candidates": _summary.total_candidates,
+                    "primary_count": _summary.primary_count,
+                    "supporting_count": _summary.supporting_count,
+                    "contextual_count": _summary.contextual_count,
+                    "skipped_count": _summary.skipped_count,
+                    "hard_stopped_count": _summary.hard_stopped_count,
+                },
+            })
         else:
             planet_enum = _resolve_planet(planet_str)
             if planet_enum is None:
@@ -1462,11 +1882,58 @@ def remedies():
             if not remedy:
                 return jsonify({"status": "error", "message": "No remedies found."}), 404
 
-            is_current = (planet_enum == current_md_planet)
+            dosha_detector = DoshaDetector()
+            doshas = dosha_detector.detect_all_doshas(
+                chart,
+                saturn_sign=chart_data.get("saturn_sign"),
+                saturn_retrograde=chart_data.get("saturn_retro", False),
+            ) if chart else []
 
-            return jsonify({
+            router = RemedyRouter(chart, doshas, current_md_planet, db)
+            candidates = router.route(planets=[planet_enum])
+
+            if not candidates:
+                return jsonify({"status": "error", "message": "No remedies generated."}), 404
+
+            _filter_ctx = FilteringContext(
+                chart=chart,
+                current_md_planet=current_md_planet,
+                doshas=doshas,
+            )
+            _filtered = ContextFilter().filter(candidates, _filter_ctx)
+            c = candidates[0]
+            fc = _filtered[0] if _filtered else None
+
+            if fc and fc.feasibility == "hard_stop":
+                return jsonify({
+                    "status": "success",
+                    "planet": p_name,
+                    "feasibility": "hard_stop",
+                    "exclusion_reason": fc.exclusion_reason,
+                    "filter_reasons": fc.filter_reasons,
+                    "message": "Remedy not applicable: {}".format(fc.exclusion_reason or "safety filter"),
+                })
+
+            # --- SPEC 6: Remedy Intelligence ---
+            _intelligencer = RemedyIntelligence(
+                chart=chart,
+                doshas=doshas,
+                current_md_planet=current_md_planet,
+            )
+            _intelligent = _intelligencer.analyze(_filtered) if _filtered else []
+            ic = _intelligent[0] if _intelligent else None
+
+            p_name = planet_name(planet_enum)
+            _PRIORITY_SANSKRIT = {"high": "Pradhana", "medium": "Madhyama", "low": "Hina"}
+            _BPHS_CH = {"Sun": "5", "Moon": "35", "Mars": "36", "Mercury": "5",
+                         "Jupiter": "5", "Venus": "37", "Saturn": "45",
+                         "Rahu": "38", "Ketu": "38"}
+
+            _priority = ic.priority if ic else c.priority
+            resp = {
                 "status": "success",
-                "planet": planet_name(planet_enum),
+                "yama_niyama": YAMA_NIYAMA,
+                "planet": p_name,
                 "planet_sanskrit": hindi_planet(planet_enum),
                 "deity": remedy.deity,
                 "gemstone": remedy.gemstone_details,
@@ -1477,20 +1944,47 @@ def remedies():
                 "days": remedy.days,
                 "foods": remedy.foods,
                 "donations": remedy.donations,
-                "priority": "high" if is_current else "medium",
-                "priority_sanskrit": "Atyadhika" if is_current else "Madhyama",
-                "is_current_dasha": is_current,
-                "current_phase_note": "This is your CURRENT Mahadasha period. Prioritize these remedies." if is_current else "",
+                "havan": remedy.havan,
+                "jadi": remedy.jadi,
+                "seva": remedy.seva,
+                "mudras": remedy.mudras,
+                "mudra_adhikara": mudra_adhikara() if remedy.mudras else None,
+                "asanas": remedy.asanas,
+                "yantras": remedy.yantras,
+                "bhasma": remedy.bhasma,
+                "snan": remedy.snan,
+                "rudraksha": remedy.rudraksha,
+                "priority": _priority,
+                "priority_sanskrit": _PRIORITY_SANSKRIT.get(_priority, "Madhyama"),
+                "is_current_dasha": c.is_current_dasha,
+                "current_phase_note": "This is your CURRENT Mahadasha period. Prioritize these remedies." if c.is_current_dasha else "",
                 "reference": "BPHS Ch.{}: {} remedies - worship deity {}, wear gemstone {} on {} days.".format(
-                    {"Sun": "5", "Moon": "35", "Mars": "36", "Mercury": "5",
-                     "Jupiter": "5", "Venus": "37", "Saturn": "45",
-                     "Rahu": "38", "Ketu": "38"}.get(planet_name(planet_enum), "5"),
-                    planet_name(planet_enum),
+                    _BPHS_CH.get(p_name, "5"),
+                    p_name,
                     remedy.deity,
-                    remedy.gemstone_details.split(",")[0] if remedy.gemstone_details else "N/A",
+                    remedy.gemstone_details.get("name", "N/A") if remedy.gemstone_details else "N/A",
                     remedy.days
                 ),
-            })
+            }
+            if c.condition_note:
+                resp["condition_note"] = c.condition_note
+            if c.pacification:
+                resp["pacification"] = c.pacification
+            if fc:
+                resp["relevance"] = fc.relevance
+                resp["applicable"] = fc.applicable
+                resp["filter_reasons"] = fc.filter_reasons
+                resp["feasibility"] = fc.feasibility
+                if fc.adjusted_params:
+                    resp["adjusted_params"] = fc.adjusted_params
+            if ic:
+                resp["priority_reasons"] = ic.priority_reasons
+                resp["rule_ids"] = ic.rule_ids
+                if ic.conflict.status != "none":
+                    resp["conflict"] = ic.conflict.status
+                if ic.deity_context.deity_alignment != "neutral":
+                    resp["deity_alignment"] = ic.deity_context.deity_alignment
+            return jsonify(resp)
 
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 400
@@ -1832,51 +2326,183 @@ def _get_warnings(chart, birth_dt):
     }
 
 
+# ponytail: facts-only detector, not a remedy-policy engine
+_MALEFICS = {Planet.SATURN, Planet.MARS, Planet.RAHU, Planet.KETU}
+_DUSTHANA_HOUSES = {6, 8, 12}
+
+
+def _planet_conditions(pos, chart, planet_enum):
+    """Detect factual planetary conditions for remedy intelligence.
+
+    Returns a dict with: dignity, retrograde, dusthana, strength_level, afflicted_by.
+    """
+    # --- dignity ---
+    sign = pos.sign  # Rashi enum
+    dignity = "neutral"
+    if planet_enum in EXALTATION and sign == EXALTATION[planet_enum]:
+        dignity = "exalted"
+    elif planet_enum in DEBILITATION and sign == DEBILITATION[planet_enum]:
+        dignity = "debilitated"
+    elif planet_enum in MOOLATRIKONA:
+        mt_sign, mt_start, mt_end = MOOLATRIKONA[planet_enum]
+        if sign == mt_sign and mt_start <= pos.sign_longitude < mt_end:
+            dignity = "moolatrikona"
+    if dignity == "neutral":
+        if planet_enum in OWN_SIGNS and sign in OWN_SIGNS[planet_enum]:
+            dignity = "own"
+        elif planet_enum in FRIENDLY_SIGNS and sign in FRIENDLY_SIGNS[planet_enum]:
+            dignity = "friendly"
+        elif planet_enum in ENEMY_SIGNS and sign in ENEMY_SIGNS[planet_enum]:
+            dignity = "enemy"
+
+    # --- retrograde ---
+    retrograde = pos.retrograde
+
+    # --- dusthana ---
+    dusthana = pos.house in _DUSTHANA_HOUSES if pos.house else False
+
+    # --- strength_level ---
+    if pos.strength is not None:
+        if pos.strength < 0.33:
+            strength_level = "low"
+        elif pos.strength < 0.66:
+            strength_level = "medium"
+        else:
+            strength_level = "high"
+    else:
+        strength_level = "medium"
+
+    # --- afflicted_by ---
+    afflicted_by = []
+    for pair_list in (chart.conjunctions or [], chart.oppositions or []):
+        for a, b, _strength in pair_list:
+            if a == planet_enum and b in _MALEFICS:
+                afflicted_by.append(b)
+            elif b == planet_enum and a in _MALEFICS:
+                afflicted_by.append(a)
+
+    return {
+        "dignity": dignity,
+        "retrograde": retrograde,
+        "dusthana": dusthana,
+        "strength_level": strength_level,
+        "afflicted_by": afflicted_by,
+    }
+
+
+def _build_condition_note(planet_name_str, pos, conditions):
+    """Concise factual note about detected planetary condition."""
+    parts = []
+    d = conditions["dignity"]
+    if d == "exalted":
+        parts.append("{} is exalted in {}".format(planet_name_str, rashi_name(pos.sign)))
+    elif d == "debilitated":
+        parts.append("{} is debilitated in {}".format(planet_name_str, rashi_name(pos.sign)))
+    elif d == "own":
+        parts.append("{} is in its own sign ({})".format(planet_name_str, rashi_name(pos.sign)))
+    elif d == "moolatrikona":
+        parts.append("{} is in its Moolatrikona sign ({})".format(planet_name_str, rashi_name(pos.sign)))
+    elif d == "friendly":
+        parts.append("{} is in a friendly sign ({})".format(planet_name_str, rashi_name(pos.sign)))
+    elif d == "enemy":
+        parts.append("{} is in an enemy sign ({})".format(planet_name_str, rashi_name(pos.sign)))
+    else:
+        parts.append("{} is in {}".format(planet_name_str, rashi_name(pos.sign)))
+
+    if conditions["retrograde"]:
+        parts.append("retrograde")
+    if conditions["dusthana"]:
+        parts.append("placed in dusthana (house {})".format(pos.house))
+
+    afflicted = conditions["afflicted_by"]
+    if afflicted:
+        names = ", ".join(planet_name(p) for p in afflicted)
+        parts.append("with qualifying {} contact".format(names))
+    else:
+        parts.append("with no detected qualifying malefic contact")
+
+    return " ".join(parts) + "."
+
+
+def _build_pacification(conditions, db):
+    """Build pacification payload from afflicting planet remedies, or None."""
+    afflicted = conditions["afflicted_by"]
+    if not afflicted:
+        return None
+    items = []
+    for ap in afflicted:
+        mantra = PLANET_MANTRAS.get(ap, "")
+        if mantra:
+            items.append("Mantra for {}: {}".format(planet_name(ap), mantra))
+        a_remedy = db.get_remedy(ap)
+        if a_remedy and a_remedy.havan:
+            havan_text = a_remedy.havan.get("items", "") if isinstance(a_remedy.havan, dict) else str(a_remedy.havan)
+            items.append("Havan for {}: {}".format(planet_name(ap), havan_text))
+    if not items:
+        return None
+    return {"items": items, "source": "BPHS — pacification via afflicting planet remedies"}
+
+
 def _get_detailed_remedies(chart, current_dasha_planet):
     """Detailed practical remedies for each planet with priority based on current dasha."""
     from vedic_astrology.remedies import RemediesDatabase
     db = RemediesDatabase()
 
+    saturn_pos = chart.planet_positions.get(Planet.SATURN) if chart else None
+    dosha_detector = DoshaDetector()
+    doshas = dosha_detector.detect_all_doshas(
+        chart,
+        saturn_sign=saturn_pos.sign if saturn_pos else None,
+        saturn_retrograde=saturn_pos.retrograde if saturn_pos else False,
+    ) if chart else []
+
+    router = RemedyRouter(chart, doshas, current_dasha_planet, db)
+    candidates = router.route()
+
+    _filter_ctx = FilteringContext(
+        chart=chart,
+        current_md_planet=current_dasha_planet,
+        doshas=doshas,
+    )
+    _filtered = ContextFilter().filter(candidates, _filter_ctx)
+
+    _intelligencer = RemedyIntelligence(
+        chart=chart,
+        doshas=doshas,
+        current_md_planet=current_dasha_planet,
+    )
+    _intelligent = _intelligencer.analyze(_filtered)
+    _ic_map = {ic.filtered.candidate.planet: ic for ic in _intelligent}
+
     all_remedies = {}
-    priority_order = [current_dasha_planet]
+    _PRIORITY_SANSKRIT = {"high": "Pradhana", "medium": "Madhyama", "low": "Hina"}
 
-    for p_enum in [Planet.SUN, Planet.MOON, Planet.MARS, Planet.MERCURY,
-                   Planet.JUPITER, Planet.VENUS, Planet.SATURN, Planet.RAHU, Planet.KETU]:
-        if p_enum != current_dasha_planet:
-            priority_order.append(p_enum)
-
-    for p_enum in priority_order:
-        pos = chart.planet_positions.get(p_enum)
-        if not pos:
+    for ic in _intelligent:
+        if ic.conflict.status == "duplicate":
             continue
-        remedy = db.get_remedy(p_enum)
-        if not remedy:
+        fc = ic.filtered
+        if fc.feasibility == "hard_stop":
             continue
-        is_current = p_enum == current_dasha_planet
-        priority = "high" if is_current else "medium"
-        priority_sanskrit = "Pradhana" if is_current else "Madhyama"
-
-        malefic = p_enum in [Planet.SATURN, Planet.MARS, Planet.RAHU, Planet.KETU]
-        is_debilitated = p_enum in DEBILITATION and pos.sign == DEBILITATION[p_enum]
-        if malefic or is_debilitated:
-            priority = "high"
-            priority_sanskrit = "Pradhana"
-
-        all_remedies[planet_name(p_enum)] = {
-            "planet_sanskrit": hindi_planet(p_enum),
-            "priority": priority,
-            "priority_sanskrit": priority_sanskrit,
-            "is_current_dasha": is_current,
-            "mantras": remedy.mantras[:3] if remedy.mantras else [],
-            "gemstone": remedy.gemstone_details.get("name", "") if remedy.gemstone_details else "",
-            "colors": remedy.colors[:2] if remedy.colors else [],
-            "days": remedy.days if remedy.days else [],
-            "charities": remedy.charities[:3] if remedy.charities else [],
-            "fasting_days": remedy.fasting_days[:2] if remedy.fasting_days else [],
-            "temples": remedy.temples[:2] if remedy.temples else [],
-            "foods": remedy.foods[:2] if remedy.foods else [],
-            "reference": "BPHS, Uttara Kalamrita, Jataka Parijata remedies for each Graha.",
-        }
+        c = fc.candidate
+        p_name = planet_name(c.planet)
+        if p_name not in all_remedies:
+            entry = dict(c.remedy_fields)
+            entry["priority"] = ic.priority
+            entry["priority_sanskrit"] = _PRIORITY_SANSKRIT.get(ic.priority, "Madhyama")
+            entry["is_current_dasha"] = c.is_current_dasha
+            entry["condition_note"] = c.condition_note
+            entry["reference"] = "BPHS, Uttara Kalamrita, Jataka Parijata remedies for each Graha."
+            if c.pacification:
+                entry["pacification"] = c.pacification
+            entry["relevance"] = fc.relevance
+            entry["applicable"] = fc.applicable
+            entry["filter_reasons"] = fc.filter_reasons
+            entry["feasibility"] = fc.feasibility
+            if fc.adjusted_params:
+                entry["adjusted_params"] = fc.adjusted_params
+            entry["priority_reasons"] = ic.priority_reasons
+            entry["rule_ids"] = ic.rule_ids
+            all_remedies[p_name] = entry
 
     return all_remedies
 
@@ -4107,6 +4733,10 @@ def _answer_remedies(question, chart):
             lines.append("  Charity: {}".format(remedy.charities[0] if remedy.charities else "N/A"))
             lines.append("  Ritual: {}".format(remedy.rituals[0] if remedy.rituals else "N/A"))
             lines.append("  Fasting: {}".format(", ".join(remedy.fasting_days)))
+            lines.append("  Havan: {}".format(remedy.havan.get("items", "N/A")))
+            lines.append("  Rudraksha: {}".format(remedy.rudraksha.get("items", "N/A")))
+            lines.append("  Snan: {}".format(remedy.snan.get("items", "N/A")))
+            lines.append("  Seva: {}".format(remedy.seva.get("items", "N/A")))
 
     return "\n".join(lines)
 
@@ -5560,6 +6190,106 @@ def family_analysis():
             "reference": "BPHS Ch.34-38, Ashtakoot Guna Milan system, Phaladeepika: Family compatibility and analysis using traditional Vedic matching and chart comparison.",
         })
 
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+
+
+# --- Scripture Grounding surface (Phase 3; web/app.py unfrozen explicitly by user for this scope) ---
+
+_SCRIPTURE_STATE = {}
+
+
+def _scripture_registry():
+    # ponytail: built once, lazily; grounding imports stay off the main request path
+    if "registry" not in _SCRIPTURE_STATE:
+        from vedic_astrology.source_registry import SourceRegistry
+        from vedic_astrology.scripture_grounding import register_grounding
+
+        _SCRIPTURE_STATE["registry"] = register_grounding(SourceRegistry())
+    return _SCRIPTURE_STATE["registry"]
+
+
+@app.route("/scripture")
+def scripture_page():
+    return render_template("scripture.html")
+
+
+@app.route("/api/scripture", methods=["GET"])
+def scripture_surface():
+    try:
+        registry = _scripture_registry()
+        from vedic_astrology.scripture_grounding import (
+            ANCHORED_CELLS,
+            CONFLICTS,
+            VERDICT_OVERRIDES,
+            cell_status,
+            override_applied,
+            surface_conflict,
+        )
+
+        conflicts = []
+        for conflict_id, conflict in CONFLICTS.items():
+            conflicts.append({
+                "conflict_id": conflict_id,
+                "conflict_type": conflict.conflict_type,
+                "policy": conflict.policy,
+                "subject": conflict.subject,
+                "note": conflict.note,
+                "override_applied": override_applied(conflict_id),
+                "resolution": VERDICT_OVERRIDES.get(conflict_id),
+                "sides": surface_conflict(conflict_id, registry),
+            })
+        cells = []
+        for cell_id in ANCHORED_CELLS:
+            status, claims = cell_status(cell_id)
+            cells.append({"cell_id": cell_id, "status": status, "claims": list(claims)})
+        return jsonify({
+            "status": "success",
+            "conflicts": conflicts,
+            "cells": cells,
+            "backlog_note": (
+                "All other cells in the 168-cell hypothesis map are research-backlog "
+                "and are never presented as supported."
+            ),
+        })
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+
+
+@app.route("/api/scripture/override", methods=["POST"])
+def scripture_override():
+    try:
+        data = request.get_json()
+        conflict_id = data.get("conflict_id", "")
+        resolution = (data.get("resolution") or "").strip()
+        if not resolution:
+            return jsonify({"status": "error", "message": "resolution text required"}), 400
+        from vedic_astrology.scripture_grounding import (
+            CONFLICTS,
+            RESOLUTION_POLICIES,
+            VERDICT_OVERRIDES,
+            add_verdict_override,
+        )
+
+        if conflict_id not in CONFLICTS:
+            return jsonify({"status": "error", "message": "unknown conflict_id: " + conflict_id}), 404
+        if CONFLICTS[conflict_id].policy not in RESOLUTION_POLICIES \
+                or CONFLICTS[conflict_id].policy != "review-required":
+            return jsonify({
+                "status": "error",
+                "message": (
+                    "conflict {} is '{}': readings are preserved and scoped "
+                    "automatically; manual resolution is reserved for "
+                    "review-required conflicts".format(conflict_id, CONFLICTS[conflict_id].policy)
+                ),
+            }), 403
+        add_verdict_override(conflict_id, resolution)
+        return jsonify({
+            "status": "success",
+            "conflict_id": conflict_id,
+            "resolution": resolution,
+            "overrides": dict(VERDICT_OVERRIDES),
+        })
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 400
 

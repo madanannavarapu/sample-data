@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Cafe Editor · Auto-Save & Load</title>
+    <style>
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; }
+        #toolbar {
+            position: absolute; top: 20px; left: 20px;
+            background: rgba(20, 25, 35, 0.92); backdrop-filter: blur(10px);
+            border: 1px solid #555; border-radius: 16px;
+            padding: 12px 18px; color: #eee;
+            display: flex; flex-wrap: wrap; gap: 10px 20px;
+            z-index: 20; pointer-events: auto;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.8); max-width: 95vw;
+        }
+        #toolbar .group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        #toolbar button {
+            background: #3a4a5a; border: none; color: white;
+            padding: 5px 14px; border-radius: 30px; font-size: 12px;
+            cursor: pointer; transition: 0.2s; font-weight: 500; border: 1px solid #5a6a7a;
+        }
+        #toolbar button:hover { background: #5a7a9a; border-color: #8aabcc; }
+        #toolbar button.active { background: #6a8aaa; border-color: #aaccff; box-shadow: 0 0 12px #3a6a9a; }
+        #toolbar .mode-indicator {
+            color: #ffd966; font-weight: 600; font-size: 13px;
+            padding: 4px 12px; background: #2a3a4a;
+            border-radius: 30px; border-left: 2px solid #ffd966; white-space: nowrap;
+        }
+        #info {
+            position: absolute; bottom: 20px; left: 20px;
+            color: #ccc; background: rgba(0,0,0,0.6);
+            padding: 6px 16px; border-radius: 30px; font-size: 12px;
+            backdrop-filter: blur(4px); border: 1px solid #444;
+            z-index: 10; pointer-events: none;
+        }
+        #status {
+            position: absolute; bottom: 20px; right: 20px;
+            color: #aaa; background: rgba(0,0,0,0.6);
+            padding: 6px 16px; border-radius: 20px; font-size: 12px;
+            backdrop-filter: blur(4px); border: 1px solid #333; z-index: 10;
+        }
+        #saveNotification {
+            position: absolute; bottom: 80px; right: 20px;
+            background: #2a5a3a; color: #aaffaa;
+            padding: 8px 18px; border-radius: 30px; font-size: 13px;
+            backdrop-filter: blur(4px); border: 1px solid #4a8a5a;
+            z-index: 15; pointer-events: none; opacity: 0; transition: opacity 0.5s;
+        }
+        #saveNotification.visible { opacity: 1; }
+        @media (max-width: 700px) {
+            #toolbar { padding: 10px; gap: 6px; }
+            #toolbar button { padding: 4px 10px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="toolbar">
+        <div class="group"><span class="mode-indicator" id="modeDisplay">🖱️ Select</span></div>
+        <div class="group">
+            <button id="modeSelect" class="active">Select</button>
+            <button id="modeMove">Move</button>
+            <button id="modeRotate">Rotate</button>
+            <button id="modeResize">Resize</button>
+        </div>
+        <div class="group">
+            <button id="btnDelete">🗑️ Delete</button>
+            <button id="btnDuplicate">📋 Duplicate</button>
+            <button id="btnReset">↺ Reset View</button>
+        </div>
+        <div class="group" style="border-left:1px solid #555; padding-left:12px;">
+            <button id="btnSave">💾 Save</button>
+            <button id="btnLoad">📂 Load</button>
+            <button id="btnClear">🧹 Clear</button>
+        </div>
+    </div>
+    <div id="info">🖱️ Click to select · Drag to transform · Scroll to zoom · Auto-saves every 3s</div>
+    <div id="status">🧩 <span id="itemCount">0</span> items</div>
+    <div id="saveNotification">💾 Layout auto-saved</div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.157.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.157.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+        // --- scene setup ---
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x1a1f26);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 50);
+        camera.position.set(16, 12, 20);
+        camera.lookAt(5, 0.5, 5);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 0.6;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        document.body.appendChild(renderer.domElement);
+
+        const labelRenderer = new CSS2DRenderer();
+        labelRenderer.setSize(window.innerWidth, window.innerHeight);
+        labelRenderer.domElement.style.position = 'absolute';
+        labelRenderer.domElement.style.top = '0px';
+        labelRenderer.domElement.style.left = '0px';
+        labelRenderer.domElement.style.pointerEvents = 'none';
+        document.body.appendChild(labelRenderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+        controls.target.set(5, 0.5, 5);
+        controls.maxPolarAngle = Math.PI / 2.1;
+        controls.minDistance = 4;
+        controls.maxDistance = 35;
+        controls.update();
+
+        // --- FIXED: Balanced lighting (was overexposed) ---
+        const ambient = new THREE.AmbientLight(0x557799, 0.4);
+        scene.add(ambient);
+
+        const key = new THREE.DirectionalLight(0xffeedd, 0.9);
+        key.position.set(12, 18, 10);
+        key.castShadow = true;
+        key.shadow.mapSize.width = 2048;
+        key.shadow.mapSize.height = 2048;
+        key.shadow.bias = -0.001;
+        key.shadow.camera.near = 0.5;
+        key.shadow.camera.far = 40;
+        key.shadow.camera.left = -20;
+        key.shadow.camera.right = 20;
+        key.shadow.camera.top = 20;
+        key.shadow.camera.bottom = -20;
+        scene.add(key);
+
+        const fill = new THREE.DirectionalLight(0x6688aa, 0.3);
+        fill.position.set(-8, 6, 12);
+        scene.add(fill);
+
+        const rim = new THREE.DirectionalLight(0xffeedd, 0.25);
+        rim.position.set(-4, 8, -12);
+        scene.add(rim);
+
+        const hemi = new THREE.HemisphereLight(0x445566, 0x332211, 0.4);
+        scene.add(hemi);
+
+        const accent1 = new THREE.PointLight(0xff8844, 0.15, 20);
+        accent1.position.set(3, 3, 3);
+        scene.add(accent1);
+
+        const accent2 = new THREE.PointLight(0x4488ff, 0.15, 20);
+        accent2.position.set(7, 3, 7);
+        scene.add(accent2);
+
+        // --- floor ---
+        const gridHelper = new THREE.GridHelper(24, 24, 0x88ccff, 0x445577);
+        gridHelper.position.y = 0.01;
+        scene.add(gridHelper);
+
+        const floorMat = new THREE.MeshStandardMaterial({ color: 0x1e2a36, roughness: 0.8, metalness: 0.05, transparent: true, opacity: 0.6 });
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), floorMat);
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.set(5, 0, 5);
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        // --- state ---
+        let selectedObject = null;
+        let mode = 'select';
+        const items = [];
+        let dragData = null;
+        let autoSaveTimer = null;
+        const SAVE_KEY = 'cafeLayout_auto';
+
+        const saveNotification = document.getElementById('saveNotification');
+
+        // --- helper: create label ---
+        function createLabel(text, color = '#ffd966') {
+            const div = document.createElement('div');
+            div.textContent = text;
+            div.style.color = '#ffffff';
+            div.style.fontFamily = 'Segoe UI, Arial, sans-serif';
+            div.style.fontSize = '13px';
+            div.style.fontWeight = '700';
+            div.style.textShadow = '1px 1px 4px rgba(0,0,0,0.9), 0 0 8px rgba(0,0,0,0.5)';
+            div.style.background = 'rgba(20,25,35,0.8)';
+            div.style.padding = '3px 12px';
+            div.style.borderRadius = '14px';
+            div.style.border = '2px solid ' + color;
+            div.style.backdropFilter = 'blur(4px)';
+            div.style.pointerEvents = 'none';
+            div.style.boxShadow = '0 2px 10px rgba(0,0,0,0.5)';
+            return new CSS2DObject(div);
+        }
+
+        // --- furniture factories with NO emissive (was causing white-out) ---
+        function createLSofa(posX, posZ, color = 0x8B5E3C, label = 'L-Sofa', mirror = false) {
+            const group = new THREE.Group();
+            const mainMat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.6, metalness: 0.05 });
+            const darkMat = new THREE.MeshStandardMaterial({ color: 0x4d3426, roughness: 0.7 });
+            const armMat = new THREE.MeshStandardMaterial({ color: 0x6a4a3a, roughness: 0.7 });
+
+            const long = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.55, 1.0), mainMat);
+            long.position.set(1.4, 0.3, 0); long.castShadow = true; long.receiveShadow = true; group.add(long);
+            const short = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.55, 2.0), mainMat);
+            short.position.set(0, 0.3, 1.0); short.castShadow = true; short.receiveShadow = true; group.add(short);
+            const backLong = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.4, 0.15), darkMat);
+            backLong.position.set(1.4, 0.7, -0.5); backLong.castShadow = true; group.add(backLong);
+            const backShort = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.4, 2.0), darkMat);
+            backShort.position.set(-0.5, 0.7, 1.0); backShort.castShadow = true; group.add(backShort);
+            const arm1 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.9), armMat);
+            arm1.position.set(-0.5, 0.15, 0); arm1.castShadow = true; group.add(arm1);
+            const arm2 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.9), armMat);
+            arm2.position.set(3.1, 0.15, 0); arm2.castShadow = true; group.add(arm2);
+            if (mirror) group.scale.z = -1;
+            group.position.set(posX, 0, posZ);
+            const lbl = createLabel(label, '#d4a373'); lbl.position.set(0, 1.3, 0); group.add(lbl);
+            group.userData.isFurniture = true; group.userData.type = 'L-Sofa'; return group;
+        }
+
+        function createLongTable(posX, posZ, w = 2.6, d = 1.0, color = 0x9A8A7A, label = 'Table') {
+            const group = new THREE.Group();
+            const tableMat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.4, metalness: 0.2 });
+            const legMat = new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 0.7, metalness: 0.3 });
+            const top = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, d), tableMat);
+            top.position.set(0, 0.7, 0); top.castShadow = true; top.receiveShadow = true; group.add(top);
+            const legPos = [[-w/2+0.2, -d/2+0.2], [w/2-0.2, -d/2+0.2], [-w/2+0.2, d/2-0.2], [w/2-0.2, d/2-0.2]];
+            legPos.forEach(([x, z]) => {
+                const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.65, 8), legMat);
+                leg.position.set(x, 0.35, z); leg.castShadow = true; group.add(leg);
+            });
+            group.position.set(posX, 0, posZ);
+            const lbl = createLabel(label, '#b8a08e'); lbl.position.set(0, 1.2, 0); group.add(lbl);
+            group.userData.isFurniture = true; group.userData.type = 'Table'; return group;
+        }
+
+        function createChair(posX, posZ, color = 0x8A7A6A, label = 'Chair') {
+            const group = new THREE.Group();
+            const seatMat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.5 });
+            const legMat = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.7, metalness: 0.2 });
+            const backMat = new THREE.MeshStandardMaterial({ color: 0x6a5a4a, roughness: 0.6 });
+            const seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.5), seatMat);
+            seat.position.set(0, 0.45, 0); seat.castShadow = true; seat.receiveShadow = true; group.add(seat);
+            const legPos = [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]];
+            legPos.forEach(([x, z]) => {
+                const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.4, 6), legMat);
+                leg.position.set(x, 0.2, z); leg.castShadow = true; group.add(leg);
+            });
+            const back = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.04), backMat);
+            back.position.set(0, 0.7, -0.25); back.castShadow = true; group.add(back);
+            group.position.set(posX, 0, posZ);
+            const lbl = createLabel(label, '#bbaa99'); lbl.position.set(0, 1.0, 0); group.add(lbl);
+            group.userData.isFurniture = true; group.userData.type = 'Chair'; return group;
+        }
+
+        function createBooth(posX, posZ, length = 2.0, color = 0x6A5A4A, label = 'Booth') {
+            const group = new THREE.Group();
+            const seatMat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.5 });
+            const backMat = new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 0.6 });
+            const seat = new THREE.Mesh(new THREE.BoxGeometry(length, 0.2, 0.6), seatMat);
+            seat.position.set(0, 0.2, 0); seat.castShadow = true; seat.receiveShadow = true; group.add(seat);
+            const back = new THREE.Mesh(new THREE.BoxGeometry(length, 0.5, 0.08), backMat);
+            back.position.set(0, 0.55, -0.3); back.castShadow = true; group.add(back);
+            group.position.set(posX, 0, posZ);
+            const lbl = createLabel(label, '#b09a88'); lbl.position.set(0, 1.0, 0); group.add(lbl);
+            group.userData.isFurniture = true; group.userData.type = 'Booth'; return group;
+        }
+
+        function createRoundTable(posX, posZ, radius = 0.55, label = 'Round') {
+            const group = new THREE.Group();
+            const tableMat = new THREE.MeshStandardMaterial({ color: 0x8A7A6A, roughness: 0.4, metalness: 0.2 });
+            const legMat = new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 0.7, metalness: 0.3 });
+            const top = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 0.08, 24), tableMat);
+            top.position.set(0, 0.7, 0); top.castShadow = true; top.receiveShadow = true; group.add(top);
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.65, 8), legMat);
+            leg.position.set(0, 0.35, 0); leg.castShadow = true; group.add(leg);
+            group.position.set(posX, 0, posZ);
+            const lbl = createLabel(label, '#b8a08e'); lbl.position.set(0, 1.2, 0); group.add(lbl);
+            group.userData.isFurniture = true; group.userData.type = 'Round'; return group;
+        }
+
+        function createStool(posX, posZ, label = 'Stool') {
+            const group = new THREE.Group();
+            const stoolMat = new THREE.MeshStandardMaterial({ color: 0x7A6A5A, roughness: 0.5 });
+            const legMat = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.7 });
+            const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.35, 0.2, 8), stoolMat);
+            seat.position.set(0, 0.2, 0); seat.castShadow = true; seat.receiveShadow = true; group.add(seat);
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.2, 6), legMat);
+            leg.position.set(0, 0.1, 0); leg.castShadow = true; group.add(leg);
+            group.position.set(posX, 0, posZ);
+            const lbl = createLabel(label, '#b09a88'); lbl.position.set(0, 0.7, 0); group.add(lbl);
+            group.userData.isFurniture = true; group.userData.type = 'Stool'; return group;
+        }
+
+        function createBlock(posX, posZ, w, d, label, color = 0x6A7A8A) {
+            const group = new THREE.Group();
+            const mat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.4, metalness: 0.2 });
+            const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.4, d), mat);
+            mesh.position.set(0, 0.2, 0); mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh);
+            group.position.set(posX, 0, posZ);
+            const lbl = createLabel(label, '#88aacc'); lbl.position.set(0, 0.9, 0); group.add(lbl);
+            group.userData.isFurniture = true; group.userData.type = 'Block'; return group;
+        }
+
+        // --- add item ---
+        function addItem(obj) { scene.add(obj); items.push(obj); updateCount(); return obj; }
+        function updateCount() { document.getElementById('itemCount').textContent = items.length; }
+
+        // --- SAVE / LOAD ---
+        function saveLayout() {
+            const data = items.map(item => ({
+                type: item.userData.type || 'unknown',
+                position: item.position.toArray(),
+                rotation: item.rotation.y,
+                scale: item.scale.x
+            }));
+            localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+            saveNotification.classList.add('visible');
+            setTimeout(() => saveNotification.classList.remove('visible'), 1500);
+        }
+
+        function loadLayout() {
+            const raw = localStorage.getItem(SAVE_KEY);
+            if (!raw) return false;
+            try {
+                const data = JSON.parse(raw);
+                items.forEach(item => scene.remove(item));
+                items.length = 0;
+                data.forEach(d => {
+                    let obj;
+                    switch(d.type) {
+                        case 'L-Sofa': obj = createLSofa(0,0,0x8B5E3C,'L-Sofa',false); break;
+                        case 'Table': obj = createLongTable(0,0,2.6,1.0,0x9A8A7A,'Table'); break;
+                        case 'Chair': obj = createChair(0,0,0x8A7A6A,'Chair'); break;
+                        case 'Booth': obj = createBooth(0,0,2.0,0x6A5A4A,'Booth'); break;
+                        case 'Round': obj = createRoundTable(0,0,0.55,'Round'); break;
+                        case 'Stool': obj = createStool(0,0,'Stool'); break;
+                        case 'Block': obj = createBlock(0,0,1.2,0.8,'SQ',0x6A7A8A); break;
+                        default: obj = createChair(0,0,0x8A7A6A,'Chair');
+                    }
+                    obj.position.set(d.position[0], 0, d.position[2]);
+                    obj.rotation.y = d.rotation || 0;
+                    const s = d.scale || 1;
+                    obj.scale.set(s, s, s);
+                    addItem(obj);
+                });
+                selectObject(null);
+                updateCount();
+                return true;
+            } catch(e) { return false; }
+        }
+
+        function startAutoSave() {
+            if (autoSaveTimer) clearInterval(autoSaveTimer);
+            autoSaveTimer = setInterval(() => { if (items.length > 0) saveLayout(); }, 3000);
+        }
+
+        // --- selection / interaction ---
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+        const intersectPoint = new THREE.Vector3();
+
+        function getIntersectOnPlane(event) {
+            const rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(mouse, camera);
+            const intersection = raycaster.ray.intersectPlane(plane, intersectPoint);
+            return intersection ? intersectPoint.clone() : null;
+        }
+
+        function selectObject(obj) {
+            if (selectedObject) {
+                selectedObject.children.forEach(child => {
+                    if (child.isMesh && child.material) {
+                        if (Array.isArray(child.material)) {
+                            child.material.forEach(m => { if (m.emissive) m.emissive.multiplyScalar(0.1); });
+                        } else {
+                            if (child.material.emissive) child.material.emissive.multiplyScalar(0.1);
+                        }
+                    }
+                });
+            }
+            selectedObject = obj;
+            if (obj) {
+                obj.children.forEach(child => {
+                    if (child.isMesh && child.material) {
+                        if (Array.isArray(child.material)) {
+                            child.material.forEach(m => { if (m.emissive) m.emissive.setHex(0x335577); });
+                        } else {
+                            if (child.material.emissive) child.material.emissive.setHex(0x335577);
+                        }
+                    }
+                });
+            }
+        }
+
+        // --- mouse events ---
+        let isDragging = false;
+        renderer.domElement.addEventListener('pointerdown', (event) => {
+            if (event.button !== 0) return;
+            const rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(items, true);
+            let hitObj = null;
+            if (intersects.length > 0) {
+                let obj = intersects[0].object;
+                while (obj.parent && !obj.userData.isFurniture) obj = obj.parent;
+                if (obj && obj.userData.isFurniture) hitObj = obj;
+            }
+            if (mode === 'select') {
+                if (hitObj) selectObject(hitObj); else selectObject(null);
+                return;
+            }
+            if (hitObj) {
+                selectObject(hitObj);
+                const planeIntersect = getIntersectOnPlane(event);
+                if (!planeIntersect) return;
+                isDragging = true;
+                controls.enabled = false;
+                dragData = {
+                    object: hitObj,
+                    offset: hitObj.position.clone().sub(planeIntersect),
+                    startMouse: mouse.clone(),
+                    startPos: hitObj.position.clone(),
+                    startScale: hitObj.scale.x,
+                    startRot: hitObj.rotation.y,
+                    startPlane: planeIntersect.clone()
+                };
+                renderer.domElement.style.cursor = 'grabbing';
+            } else {
+                selectObject(null);
+            }
+        });
+
+        renderer.domElement.addEventListener('pointermove', (event) => {
+            if (!isDragging || !dragData || !selectedObject) {
+                const rect = renderer.domElement.getBoundingClientRect();
+                mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObjects(items, true);
+                let hover = false;
+                if (intersects.length > 0) {
+                    let obj = intersects[0].object;
+                    while (obj.parent && !obj.userData.isFurniture) obj = obj.parent;
+                    if (obj && obj.userData.isFurniture) hover = true;
+                }
+                renderer.domElement.style.cursor = hover ? 'grab' : 'default';
+                return;
+            }
+            const planeIntersect = getIntersectOnPlane(event);
+            if (!planeIntersect) return;
+            const obj = dragData.object;
+            const delta = planeIntersect.clone().sub(dragData.startPlane);
+            if (mode === 'move') {
+                obj.position.x = dragData.startPos.x + delta.x;
+                obj.position.z = dragData.startPos.z + delta.z;
+                obj.position.y = 0;
+            } else if (mode === 'rotate') {
+                const deltaRot = (mouse.x - dragData.startMouse.x) * 0.02;
+                obj.rotation.y = dragData.startRot + deltaRot * 8;
+            } else if (mode === 'resize') {
+                const deltaY = -(mouse.y - dragData.startMouse.y) * 0.8;
+                let s = Math.max(0.15, dragData.startScale + deltaY * 0.025);
+                obj.scale.set(s, s, s);
+            }
+        });
+
+        renderer.domElement.addEventListener('pointerup', () => {
+            if (isDragging && dragData) {
+                isDragging = false;
+                controls.enabled = true;
+                renderer.domElement.style.cursor = 'default';
+                dragData = null;
+                saveLayout();
+            }
+        });
+
+        // --- UI mode buttons ---
+        document.getElementById('modeSelect').addEventListener('click', () => {
+            mode = 'select';
+            document.querySelectorAll('#toolbar .group button').forEach(b => b.classList.remove('active'));
+            document.getElementById('modeSelect').classList.add('active');
+            document.getElementById('modeDisplay').textContent = '🖱️ Select';
+            selectObject(null);
+        });
+        document.getElementById('modeMove').addEventListener('click', () => {
+            mode = 'move';
+            document.querySelectorAll('#toolbar .group button').forEach(b => b.classList.remove('active'));
+            document.getElementById('modeMove').classList.add('active');
+            document.getElementById('modeDisplay').textContent = '✋ Move';
+        });
+        document.getElementById('modeRotate').addEventListener('click', () => {
+            mode = 'rotate';
+            document.querySelectorAll('#toolbar .group button').forEach(b => b.classList.remove('active'));
+            document.getElementById('modeRotate').classList.add('active');
+            document.getElementById('modeDisplay').textContent = '🔄 Rotate (360°)';
+        });
+        document.getElementById('modeResize').addEventListener('click', () => {
+            mode = 'resize';
+            document.querySelectorAll('#toolbar .group button').forEach(b => b.classList.remove('active'));
+            document.getElementById('modeResize').classList.add('active');
+            document.getElementById('modeDisplay').textContent = '↔️ Resize';
+        });
+
+        // --- actions ---
+        document.getElementById('btnDelete').addEventListener('click', () => {
+            if (selectedObject) {
+                scene.remove(selectedObject);
+                const idx = items.indexOf(selectedObject);
+                if (idx > -1) items.splice(idx, 1);
+                selectObject(null);
+                updateCount();
+                saveLayout();
+            }
+        });
+        document.getElementById('btnDuplicate').addEventListener('click', () => {
+            if (selectedObject) {
+                const clone = selectedObject.clone(true);
+                clone.position.x += 1.2; clone.position.z += 1.2;
+                scene.add(clone); items.push(clone);
+                selectObject(clone); updateCount(); saveLayout();
+            }
+        });
+        document.getElementById('btnReset').addEventListener('click', () => {
+            camera.position.set(16, 12, 20); controls.target.set(5, 0.5, 5); controls.update();
+        });
+        document.getElementById('btnClear').addEventListener('click', () => {
+            if (confirm('Clear all items?')) {
+                items.forEach(item => scene.remove(item));
+                items.length = 0; selectObject(null); updateCount(); saveLayout();
+            }
+        });
+        document.getElementById('btnSave').addEventListener('click', () => { saveLayout(); alert('Layout saved to browser storage!'); });
+        document.getElementById('btnLoad').addEventListener('click', () => {
+            const success = loadLayout();
+            if (success) alert('Layout loaded from browser storage!'); else alert('No saved layout found.');
+        });
+
+        // --- Default layout ---
+        function createDefaultLayout() {
+            addItem(createLSofa(2.5, 2.0, 0x8B5E3C, 'L-Sofa', false));
+            addItem(createLSofa(7.0, 4.5, 0x7A4F2E, 'L-Sofa', true));
+            addItem(createLongTable(2.5, 6.5, 2.8, 1.2, 0x9A8A7A, 'Table'));
+            addItem(createLongTable(6.5, 2.0, 2.8, 1.2, 0x9A8A7A, 'Table'));
+            addItem(createLongTable(8.5, 7.5, 3.2, 1.0, 0x8A7A6A, 'Shared'));
+            const chairPositions = [
+                [1.2,6.5],[3.8,6.5],[1.2,7.8],[3.8,7.8],
+                [5.2,1.8],[7.8,1.8],[5.2,3.0],[7.8,3.0],
+                [7.0,6.8],[9.8,6.8],[7.0,8.8],[9.8,8.8],
+                [4.0,4.0],[5.8,4.0],[3.0,4.5],[6.8,3.8]
+            ];
+            chairPositions.forEach(([x,z]) => addItem(createChair(x,z,0x8A7A6A,'Chair')));
+            addItem(createBooth(0.5, 1.8, 2.4, 0x6A5A4A, 'Booth'));
+            addItem(createBooth(9.5, 3.5, 2.4, 0x6A5A4A, 'Booth'));
+            addItem(createBooth(0.5, 8.0, 2.4, 0x6A5A4A, 'Booth'));
+            addItem(createRoundTable(4.5, 2.5, 0.6, 'Round'));
+            addItem(createRoundTable(7.5, 4.8, 0.6, 'Round'));
+            addItem(createStool(5.0, 8.5, 'Stool'));
+            addItem(createStool(6.0, 8.5, 'Stool'));
+            addItem(createStool(2.0, 1.0, 'Stool'));
+            addItem(createBlock(9.0, 1.2, 1.2, 0.8, 'SQ', 0x6A7A8A));
+            addItem(createBlock(1.5, 9.5, 0.8, 1.6, 'RT', 0x7A8A9A));
+        }
+
+        const loaded = loadLayout();
+        if (!loaded || items.length === 0) { createDefaultLayout(); saveLayout(); }
+        startAutoSave();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+            labelRenderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            labelRenderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        console.log('✅ Cafe Editor - furniture count:', items.length);
+    </script>
+</body>
+</html>

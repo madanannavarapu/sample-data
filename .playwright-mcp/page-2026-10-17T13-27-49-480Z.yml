@@ -1,0 +1,29 @@
+- generic [ref=f4e4]:
+  - generic [ref=f4e5]:
+    - heading "App Stack Orchestrator" [level=1] [ref=f4e6]
+    - paragraph [ref=f4e7]: AI-Powered SaaS Audit & Governance Platform
+  - generic [ref=f4e10]:
+    - heading "What It Does" [level=2] [ref=f4e11]
+    - paragraph [ref=f4e12]: Manage, score, and optimize your entire application stack in one place. Track costs, detect compliance risks, identify redundant tools, and get AI-driven recommendations — whether you're running Shopify apps or any SaaS tools.
+  - generic [ref=f4e13]:
+    - generic [ref=f4e15]:
+      - heading "Inventory & Scoring" [level=3] [ref=f4e16]
+      - paragraph [ref=f4e17]: Auto-discover all apps, score them on performance, cost, security, and functionality.
+    - generic [ref=f4e19]:
+      - heading "Compliance & Risk" [level=3] [ref=f4e20]
+      - paragraph [ref=f4e21]: Scan permission scopes, detect violations, flag high-risk access, and track remediation.
+    - generic [ref=f4e23]:
+      - heading "AI Recommendations" [level=3] [ref=f4e24]
+      - paragraph [ref=f4e25]: Get intelligent suggestions to reduce costs, remove duplicates, and improve security posture.
+  - generic [ref=f4e26]:
+    - generic [ref=f4e28]:
+      - heading "Incident Response" [level=3] [ref=f4e29]
+      - paragraph [ref=f4e30]: Detect data breaches, policy violations, abnormal access patterns, and manage escalations.
+    - generic [ref=f4e32]:
+      - heading "Vendor Negotiations" [level=3] [ref=f4e33]
+      - paragraph [ref=f4e34]: Draft AI-powered negotiation letters, track vendor discussions, and optimize contract costs.
+    - generic [ref=f4e36]:
+      - heading "Multi-Tenant" [level=3] [ref=f4e37]
+      - paragraph [ref=f4e38]: Enterprise-grade tenant policies, data retention rules, and access control across organizations.
+  - button "Get Started Free" [ref=f4e40] [cursor=pointer]
+  - paragraph [ref=f4e42]: No credit card required · Start managing your app stack in minutes

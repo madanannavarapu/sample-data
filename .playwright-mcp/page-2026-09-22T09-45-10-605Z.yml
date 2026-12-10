@@ -1,0 +1,425 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e2]:
+    - banner [ref=f3e3]:
+      - generic [ref=f3e4]: 🕉
+      - heading "Vedic Astrology - Jyotish Shastra" [level=1] [ref=f3e5]
+      - paragraph [ref=f3e6]: Based on BPHS, Saravali, Phaladeepika, Surya Siddhanta
+      - generic [ref=f3e7]: ✦ ✦ ✦ ✦ ✦
+    - generic [ref=f3e8]:
+      - complementary [ref=f3e9]:
+        - generic [ref=f3e10]:
+          - generic [ref=f3e11]:
+            - generic [ref=f3e12]: natal-chart
+            - text: Birth Details
+          - generic [ref=f3e13]:
+            - button "Delhi" [ref=f3e14] [cursor=pointer]
+            - button "Mumbai" [ref=f3e15] [cursor=pointer]
+            - button "Kolkata" [ref=f3e16] [cursor=pointer]
+            - button "Chennai" [ref=f3e17] [cursor=pointer]
+          - generic [ref=f3e18]:
+            - generic [ref=f3e19]:
+              - generic [ref=f3e20]: Date of Birth
+              - textbox "Date of Birth" [ref=f3e21]: 1990-01-15
+            - generic [ref=f3e22]:
+              - generic [ref=f3e23]: Time of Birth
+              - textbox "Time of Birth" [ref=f3e24]: 10:30
+            - generic [ref=f3e25]:
+              - generic [ref=f3e26]: Place Name
+              - textbox "Place Name" [ref=f3e27]:
+                - /placeholder: e.g. Delhi, India
+                - text: Delhi, India
+            - generic [ref=f3e28]:
+              - generic [ref=f3e29]:
+                - generic [ref=f3e30]: Latitude
+                - spinbutton "Latitude" [ref=f3e31]: "28.6139"
+              - generic [ref=f3e32]:
+                - generic [ref=f3e33]: Longitude
+                - spinbutton "Longitude" [ref=f3e34]: "77.2090"
+            - button "✨ Generate Chart" [ref=f3e35] [cursor=pointer]
+      - main [ref=f3e37]:
+        - generic [ref=f3e38]:
+          - generic [ref=f3e39]:
+            - button "Chart" [ref=f3e40] [cursor=pointer]
+            - button "Profile" [ref=f3e41] [cursor=pointer]
+            - button "Dasha" [ref=f3e42] [cursor=pointer]
+            - button "Yogas" [ref=f3e43] [cursor=pointer]
+            - button "Doshas" [ref=f3e44] [cursor=pointer]
+            - button "Predictions" [ref=f3e45] [cursor=pointer]
+            - button "Muhurat" [ref=f3e46] [cursor=pointer]
+            - button "Remedies" [ref=f3e47] [cursor=pointer]
+            - button "Overview" [ref=f3e48] [cursor=pointer]
+            - button "Family" [ref=f3e49] [cursor=pointer]
+          - generic [ref=f3e80]:
+            - generic [ref=f3e82]:
+              - generic [ref=f3e83]:
+                - generic [ref=f3e84]: Rasi (Moon Sign)
+                - generic [ref=f3e85]: Leo (Simha)
+                - generic [ref=f3e86]: "Lord: Sun (Surya)"
+                - generic [ref=f3e87]: Moon Sign Leo (Simha) - Your Rasi defines your emotional nature, instincts, and subconscious mind. Lord Sun governs your inner world.
+                - generic [ref=f3e88]: Your Rasi Leo indicates a dynamic and assertive nature and leadership-oriented life path. Strengthen Lord Sun through spiritual practices for best results.
+                - generic [ref=f3e89]: "BPHS Ch.1: The Rasi (Moon Sign) is the most important divisional chart, representing the soul's current incarnation."
+              - generic [ref=f3e90]:
+                - generic [ref=f3e91]: Nakshatra (Birth Star)
+                - generic [ref=f3e92]: PURVA_PHALGUNI (Purva Phalguni)
+                - generic [ref=f3e93]: "Pada: 3 | Lord: Venus (Shukra)"
+                - generic [ref=f3e94]: Moon in PURVA_PHALGUNI (Purva Phalguni) Nakshatra Pada 3 - Nakshatra lord Venus (Shukra) determines your Vimshottari Dasha periods. This Nakshatra gives transformational qualities.
+                - generic [ref=f3e95]: Nakshatra PURVA_PHALGUNI Pada 3 ruled by Venus shapes your personality, career choices, and relationships. Worship Moon God on Monday for peace and emotional balance blessings.
+                - generic [ref=f3e96]: "Vedanga Jyotisha: Nakshatras are the lunar mansions forming the basis of Vedic timekeeping. BPHS Ch.14 details Nakshatra-based predictions."
+            - generic [ref=f3e97]:
+              - generic [ref=f3e98]: Ascendant (Lagna)
+              - generic [ref=f3e99]: Gemini (Mithuna)
+              - generic [ref=f3e100]: "9 | Nakshatra: ARDRA (Ardra)"
+              - generic [ref=f3e101]: Lagna Gemini (Mithuna) at 9 degrees. Lord Mercury (Budha) rules the ascendant. This defines your basic personality and life approach.
+              - generic [ref=f3e102]: Your Lagna Gemini ruled by Mercury gives an intellectual and communicative personality. Life focus on communication and innovation with intelligence as key strength.
+              - generic [ref=f3e103]: "BPHS Ch.1: Lagna (Ascendant) is the most important point in the chart, representing the self (Atma)."
+            - generic [ref=f3e104]: Planetary Positions (Graha Sthiti)
+            - table [ref=f3e105]:
+              - rowgroup [ref=f3e106]:
+                - row [ref=f3e107]:
+                  - columnheader "Planet (Graha)" [ref=f3e108]
+                  - columnheader "Sign (Rashi)" [ref=f3e109]
+                  - columnheader "House" [ref=f3e110]
+                  - columnheader "Nakshatra" [ref=f3e111]
+                  - columnheader "Verdict" [ref=f3e112]
+              - rowgroup [ref=f3e113]:
+                - row [ref=f3e114]:
+                  - cell "Sun (Surya)" [ref=f3e115]:
+                    - generic [ref=f3e116]:
+                      - text: Sun
+                      - generic [ref=f3e118]: (Surya)
+                  - cell "Capricorn (Makara)" [ref=f3e119]
+                  - cell "House 6 (Bhav 6)" [ref=f3e120]
+                  - cell "UTTARA_ASHADHA (Uttara Ashadha)" [ref=f3e121]
+                  - cell "Neutral (Tatastha)" [ref=f3e122]
+                - row [ref=f3e124]:
+                  - 'cell "Sun (Surya) in Capricorn (Makara) - House 6 (Bhav 6) - Direct (Mokt). 📖 Saravali Ch.10: Sun in Capricorn in house 6 - mixed effects as per planetary nature." [ref=f3e125]'
+                - row [ref=f3e126]:
+                  - cell "Moon (Chandra)" [ref=f3e127]:
+                    - generic [ref=f3e128]:
+                      - text: Moon
+                      - generic [ref=f3e130]: (Chandra)
+                  - cell "Leo (Simha)" [ref=f3e131]
+                  - cell "House 3 (Bhav 3)" [ref=f3e132]
+                  - cell "PURVA_PHALGUNI (Purva Phalguni)" [ref=f3e133]
+                  - cell "Neutral (Tatastha)" [ref=f3e134]
+                - row [ref=f3e136]:
+                  - 'cell "Moon (Chandra) in Leo (Simha) - House 3 (Bhav 3) - Direct (Mokt). 📖 Saravali Ch.10: Moon in Leo in house 3 - mixed effects as per planetary nature." [ref=f3e137]'
+                - row [ref=f3e138]:
+                  - cell "Mars (Mangala)" [ref=f3e139]:
+                    - generic [ref=f3e140]:
+                      - text: Mars
+                      - generic [ref=f3e142]: (Mangala)
+                  - cell "Scorpio (Vrischika)" [ref=f3e143]
+                  - cell "House 5 (Bhav 5)" [ref=f3e144]
+                  - cell "JYESHTHA (Jyeshtha)" [ref=f3e145]
+                  - cell "Challenging (Ashubha)" [ref=f3e146]
+                - row [ref=f3e148]:
+                  - 'cell "Mars (Mangala) in Scorpio (Vrischika) - House 5 (Bhav 5) - In own sign (Swa Rashi) - Direct (Mokt) - Malefic in Trikona - may disturb fortune. 📖 BPHS Ch.4: Mars in own sign Scorpio strengthens house 5." [ref=f3e149]'
+                - row [ref=f3e150]:
+                  - cell "Mercury (Budha)" [ref=f3e151]:
+                    - generic [ref=f3e152]:
+                      - text: Mercury
+                      - generic [ref=f3e154]: (Budha)
+                  - cell "Sagittarius (Dhanussu)" [ref=f3e155]
+                  - cell "House 6 (Bhav 6)" [ref=f3e156]
+                  - cell "PURVA_ASHADHA (Purva Ashadha)" [ref=f3e157]
+                  - cell "Neutral (Tatastha)" [ref=f3e158]
+                - row [ref=f3e160]:
+                  - 'cell "Mercury (Budha) in Sagittarius (Dhanussu) - House 6 (Bhav 6) - Direct (Mokt). 📖 Saravali Ch.10: Mercury in Sagittarius in house 6 - mixed effects as per planetary nature." [ref=f3e161]'
+                - row [ref=f3e162]:
+                  - cell "Jupiter (Guru)" [ref=f3e163]:
+                    - generic [ref=f3e164]:
+                      - text: Jupiter
+                      - generic [ref=f3e166]: (Guru)
+                  - cell "Gemini (Mithuna)" [ref=f3e167]
+                  - cell "House 12 (Bhav 12)" [ref=f3e168]
+                  - cell "ARDRA (Ardra)" [ref=f3e169]
+                  - cell "Neutral (Tatastha)" [ref=f3e170]
+                - row [ref=f3e172]:
+                  - 'cell "Jupiter (Guru) in Gemini (Mithuna) - House 12 (Bhav 12) - Direct (Mokt). 📖 Saravali Ch.10: Jupiter in Gemini in house 12 - mixed effects as per planetary nature." [ref=f3e173]'
+                - row [ref=f3e174]:
+                  - cell "Venus (Shukra)" [ref=f3e175]:
+                    - generic [ref=f3e176]:
+                      - text: Venus
+                      - generic [ref=f3e178]: (Shukra)
+                  - cell "Capricorn (Makara)" [ref=f3e179]
+                  - cell "House 7 (Bhav 7)" [ref=f3e180]
+                  - cell "UTTARA_ASHADHA (Uttara Ashadha)" [ref=f3e181]
+                  - cell "Beneficial (Shubha)" [ref=f3e182]
+                - row [ref=f3e184]:
+                  - 'cell "Venus (Shukra) in Capricorn (Makara) - House 7 (Bhav 7) - Direct (Mokt) - Benefic in Kendra - strengthens house significations. 📖 Saravali Ch.10: Venus in Capricorn in house 7 - favorable effects as per planetary nature." [ref=f3e185]'
+                - row [ref=f3e186]:
+                  - cell "Saturn (Shani)" [ref=f3e187]:
+                    - generic [ref=f3e188]:
+                      - text: Saturn
+                      - generic [ref=f3e190]: (Shani)
+                  - cell "Sagittarius (Dhanussu)" [ref=f3e191]
+                  - cell "House 6 (Bhav 6)" [ref=f3e192]
+                  - cell "PURVA_ASHADHA (Purva Ashadha)" [ref=f3e193]
+                  - cell "Mixed (Mishrita)" [ref=f3e194]
+                - row [ref=f3e196]:
+                  - 'cell "Saturn (Shani) in Sagittarius (Dhanussu) - House 6 (Bhav 6) - Direct (Mokt) - Malefic in Dusthana - can neutralize negative effects. 📖 Saravali Ch.10: Saturn in Sagittarius in house 6 - mixed effects as per planetary nature." [ref=f3e197]'
+                - row [ref=f3e198]:
+                  - cell "Rahu (Rahu)" [ref=f3e199]:
+                    - generic [ref=f3e200]:
+                      - text: Rahu
+                      - generic [ref=f3e202]: (Rahu)
+                  - cell "Capricorn (Makara)" [ref=f3e203]
+                  - cell "House 7 (Bhav 7)" [ref=f3e204]
+                  - cell "DHANISHTA (Dhanishta)" [ref=f3e205]
+                  - cell "Challenging (Ashubha)" [ref=f3e206]
+                - row [ref=f3e208]:
+                  - 'cell "Rahu (Rahu) in Capricorn (Makara) - House 7 (Bhav 7) - Direct (Mokt) - Malefic in Kendra - challenges to house significations. 📖 Saravali Ch.10: Rahu in Capricorn in house 7 - challenging effects as per planetary nature." [ref=f3e209]'
+                - row [ref=f3e210]:
+                  - cell "Ketu (Ketu)" [ref=f3e211]:
+                    - generic [ref=f3e212]:
+                      - text: Ketu
+                      - generic [ref=f3e214]: (Ketu)
+                  - cell "Leo (Simha)" [ref=f3e215]
+                  - cell "House 2 (Bhav 2)" [ref=f3e216]
+                  - cell "PURVA_PHALGUNI (Purva Phalguni)" [ref=f3e217]
+                  - cell "Neutral (Tatastha)" [ref=f3e218]
+                - row [ref=f3e220]:
+                  - 'cell "Ketu (Ketu) in Leo (Simha) - House 2 (Bhav 2) - Direct (Mokt). 📖 Saravali Ch.10: Ketu in Leo in house 2 - mixed effects as per planetary nature." [ref=f3e221]'
+            - generic [ref=f3e222]: House Positions (Bhav Sthiti)
+            - generic [ref=f3e223]:
+              - generic [ref=f3e224]:
+                - generic [ref=f3e225]: House 1 (Cancer)
+                - generic [ref=f3e226]: Neutral (Tatastha)
+                - generic [ref=f3e227]: Self, personality, body, health
+              - generic [ref=f3e228]:
+                - generic [ref=f3e229]: House 2 (Cancer)
+                - generic [ref=f3e230]: Ketu
+                - generic [ref=f3e231]: Challenging (Ashubha)
+                - generic [ref=f3e232]: Wealth, family, speech, food
+              - generic [ref=f3e233]:
+                - generic [ref=f3e234]: House 3 (Leo)
+                - generic [ref=f3e235]: Moon
+                - generic [ref=f3e236]: Beneficial (Shubha)
+                - generic [ref=f3e237]: Siblings, courage, short journeys
+              - generic [ref=f3e238]:
+                - generic [ref=f3e239]: House 4 (Virgo)
+                - generic [ref=f3e240]: Neutral (Tatastha)
+                - generic [ref=f3e241]: Home, mother, property, vehicles
+              - generic [ref=f3e242]:
+                - generic [ref=f3e243]: House 5 (Libra)
+                - generic [ref=f3e244]: Mars
+                - generic [ref=f3e245]: Challenging (Ashubha)
+                - generic [ref=f3e246]: Children, intelligence, past merit
+              - generic [ref=f3e247]:
+                - generic [ref=f3e248]: House 6 (Scorpio)
+                - generic [ref=f3e249]: Sun, Mercury, Saturn
+                - generic [ref=f3e250]: Mixed (Mishrita)
+                - generic [ref=f3e251]: Enemies, disease, debt, service
+              - generic [ref=f3e252]:
+                - generic [ref=f3e253]: House 7 (Capricorn)
+                - generic [ref=f3e254]: Venus, Rahu
+                - generic [ref=f3e255]: Mixed (Mishrita)
+                - generic [ref=f3e256]: Marriage, partnership, business
+              - generic [ref=f3e257]:
+                - generic [ref=f3e258]: House 8 (Capricorn)
+                - generic [ref=f3e259]: Neutral (Tatastha)
+                - generic [ref=f3e260]: Longevity, obstacles, hidden matters
+              - generic [ref=f3e261]:
+                - generic [ref=f3e262]: House 9 (Aquarius)
+                - generic [ref=f3e263]: Neutral (Tatastha)
+                - generic [ref=f3e264]: Fortune, father, dharma, higher learning
+              - generic [ref=f3e265]:
+                - generic [ref=f3e266]: House 10 (Pisces)
+                - generic [ref=f3e267]: Neutral (Tatastha)
+                - generic [ref=f3e268]: Career, status, reputation, karma
+              - generic [ref=f3e269]:
+                - generic [ref=f3e270]: House 11 (Aries)
+                - generic [ref=f3e271]: Neutral (Tatastha)
+                - generic [ref=f3e272]: Income, gains, friends, fulfillment
+              - generic [ref=f3e273]:
+                - generic [ref=f3e274]: House 12 (Taurus)
+                - generic [ref=f3e275]: Jupiter
+                - generic [ref=f3e276]: Beneficial (Shubha)
+                - generic [ref=f3e277]: Expenses, losses, foreign lands, liberation
+            - generic [ref=f3e278]: Conjunctions (Yoga)
+            - generic [ref=f3e279]:
+              - generic [ref=f3e280]:
+                - text: Sun Surya + Venus Shukra
+                - generic [ref=f3e281]: Neutral (Tatastha)
+              - generic [ref=f3e282]: "Strength: 0.43"
+              - generic [ref=f3e283]: Conjunction of Sun (Surya) and Venus (Shukra) with strength 0.43
+              - generic [ref=f3e284]: Conjunction of Sun and Venus (neutral) creates an intensified influence - neutral overall effects in life matters.
+              - generic [ref=f3e285]: "BPHS Ch.21: Conjunction of Sun and Venus - mixed effects. Strength: 0.43"
+            - generic [ref=f3e286]:
+              - generic [ref=f3e287]:
+                - text: Sun Surya + Saturn Shani
+                - generic [ref=f3e288]: Neutral (Tatastha)
+              - generic [ref=f3e289]: "Strength: 0.23"
+              - generic [ref=f3e290]: Conjunction of Sun (Surya) and Saturn (Shani) with strength 0.23
+              - generic [ref=f3e291]: Conjunction of Sun and Saturn (neutral) creates an intensified influence - neutral overall effects in life matters.
+              - generic [ref=f3e292]: "BPHS Ch.21: Conjunction of Sun and Saturn - mixed effects. Strength: 0.23"
+            - generic [ref=f3e293]:
+              - generic [ref=f3e294]:
+                - text: Moon Chandra + Ketu Ketu
+                - generic [ref=f3e295]: Mixed (Mishrita)
+              - generic [ref=f3e296]: "Strength: 0.47"
+              - generic [ref=f3e297]: Conjunction of Moon (Chandra) and Ketu (Ketu) with strength 0.47
+              - generic [ref=f3e298]: Conjunction of Moon and Ketu (mixed) creates an intensified influence - neutral overall effects in life matters.
+              - generic [ref=f3e299]: "BPHS Ch.21: Conjunction of Moon and Ketu - mixed effects. Strength: 0.47"
+            - generic [ref=f3e300]:
+              - generic [ref=f3e301]:
+                - text: Mercury Budha + Saturn Shani
+                - generic [ref=f3e302]: Mixed (Mishrita)
+              - generic [ref=f3e303]: "Strength: 0.41"
+              - generic [ref=f3e304]: Conjunction of Mercury (Budha) and Saturn (Shani) with strength 0.41
+              - generic [ref=f3e305]: Conjunction of Mercury and Saturn (mixed) creates an intensified influence - neutral overall effects in life matters.
+              - generic [ref=f3e306]: "BPHS Ch.21: Conjunction of Mercury and Saturn - mixed effects. Strength: 0.41"
+            - generic [ref=f3e307]: Oppositions (Drishti)
+            - generic [ref=f3e308]: "Mercury vs Jupiter (Strength: 0.2)"
+            - generic [ref=f3e310]: Classical Text References (Shastra)
+            - generic [ref=f3e311]:
+              - generic [ref=f3e312]: 📖 Vimshottari Dasha (120-year cycle) is based on the Moon's Nakshatra at birth, as prescribed by Parashara in BPHS.
+              - generic [ref=f3e313]: 📖 Dosha analysis follows BPHS and Brihat Jataka (by Varahamihira) with additions from Saravali.
+              - generic [ref=f3e314]: 📖 The 27 Nakshatras are described in Vedanga Jyotisha and form the basis of the Vimshottari Dasha system as codified in BPHS.
+              - generic [ref=f3e315]: 📖 Predictions integrate Parasari (BPHS), Jaimini Sutras (Karaka system), and transit-based methods from Brihat Samhita.
+              - generic [ref=f3e316]: 📖 As per BPHS (Brihat Parashara Hora Shastra), the Rasi chart is the primary birth chart representing the soul's journey.
+              - generic [ref=f3e317]: 📖 Yoga formations follow rules from BPHS, Saravali (by Kalidasa), and Phaladeepika (by Mantreshwara).
+            - generic [ref=f3e318]: Planetary Strength (Graha Bala)
+            - generic [ref=f3e319]: "Strong planets: Mars | Weak planets: None | Overall balance: Favorable - benefics outnumber malefics in strength"
+            - generic [ref=f3e320]: "Strong: Mars"
+            - generic [ref=f3e321]:
+              - generic [ref=f3e322]:
+                - generic [ref=f3e323]:
+                  - generic [ref=f3e324]: Sun (Surya)
+                  - generic [ref=f3e325]: Neutral
+                - generic [ref=f3e326]: Capricorn | House 6 | 117'
+              - generic [ref=f3e327]:
+                - generic [ref=f3e328]:
+                  - generic [ref=f3e329]: Moon (Chandra)
+                  - generic [ref=f3e330]: Neutral
+                - generic [ref=f3e331]: Leo | House 3 | 2259'
+              - generic [ref=f3e332]:
+                - generic [ref=f3e333]:
+                  - generic [ref=f3e334]: Mars (Mangala)
+                  - generic [ref=f3e335]: Own Sign
+                - generic [ref=f3e336]: Scorpio | House 5 | 268'
+              - generic [ref=f3e337]:
+                - generic [ref=f3e338]:
+                  - generic [ref=f3e339]: Mercury (Budha)
+                  - generic [ref=f3e340]: Neutral
+                - generic [ref=f3e341]: Sagittarius | House 6 | 1740'
+              - generic [ref=f3e342]:
+                - generic [ref=f3e343]:
+                  - generic [ref=f3e344]: Jupiter (Guru)
+                  - generic [ref=f3e345]: Neutral
+                - generic [ref=f3e346]: Gemini | House 12 | 939'
+              - generic [ref=f3e347]:
+                - generic [ref=f3e348]:
+                  - generic [ref=f3e349]: Venus (Shukra)
+                  - generic [ref=f3e350]: Neutral
+                - generic [ref=f3e351]: Capricorn | House 7 | 70'
+              - generic [ref=f3e352]:
+                - generic [ref=f3e353]:
+                  - generic [ref=f3e354]: Saturn (Shani)
+                  - generic [ref=f3e355]: Neutral
+                - generic [ref=f3e356]: Sagittarius | House 6 | 2335'
+              - generic [ref=f3e357]:
+                - generic [ref=f3e358]:
+                  - generic [ref=f3e359]: Rahu (Rahu)
+                  - generic [ref=f3e360]: Neutral
+                - generic [ref=f3e361]: Capricorn | House 7 | 2358'
+              - generic [ref=f3e362]:
+                - generic [ref=f3e363]:
+                  - generic [ref=f3e364]: Ketu (Ketu)
+                  - generic [ref=f3e365]: Neutral
+                - generic [ref=f3e366]: Leo | House 2 | 1741'
+            - generic [ref=f3e367]: "BPHS Ch.2-4: Planetary strength analysis using Ucham, Neecham, Swakshetra system."
+            - generic [ref=f3e368]: House Analysis (Bhava Bala)
+            - generic [ref=f3e369]: "Positive houses: House 3 (Trutiya Bhavam), House 12 (Dwadasha Bhavam) | Challenging houses: House 2 (Dwithiya Bhavam), House 5 (Panchama Bhavam) | Overall house balance: Needs attention"
+            - generic [ref=f3e370]:
+              - generic [ref=f3e371]:
+                - generic [ref=f3e372]:
+                  - generic [ref=f3e373]: House 1 (Prathama Bhavam)
+                  - generic [ref=f3e374]: Neutral
+                - generic [ref=f3e375]: "Cancer | Lord: Moon"
+              - generic [ref=f3e376]:
+                - generic [ref=f3e377]:
+                  - generic [ref=f3e378]: House 2 (Dwithiya Bhavam)
+                  - generic [ref=f3e379]: Challenging
+                - generic [ref=f3e380]: "Cancer | Lord: Moon"
+                - generic [ref=f3e381]: Ketu
+              - generic [ref=f3e382]:
+                - generic [ref=f3e383]:
+                  - generic [ref=f3e384]: House 3 (Trutiya Bhavam)
+                  - generic [ref=f3e385]: Positive
+                - generic [ref=f3e386]: "Leo | Lord: Sun"
+                - generic [ref=f3e387]: Moon
+              - generic [ref=f3e388]:
+                - generic [ref=f3e389]:
+                  - generic [ref=f3e390]: House 4 (Chaturtha Bhavam)
+                  - generic [ref=f3e391]: Neutral
+                - generic [ref=f3e392]: "Virgo | Lord: Mercury"
+              - generic [ref=f3e393]:
+                - generic [ref=f3e394]:
+                  - generic [ref=f3e395]: House 5 (Panchama Bhavam)
+                  - generic [ref=f3e396]: Challenging
+                - generic [ref=f3e397]: "Libra | Lord: Venus"
+                - generic [ref=f3e398]: Mars
+              - generic [ref=f3e399]:
+                - generic [ref=f3e400]:
+                  - generic [ref=f3e401]: House 6 (Shashta Bhavam)
+                  - generic [ref=f3e402]: Neutral
+                - generic [ref=f3e403]: "Scorpio | Lord: Mars"
+                - generic [ref=f3e404]: Sun, Mercury, Saturn
+              - generic [ref=f3e405]:
+                - generic [ref=f3e406]:
+                  - generic [ref=f3e407]: House 7 (Saptama Bhavam)
+                  - generic [ref=f3e408]: Neutral
+                - generic [ref=f3e409]: "Capricorn | Lord: Saturn"
+                - generic [ref=f3e410]: Venus, Rahu
+              - generic [ref=f3e411]:
+                - generic [ref=f3e412]:
+                  - generic [ref=f3e413]: House 8 (Ashtama Bhavam)
+                  - generic [ref=f3e414]: Neutral
+                - generic [ref=f3e415]: "Capricorn | Lord: Saturn"
+              - generic [ref=f3e416]:
+                - generic [ref=f3e417]:
+                  - generic [ref=f3e418]: House 9 (Navama Bhavam)
+                  - generic [ref=f3e419]: Neutral
+                - generic [ref=f3e420]: "Aquarius | Lord: Saturn"
+              - generic [ref=f3e421]:
+                - generic [ref=f3e422]:
+                  - generic [ref=f3e423]: House 10 (Dashama Bhavam)
+                  - generic [ref=f3e424]: Neutral
+                - generic [ref=f3e425]: "Pisces | Lord: Jupiter"
+              - generic [ref=f3e426]:
+                - generic [ref=f3e427]:
+                  - generic [ref=f3e428]: House 11 (Ekadasha Bhavam)
+                  - generic [ref=f3e429]: Neutral
+                - generic [ref=f3e430]: "Aries | Lord: Mars"
+              - generic [ref=f3e431]:
+                - generic [ref=f3e432]:
+                  - generic [ref=f3e433]: House 12 (Dwadasha Bhavam)
+                  - generic [ref=f3e434]: Positive
+                - generic [ref=f3e435]: "Taurus | Lord: Venus"
+                - generic [ref=f3e436]: Jupiter
+    - generic [ref=f3e56]:
+      - generic [ref=f3e57]:
+        - generic [ref=f3e58]: 🔮
+        - generic [ref=f3e59]:
+          - heading "Astrologer AI" [level=3] [ref=f3e60]
+          - paragraph [ref=f3e61]: AI-powered astrologer (groq)
+        - button "⚙" [ref=f3e62] [cursor=pointer]
+      - generic [ref=f3e64]:
+        - generic [ref=f3e65]: 🕉
+        - paragraph [ref=f3e66]: Welcome, seeker of cosmic wisdom.Generate your chart first, then ask me anything about your destiny.
+      - generic [ref=f3e67]:
+        - generic [ref=f3e68]:
+          - button "Marriage timing?" [ref=f3e69] [cursor=pointer]
+          - button "Career prospects?" [ref=f3e70] [cursor=pointer]
+          - button "Mangal Dosha?" [ref=f3e71] [cursor=pointer]
+          - button "Investment timing?" [ref=f3e72] [cursor=pointer]
+          - button "Gemstone advice?" [ref=f3e73] [cursor=pointer]
+          - button "Current Dasha?" [ref=f3e74] [cursor=pointer]
+          - button "Saturday auspicious?" [ref=f3e75] [cursor=pointer]
+          - button "Health outlook?" [ref=f3e76] [cursor=pointer]
+        - generic [ref=f3e77]:
+          - textbox "Ask anything about your horoscope..." [ref=f3e78]
+          - button "➤" [ref=f3e79] [cursor=pointer]
+  - generic [ref=f3e437]: Chart generated successfully!

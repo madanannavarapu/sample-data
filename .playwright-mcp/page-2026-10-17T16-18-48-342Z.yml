@@ -1,0 +1,322 @@
+- generic [ref=f3e4]:
+  - generic [ref=f3e5]:
+    - generic:
+      - status
+  - generic [ref=f3e7]:
+    - generic [ref=f3e8]:
+      - generic:
+        - status
+    - generic [ref=f3e10]:
+      - link "Skip to content":
+        - /url: "#AppFrameMain"
+        - strong:
+          - generic: Skip to content
+      - generic [ref=f3e11]:
+        - generic "Navigation" [ref=f3e12]:
+          - generic [ref=f3e13]:
+            - generic [ref=f3e16]:
+              - img "Shopify" [ref=f3e19] [cursor=pointer]
+              - button "Search" [ref=f3e21] [cursor=pointer]
+            - navigation [ref=f3e28]:
+              - generic [ref=f3e30]:
+                - generic [ref=f3e37]:
+                  - list [ref=f3e39]:
+                    - listitem [ref=f3e40]:
+                      - link "Home" [ref=f3e43] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store
+                    - listitem [ref=f3e51]:
+                      - link "Orders" [ref=f3e54] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store/orders
+                        - generic: "5"
+                    - listitem [ref=f3e61]:
+                      - link "Products" [ref=f3e64] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store/products
+                    - listitem [ref=f3e73]:
+                      - link "Customers" [ref=f3e76] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store/customers
+                    - listitem [ref=f3e84]:
+                      - link "Growth" [ref=f3e87] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store/growth
+                    - listitem [ref=f3e96]:
+                      - link "Discounts" [ref=f3e99] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store/discounts
+                    - listitem [ref=f3e109]:
+                      - link "Content" [ref=f3e112] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store/content/metaobjects
+                    - listitem [ref=f3e121]:
+                      - link "Markets" [ref=f3e124] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store/markets
+                    - listitem [ref=f3e135]:
+                      - link "Finance" [ref=f3e138] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store/finance
+                    - listitem [ref=f3e146]:
+                      - link "Analytics" [ref=f3e149] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store/analytics
+                  - list [ref=f3e158]:
+                    - listitem [ref=f3e159]:
+                      - separator [aria-hidden] [ref=f3e161]
+                      - list [ref=f3e162]:
+                        - listitem [ref=f3e163]:
+                          - button "Sales channels" [ref=f3e166] [cursor=pointer]
+                    - listitem [ref=f3e176]:
+                      - separator [aria-hidden] [ref=f3e178]
+                      - list [ref=f3e179]:
+                        - listitem [ref=f3e180]:
+                          - button "Apps" [ref=f3e183] [cursor=pointer]
+                - list [ref=f3e193]:
+                  - listitem [ref=f3e194]:
+                    - link "Settings" [ref=f3e197] [cursor=pointer]:
+                      - /url: /store/compliance-engine-test-store/settings
+                  - listitem [ref=f3e205]:
+                    - generic [ref=f3e206]:
+                      - generic [ref=f3e209]:
+                        - button "Alerts Feed - 0 unread alerts" [ref=f3e216] [cursor=pointer]
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic: Mark all as read
+                              - generic: Alerts about your store and account will show here
+                      - generic [ref=f3e228]:
+                        - button "Madan Mohan" [ref=f3e236] [cursor=pointer]:
+                          - img "Compliance Engine Test Store" [ref=f3e244]:
+                            - generic [ref=f3e245]: CS
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic: NiaDat
+                              - generic: View Dev Dashboard
+                              - generic: View Partner Dashboard
+                              - generic: dev
+                              - generic: Recent stores
+          - generic [ref=f3e249]:
+            - generic [ref=f3e250]:
+              - generic [ref=f3e252]:
+                - button "Back from Settings" [ref=f3e253] [cursor=pointer]:
+                  - generic [ref=f3e259]: Settings
+                - search "Shop settings menu" [ref=f3e261]:
+                  - combobox "Search" [ref=f3e271]
+              - generic [ref=f3e275]:
+                - generic:
+                  - navigation "Organization settings menu" [ref=f3e277]:
+                    - generic [ref=f3e280]:
+                      - heading "NiaDat" [level=3] [ref=f3e281]
+                      - generic [ref=f3e284]: Organization
+                    - list [ref=f3e293]:
+                      - listitem [ref=f3e294]:
+                        - link "Organization" [ref=f3e296] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/organization-details
+                      - listitem [ref=f3e306]:
+                        - link "Users" [ref=f3e308] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/organization-account
+                  - navigation "Shop settings menu" [ref=f3e316]:
+                    - generic [ref=f3e319]:
+                      - generic [ref=f3e320]:
+                        - heading "Compliance Engine Test Store" [level=3] [ref=f3e321]
+                        - link "compliance-engine-test-store.myshopify.com" [ref=f3e327] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/domains
+                      - button "Update internal icon" [ref=f3e332] [cursor=pointer]:
+                        - img "Compliance Engine Test Store" [ref=f3e336]:
+                          - generic [ref=f3e337]: CS
+                    - list [ref=f3e343]:
+                      - listitem [ref=f3e344]:
+                        - link "General" [ref=f3e346] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/general
+                      - listitem [ref=f3e356]:
+                        - link "Plan" [ref=f3e358] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/plan
+                      - listitem [ref=f3e366]:
+                        - link "Billing" [ref=f3e368] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/billing
+                      - listitem [ref=f3e376]:
+                        - link "Payments" [ref=f3e378] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/payments
+                      - listitem [ref=f3e388]:
+                        - link "Checkout" [ref=f3e390] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/checkout
+                      - listitem [ref=f3e401]:
+                        - link "Customer accounts" [ref=f3e403] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/customer_accounts
+                      - listitem [ref=f3e412]:
+                        - link "Shipping and delivery" [ref=f3e414] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/shipping
+                      - listitem [ref=f3e425]:
+                        - link "Taxes and duties" [ref=f3e427] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/taxes
+                      - listitem [ref=f3e440]:
+                        - link "Locations" [ref=f3e442] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/locations
+                      - listitem [ref=f3e451]:
+                        - link "Apps" [ref=f3e453] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/apps
+                      - listitem [ref=f3e463]:
+                        - link "Sales channels" [ref=f3e465] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/sales_channels
+                      - listitem [ref=f3e476]:
+                        - link "Domains" [ref=f3e478] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/domains
+                      - listitem [ref=f3e488]:
+                        - link "Customer events" [ref=f3e490] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/customer_events
+                      - listitem [ref=f3e503]:
+                        - link "Notifications" [ref=f3e505] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/notifications
+                      - listitem [ref=f3e514]:
+                        - link "Metafields and metaobjects" [ref=f3e516] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/custom_data
+                      - listitem [ref=f3e524]:
+                        - link "Languages" [ref=f3e526] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/languages
+                      - listitem [ref=f3e536]:
+                        - link "Customer privacy" [ref=f3e538] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/privacy
+                      - listitem [ref=f3e547]:
+                        - link "Policies" [ref=f3e549] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/settings/legal
+            - link [ref=f3e559] [cursor=pointer]:
+              - /url: https://accounts.shopify.com/accounts/12e234b2-dc34-4be6-b7d7-2217a80d1ffd/redirect
+              - generic [ref=f3e560]:
+                - img "MM" [ref=f3e564]
+                - generic [ref=f3e566]:
+                  - heading "Madan Mohan" [level=6] [ref=f3e568]
+                  - generic [ref=f3e571]: madan.annavarapu@gmail.com
+        - main [ref=f3e575]:
+          - generic [ref=f3e585]:
+            - generic [ref=f3e590]:
+              - heading [level=1] [ref=f3e604]: Apps
+              - generic [ref=f3e605]:
+                - link "Link to develop apps" [ref=f3e607] [cursor=pointer]:
+                  - /url: /store/compliance-engine-test-store/settings/apps/development
+                  - generic [ref=f3e608]: Develop apps
+                - link "Shopify App Store" [ref=f3e611] [cursor=pointer]:
+                  - /url: https://apps.shopify.com/login/authenticate?shop=compliance-engine-test-store&login_hint=madan.annavarapu%40gmail.com&url=https%3A%2F%2Fapps.shopify.com%3Fst_campaign%3Dapp-index%26st_source%3Dadmin-web%26utm_campaign%3Dapp-index%26utm_source%3Dshopify
+            - heading "Apps" [level=1] [ref=f3e618]
+            - generic [ref=f3e621]:
+              - generic:
+                - generic [ref=f3e633]:
+                  - generic [ref=f3e638]:
+                    - tablist [ref=f3e645]:
+                      - tab "Installed apps" [selected] [ref=f3e646] [cursor=pointer]:
+                        - generic [ref=f3e647]: Installed
+                    - button "Sort the results" [ref=f3e652] [cursor=pointer]
+                  - list [ref=f3e660]:
+                    - listitem [ref=f3e661] [cursor=pointer]:
+                      - generic [ref=f3e665]:
+                        - generic [ref=f3e667]:
+                          - generic:
+                            - generic:
+                              - img "Compliance Engine Logo"
+                        - link "Compliance Engine" [ref=f3e672]:
+                          - /url: /store/compliance-engine-test-store/settings/apps/app_installations/app/compliance-engine-2
+                        - button "More actions" [ref=f3e677]
+                - paragraph [ref=f3e686]:
+                  - button "Learn more about apps" [ref=f3e687] [cursor=pointer]
+          - generic [ref=f3e690]:
+            - generic:
+              - status
+      - generic [ref=f3e691]:
+        - generic [ref=f3e692]:
+          - generic:
+            - status
+        - region "Sidekick" [ref=f3e694]:
+          - generic [ref=f3e696]:
+            - generic [ref=f3e697]:
+              - generic:
+                - status
+            - generic [ref=f3e700]:
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph
+              - button "Close" [disabled] [ref=f3e701]
+            - generic [ref=f3e712]:
+              - generic [ref=f3e731]:
+                - generic [aria-hidden]:
+                  - generic: Work with Sidekick
+                - textbox "Work with Sidekick" [ref=f3e732]
+              - generic [ref=f3e734]:
+                - button "Add files and more" [ref=f3e737] [cursor=pointer]
+                - button "Voice" [ref=f3e743] [cursor=pointer]
+                - button "Open Sidekick" [ref=f3e754] [cursor=pointer]
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic: General shortcuts
+            - generic: Adding items to your store
+            - generic: Navigating your admin panel
+            - generic: Navigating settings
+    - generic [ref=f3e761]:
+      - separator "Resize sidebar" [ref=f3e762]
+      - complementary "Sidekick" [ref=f3e763]
+    - generic:
+      - generic:
+        - generic:
+          - status
+          - alert
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - dialog "Uninstall Compliance Engine?":
+                  - generic [ref=f3e797]:
+                    - generic [ref=f3e799]:
+                      - heading "Uninstall Compliance Engine?" [level=2] [ref=f3e801]
+                      - button "Close" [ref=f3e803] [cursor=pointer]
+                    - generic [ref=f3e815]:
+                      - generic [ref=f3e816]: You’ll no longer be able to use the app. After uninstalling, any data managed by the app, such as discounts, will be deleted.
+                      - paragraph [ref=f3e819]:
+                        - generic:
+                          - text: A request will be sent to the app developer within 48 hours to delete all
+                          - link "personal customer information" [ref=f3e820] [cursor=pointer]:
+                            - /url: https://help.shopify.com/en/manual/apps/app-personal-information
+                      - generic [ref=f3e821]:
+                        - text: Reason for uninstalling
+                        - button "Select all that apply" [expanded] [ref=f3e824] [cursor=pointer]:
+                          - list [ref=f3e853]:
+                            - listitem [ref=f3e854]:
+                              - generic [ref=f3e855]:
+                                - heading "Select all that apply" [level=2] [ref=f3e857]
+                                - list [ref=f3e858]:
+                                  - listitem [ref=f3e859]:
+                                    - generic [ref=f3e860]:
+                                      - checkbox "Testing multiple apps" [active] [ref=f3e867]
+                                      - generic [ref=f3e869]: Testing multiple apps
+                                  - listitem [ref=f3e870]:
+                                    - generic [ref=f3e871]:
+                                      - checkbox "Store is closing or pausing" [ref=f3e878]
+                                      - generic [ref=f3e880]: Store is closing or pausing
+                                  - listitem [ref=f3e881]:
+                                    - generic [ref=f3e882]:
+                                      - checkbox "Not using app now" [ref=f3e889]
+                                      - generic [ref=f3e891]: Not using app now
+                                  - listitem [ref=f3e892]:
+                                    - generic [ref=f3e893]:
+                                      - checkbox "Not satisfied with app features" [ref=f3e900]
+                                      - generic [ref=f3e902]: Not satisfied with app features
+                                  - listitem [ref=f3e903]:
+                                    - generic [ref=f3e904]:
+                                      - checkbox "Not satisfied with customer support" [ref=f3e911]
+                                      - generic [ref=f3e913]: Not satisfied with customer support
+                                  - listitem [ref=f3e914]:
+                                    - generic [ref=f3e915]:
+                                      - checkbox "Too expensive" [ref=f3e922]
+                                      - generic [ref=f3e924]: Too expensive
+                                  - listitem [ref=f3e925]:
+                                    - generic [ref=f3e926]:
+                                      - checkbox "Not working properly with store" [ref=f3e933]
+                                      - generic [ref=f3e935]: Not working properly with store
+                                  - listitem [ref=f3e936]:
+                                    - generic [ref=f3e937]:
+                                      - checkbox "Other (please specify)" [ref=f3e944]
+                                      - generic [ref=f3e946]: Other (please specify)
+                        - generic [ref=f3e832]:
+                          - generic [ref=f3e833]: Share feedback
+                          - generic [ref=f3e838]:
+                            - textbox "Share feedback" [ref=f3e839]
+                            - generic "0 of 250 characters used": 0/250
+                    - generic [ref=f3e846]:
+                      - button "Cancel" [ref=f3e848] [cursor=pointer]
+                      - button "Uninstall" [disabled]

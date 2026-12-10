@@ -1,0 +1,29 @@
+- generic [ref=f8e4]:
+  - banner [ref=f8e5]
+  - generic [ref=f8e11]:
+    - img "Passkey Header" [ref=f8e12]
+    - generic [ref=f8e16]:
+      - generic:
+        - heading "Faster, safer login" [level=2] [ref=f8e19]
+        - generic [ref=f8e23]:
+          - generic:
+            - paragraph [ref=f8e25]:
+              - generic:
+                - generic [ref=f8e26]: Log in faster with a passkey. Use your fingerprint, face, or screen lock – no password needed.
+                - link "Learn more" [ref=f8e27] [cursor=pointer]:
+                  - /url: https://help.shopify.com/en/manual/your-account/logging-in/passkeys
+            - generic [ref=f8e29]:
+              - generic:
+                - button "Add passkey" [ref=f8e32] [cursor=pointer]
+                - button "Not now" [ref=f8e42] [cursor=pointer]
+  - contentinfo [ref=f8e44]:
+    - link "Need Help?" [ref=f8e46] [cursor=pointer]:
+      - /url: https://help.shopify.com/en/manual/your-account/logging-in#desktop
+    - generic [ref=f8e47]:
+      - text: By continuing, you agree to the
+      - link "Terms" [ref=f8e48] [cursor=pointer]:
+        - /url: https://www.shopify.com/legal/terms
+      - text: and
+      - link "Privacy Policy" [ref=f8e49] [cursor=pointer]:
+        - /url: https://www.shopify.com/legal/privacy
+      - text: ", and to receive marketing emails from Shopify. Unsubscribe anytime."

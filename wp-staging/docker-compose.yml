@@ -1,0 +1,32 @@
+services:
+  wpdb:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: rootpassword
+    volumes:
+      - wpdb_data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+
+  wp:
+    image: wordpress:latest
+    restart: unless-stopped
+    depends_on:
+      - wpdb
+    environment:
+      WORDPRESS_DB_HOST: wpdb:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp_data:/var/www/html
+    ports:
+      - "8080:80"
+
+volumes:
+  wpdb_data:
+  wp_data:

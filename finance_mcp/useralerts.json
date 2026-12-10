@@ -1,0 +1,92 @@
+{
+ "rules": [
+  {
+   "id": "R001",
+   "kind": "price_below",
+   "symbol": "RELIANCE.NS",
+   "level": 1150.0,
+   "note": "",
+   "created": "2026-09-29"
+  }
+ ],
+ "fired": [
+  {
+   "rule_id": "R001",
+   "kind": "",
+   "message": "",
+   "day": "2026-09-29"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1190.4000244140625 ≤ 2800.0",
+   "day": "2026-09-30"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1187.0 ≤ 2800.0",
+   "day": "2026-10-01"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1167.699951171875 ≤ 2800.0",
+   "day": "2026-10-02"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1167.699951171875 ≤ 2800.0",
+   "day": "2026-10-03"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1176.199951171875 ≤ 2800.0",
+   "day": "2026-10-05"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1217.4000244140625 ≤ 2800.0",
+   "day": "2026-10-06"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1205.0999755859375 ≤ 2800.0",
+   "day": "2026-10-07"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1207.699951171875 ≤ 2800.0",
+   "day": "2026-10-08"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1170.300048828125 ≤ 2800.0",
+   "day": "2026-10-09"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1170.300048828125 ≤ 2800.0",
+   "day": "2026-10-10"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1170.300048828125 ≤ 2800.0",
+   "day": "2026-10-11"
+  },
+  {
+   "rule_id": "R001",
+   "kind": "price_below",
+   "message": "RELIANCE.NS at 1173.5999755859375 ≤ 2800.0",
+   "day": "2026-10-12"
+  }
+ ]
+}

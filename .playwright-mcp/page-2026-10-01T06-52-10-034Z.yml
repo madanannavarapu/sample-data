@@ -1,0 +1,41 @@
+- generic [ref=f1e3]:
+  - generic [ref=f1e4]:
+    - status:
+      - paragraph [ref=f1e5]
+    - generic [ref=f1e8]:
+      - heading "App Orchestrator" [level=1] [ref=f1e10]
+      - paragraph [ref=f1e12]: Enterprise Shopify App Stack Audit & Governance Platform
+  - generic [ref=f1e14]:
+    - tablist [ref=f1e22]:
+      - tab "Dashboard" [ref=f1e23] [cursor=pointer]
+      - tab "Scanner" [ref=f1e26] [cursor=pointer]
+      - tab "Consent" [ref=f1e29] [cursor=pointer]
+      - tab "DSR" [ref=f1e32] [cursor=pointer]
+      - tab "Settings" [active] [selected] [ref=f1e35] [cursor=pointer]
+    - generic [ref=f1e185]:
+      - status [ref=f1e186]:
+        - generic [ref=f1e188]:
+          - heading "Multi-Tenant Architecture" [level=2] [ref=f1e198]
+          - generic [ref=f1e199]: Tenant-specific isolation with shop-level data boundary. Each store's data is strictly isolated with tenant-specific policies and configurations.
+      - generic [ref=f1e202]:
+        - generic [ref=f1e204]:
+          - heading "Tenant Tier" [level=3] [ref=f1e205]
+          - paragraph [ref=f1e206]: standard
+        - generic [ref=f1e208]:
+          - heading "Tenant ID" [level=3] [ref=f1e209]
+          - paragraph [ref=f1e210]: compliance-engine-test-store.myshopify.com
+        - generic [ref=f1e212]:
+          - heading "API Version" [level=3] [ref=f1e213]
+          - paragraph [ref=f1e214]: 2024-10
+      - generic [ref=f1e216]:
+        - heading "Data Isolation" [level=3] [ref=f1e217]
+        - generic [ref=f1e218]:
+          - paragraph [ref=f1e219]:
+            - text: "Isolation Status:"
+            - generic [ref=f1e220]: isolated
+          - paragraph [ref=f1e222]: "Data Boundary: shop-specific (ID: compliance-engine-test-store.myshopify.com)"
+          - paragraph [ref=f1e223]: "Apps: 0 · Incidents: 0 · Active Policies: 0"
+      - generic [ref=f1e225]:
+        - heading "Tenant Policies" [level=3] [ref=f1e226]
+        - button "Add Policy" [ref=f1e228] [cursor=pointer]
+        - paragraph [ref=f1e230]: No tenant-specific policies configured.

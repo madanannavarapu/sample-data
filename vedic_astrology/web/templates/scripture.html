@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scripture Grounding Panel</title>
+    <style>
+        body { font-family: Georgia, serif; max-width: 960px; margin: 24px auto; padding: 0 16px; color: #222; background: #faf9f6; }
+        h1 { font-size: 1.5rem; border-bottom: 2px solid #b8860b; padding-bottom: 6px; }
+        h2 { font-size: 1.15rem; margin-top: 28px; }
+        .conflict { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+        .num { color: #b8860b; font-weight: bold; }
+        .status { font-weight: bold; margin: 6px 0; }
+        .status.preserve-both, .status.auto-separated { color: #1e7d32; }
+        .status.review-required { color: #b00020; }
+        .type-label { display: inline-block; font-size: 0.75rem; font-weight: bold; padding: 2px 8px; border-radius: 10px; background: #eee; margin-left: 6px; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.88rem; }
+        th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+        th { background: #f2ede4; font-weight: bold; }
+        .tag { font-family: monospace; font-size: 0.78rem; color: #555; }
+        .handling { font-size: 0.88rem; }
+        .handling ul { margin: 4px 0; padding-left: 20px; }
+        .notice { background: #eef5ee; border-left: 4px solid #1e7d32; padding: 8px 12px; font-size: 0.88rem; margin-bottom: 8px; }
+        .review-box { background: #fdf3f2; border-left: 4px solid #b00020; padding: 10px 12px; margin-top: 10px; font-size: 0.9rem; }
+        .sanskrit { font-size: 0.95rem; }
+        textarea { width: 100%; box-sizing: border-box; font-family: inherit; padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
+        button { margin-top: 6px; padding: 6px 14px; background: #b8860b; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #946c08; }
+        .recorded { background: #f7f3ea; border-left: 4px solid #b8860b; padding: 8px 12px; font-size: 0.88rem; margin-top: 8px; }
+        .cell-status { font-family: monospace; }
+        .backlog-note { font-size: 0.85rem; color: #777; font-style: italic; margin-top: 8px; }
+        .error { color: #b00020; }
+    </style>
+</head>
+<body>
+    <h1>Scripture Grounding Panel</h1>
+    <p>Audited anchors, surfaced variants, and review-required decisions.<br>
+    The engine never silently merges conflicting textual readings or promotes commentary into base-text authority.</p>
+    <div id="content">Loading&hellip;</div>
+
+    <script>
+    var TYPE_LABEL = { "recension-variant": "RECENSION VARIANT", "lineage-vs-text": "TEXT VS COMMENTARY" };
+
+    var POLICY = {
+        "preserve-both": {
+            statusKey: "preserved — no manual resolution required (recension-scoped citation)",
+            user_message: "Both readings are preserved. No single reading has been imposed. Recension-scoped citation applies — no merged paraphrase.",
+            bullets: [
+                "Display both readings with recension/provenance attribution.",
+                "Cite each reading only within its own recension.",
+                "Do not merge into one translation.",
+                "No user action required."
+            ]
+        },
+        "auto-separated": {
+            statusKey: "auto-separated — no manual resolution required",
+            user_message: "The verse and commentary are preserved separately. The commentary is not treated as the verse text.",
+            bullets: [
+                "Keep base-text claim and commentary claim as separate claim types.",
+                "Do not treat the commentary as the verse's literal text.",
+                "No single claim type can outrank the other automatically.",
+                "No user action required."
+            ]
+        },
+        "review-required": {
+            statusKey: "human review required — load-bearing interpretive claim",
+            user_message: "This conflict affects a user-facing recommendation. A qualified reviewer must decide. Until reviewed, the engine returns: Unresolved — no universal rule established.",
+            bullets: [
+                "Load-bearing: the decision changes a user-facing action, authority scope, or safety.",
+                "No universal rule is emitted until a review decision is recorded.",
+                "Manual resolution is reserved for qualified reviewers."
+            ]
+        }
+    };
+
+    function esc(s) {
+        var d = document.createElement("div");
+        d.appendChild(document.createTextNode(s == null ? "" : String(s)));
+        return d.innerHTML;
+    }
+
+    function renderSide(side) {
+        return "<tr>"
+            + "<td style='width:35%'><span class='tag'>" + esc(side.claim_id) + "</span><br>"
+            + "<span class='tag'>" + esc(side.source) + " &middot; stratum " + esc(side.stratum)
+            + "<br>confidence: " + esc(side.confidence || "(unassigned)") + "</span><br>"
+            + "<span class='tag'>" + esc(side.evidence_status) + " / " + esc(side.verification_status) + "</span></td>"
+            + "<td class='sanskrit'>" + esc(side.summary) + "</td>"
+            + "<td>" + (side.translation ? esc(side.translation) + "<br>" : "")
+            + "<span class='tag'>" + esc(side.notes || "") + "</span></td>"
+            + "</tr>";
+    }
+
+    function renderConflict(c, n) {
+        var info = POLICY[c.policy] || POLICY["preserve-both"];
+        var html = "<div class='conflict'>"
+            + "<span class='num'>" + n + ".</span> <b>" + esc(c.subject) + "</b>"
+            + "<span class='type-label'>" + esc(TYPE_LABEL[c.conflict_type] || c.conflict_type) + "</span>"
+            + "<p class='status " + esc(c.policy) + "'>Status: " + esc(info.statusKey) + "</p>"
+            + "<p class='tag'>" + esc(c.note) + "</p>";
+        html += "<table><tr><th style='width:35%'>Anchor</th><th>Reading / text</th><th>Translation &amp; provenance</th></tr>"
+            + c.sides.map(renderSide).join("") + "</table>";
+        html += "<div class='handling'><ul>" + info.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>"
+            + "<p class='notice'>" + info.user_message + "</p></div>";
+        if (c.policy === "review-required") {
+            if (c.override_applied && c.resolution) {
+                html += "<div class='recorded'><b>Recorded review decision:</b><br>" + esc(c.resolution) + "</div>";
+            } else {
+                html += "<div class='recorded'><b>Unresolved — no universal rule established.</b></div>";
+            }
+            html += "<div class='review-box'><b>Qualified reviewer only:</b> record the review decision "
+                + "(commentary-level / tradition-specific / cross-textual).<br>"
+                + "<textarea id='res-" + esc(c.conflict_id) + "'></textarea>"
+                + "<button onclick='recordDecision(\"" + esc(c.conflict_id) + "\")'>Record review decision</button></div>";
+        }
+        return html + "</div>";
+    }
+
+    function recordDecision(conflict_id) {
+        var el = document.getElementById("res-" + conflict_id);
+        var resolution = el ? el.value.trim() : "";
+        if (!resolution) { alert("Enter the review decision first."); return; }
+        fetch("/api/scripture/override", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ conflict_id: conflict_id, resolution: resolution })
+        }).then(function (r) { return r.json(); })
+          .then(function (data) { if (data.status === "success") { load(); } else { alert(data.message); } });
+    }
+
+    function load() {
+        fetch("/api/scripture").then(function (r) { return r.json(); }).then(function (data) {
+            if (data.status !== "success") {
+                document.getElementById("content").innerHTML = "<p class='error'>Error: " + esc(data.message) + "</p>";
+                return;
+            }
+            var cells = data.cells.map(function (c) {
+                return "<tr><td>" + esc(c.cell_id) + "</td><td class='cell-status'>anchored</td><td>" + esc(c.claims.join(", ")) + "</td></tr>";
+            }).join("");
+            document.getElementById("content").innerHTML =
+                "<h2>Surfaced variants &amp; review-required decisions</h2>"
+                + data.conflicts.map(renderConflict).join("")
+                + "<h2>Anchored-cell inventory</h2>"
+                + "<table><tr><th>Cell</th><th>Status</th><th>Claims</th></tr>" + cells + "</table>"
+                + "<p class='backlog-note'>" + esc(data.backlog_note) + "</p>";
+        }).catch(function (e) {
+            document.getElementById("content").innerHTML = "<p class='error'>Fetch failed: " + esc(e) + "</p>";
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", load);
+    </script>
+</body>
+</html>

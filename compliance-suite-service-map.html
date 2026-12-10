@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance Suite — Service Map</title>
+<meta name="description" content="GDPR compliance, DPDP Act and data privacy compliance software. Scan your website, get a compliance score, manage cookie consent, DSR automation, vendor risk and breach notifications in one compliance suite.">
+<meta name="keywords" content="GDPR compliance, DPDP Act, CCPA, data privacy, compliance software, cookie consent, compliance score, DSR automation, vendor risk, breach notification">
+<style>
+  :root {
+    --bg: #0f1117; --panel: #171a23; --panel2: #1d2130; --line: #262b3a;
+    --text: #e5e7eb; --muted: #9ca3af;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 10; background: #0b0d12; border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  header h1 { font-size: 16px; font-weight: 600; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  nav { display: flex; gap: 6px; margin-left: auto; }
+  nav label { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); font-size: 13px; cursor: pointer; }
+  nav label:hover { color: var(--text); border-color: #3a4156; }
+  main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+  section { display: none; }
+  #tab-core:checked ~ main #core, #tab-login:checked ~ main #login, #tab-hidden:checked ~ main #hidden, #tab-map:checked ~ main #map { display: block; }
+  #tab-core:checked ~ header nav label[for="tab-core"], #tab-login:checked ~ header nav label[for="tab-login"], #tab-hidden:checked ~ header nav label[for="tab-hidden"], #tab-map:checked ~ header nav label[for="tab-map"] { background: #2b3247; color: #fff; border-color: #3d4663; }
+  input[type="radio"] { display: none; }
+
+  .sec-head { margin-bottom: 16px; }
+  .sec-head h2 { font-size: 18px; }
+  .sec-head p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  /* ---- Page frames (Core UI) ---- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+  .frame { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .frame-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel2); }
+  .frame-bar .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .frame-bar .name { font-size: 13px; font-weight: 600; }
+  .frame-bar .hint { margin-left: auto; color: var(--muted); font-size: 11px; }
+  .frame-bar .cb { font-size: 10px; color: #a78bfa; border: 1px solid #4c3d8f; background: #1e1b3a; padding: 2px 8px; border-radius: 999px; flex: none; }
+  .frame-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 120px; }
+
+  /* ---- Service cards ---- */
+  .card { border: 1px solid var(--line); border-left: 4px solid var(--accent, #888); background: #141722; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+  .card .swatch { width: 26px; height: 26px; border-radius: 6px; background: color-mix(in srgb, var(--accent, #888) 25%, transparent); border: 1px solid color-mix(in srgb, var(--accent, #888) 50%, transparent); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--accent, #888); flex: none; }
+  .card .meta { min-width: 0; }
+  .card .meta .t { font-size: 13px; font-weight: 600; }
+  .card .meta .d { font-size: 11.5px; color: var(--muted); margin-top: 1px; line-height: 1.4; }
+  .card .tag { margin-left: auto; font-size: 10px; color: var(--muted); border: 1px solid var(--line); padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex: none; }
+  .card.dim { opacity: .45; border-left-color: #555; }
+
+  /* ---- Landing ---- */
+  .land-hero { text-align: center; padding: 6px 0 2px; }
+  .land-hero .h { font-size: 16px; font-weight: 700; }
+  .land-hero .s { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .land-sec { padding-top: 10px; border-top: 1px solid var(--line); }
+  .land-sec .t { font-size: 12.5px; font-weight: 600; color: #a5b4fc; }
+  .land-sec .s { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  /* ---- Mini dashboard (landing preview) ---- */
+  .mini-dash { border: 1px solid var(--line); background: #141722; border-radius: 8px; padding: 12px; margin-top: 8px; }
+  .md-top { display: flex; align-items: center; gap: 14px; }
+  .md-donut { width: 72px; height: 72px; border-radius: 50%; background: conic-gradient(#22c55e 0 calc(var(--p) * 1%), #1e2433 calc(var(--p) * 1%) 100%); display: flex; align-items: center; justify-content: center; flex: none; }
+  .md-donut .md-hole { width: 54px; height: 54px; border-radius: 50%; background: #0d1117; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .md-donut .md-hole b { font-size: 18px; color: #22c55e; line-height: 1; }
+  .md-donut .md-hole span { font-size: 9px; color: var(--muted); margin-top: 2px; }
+  .md-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: 1; }
+  .md-stat { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; text-align: center; }
+  .md-stat b { display: block; font-size: 16px; line-height: 1.1; }
+  .md-stat span { font-size: 9.5px; color: var(--muted); }
+  .md-stat.red b { color: #f87171; } .md-stat.amber b { color: #fbbf24; } .md-stat.green b { color: #22c55e; }
+  .md-delta { font-size: 10.5px; color: #4ade80; margin-top: 8px; }
+  .sparkline { width: 100%; height: 34px; display: block; }
+
+  /* ---- Risk callout (why it matters) — colored per service ---- */
+  .risk { margin-top: 10px; font-size: 11.5px; line-height: 1.5; border: 1px solid #7c3a1d; border-left: 3px solid #f97316; background: rgba(249,115,22,.08); color: #fdba74; border-radius: 8px; padding: 8px 10px; }
+  .risk b { color: #fbbf24; display: block; margin-bottom: 2px; }
+  .risk.blue { border-color: #1e3a5f; border-left-color: #3b82f6; background: rgba(59,130,246,.1); color: #93c5fd; } .risk.blue b { color: #60a5fa; }
+  .risk.amber { border-color: #57461b; border-left-color: #f59e0b; background: rgba(245,158,11,.1); color: #fcd34d; } .risk.amber b { color: #fbbf24; }
+  .risk.purple { border-color: #4c3d8f; border-left-color: #a855f7; background: rgba(168,85,247,.1); color: #d8b4fe; } .risk.purple b { color: #c084fc; }
+  .risk.green { border-color: #1d4a2e; border-left-color: #22c55e; background: rgba(34,197,94,.1); color: #86efac; } .risk.green b { color: #4ade80; }
+  .risk.gold { border-color: #57461b; border-left-color: #fbbf24; background: rgba(251,191,36,.1); color: #fde68a; } .risk.gold b { color: #fbbf24; }
+  .risk.cyan { border-color: #1e3a5f; border-left-color: #06b6d4; background: rgba(6,182,212,.1); color: #67e8f9; } .risk.cyan b { color: #22d3ee; }
+  .risk.indigo { border-color: #3730a3; border-left-color: #6366f1; background: rgba(99,102,241,.1); color: #a5b4fc; } .risk.indigo b { color: #818cf8; }
+  .risk.rose { border-color: #5b2020; border-left-color: #f43f5e; background: rgba(244,63,94,.1); color: #fda4af; } .risk.rose b { color: #fb7185; }
+  .risk.red { border-color: #5b2020; border-left-color: #ef4444; background: rgba(239,68,68,.1); color: #fca5a5; } .risk.red b { color: #f87171; }
+
+  /* ---- Dashboard widgets ---- */
+  .dash-score { border: 1px solid var(--line); background: #141722; border-radius: 8px; padding: 12px; text-align: center; }
+  .dash-score .num { font-size: 34px; font-weight: 700; color: #22c55e; }
+  .dash-score .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .dash-widget { border: 1px solid var(--line); background: #141722; border-radius: 8px; padding: 10px 12px; }
+  .dash-widget .w-t { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 7px; }
+  .dash-widget ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .dash-widget li { font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .dash-widget li .dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+  .dash-widget li .muted { color: var(--muted); margin-left: auto; font-size: 11px; }
+  .int-row { display: flex; align-items: center; gap: 8px; font-size: 12px; border: 1px solid var(--line); background: #141722; border-radius: 8px; padding: 8px 12px; }
+  .int-row .ok { color: #22c55e; font-size: 10.5px; border: 1px solid #1d4a2e; background: #0e2a18; padding: 2px 8px; border-radius: 999px; margin-left: auto; white-space: nowrap; }
+  .spark { border: 1px solid var(--line); background: #141722; border-radius: 8px; padding: 8px 12px; }
+  .spark .w-t { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+
+  /* ---- Tasks ---- */
+  .task-row { display: flex; align-items: center; gap: 8px; font-size: 12px; border: 1px solid var(--line); background: #141722; border-radius: 8px; padding: 8px 12px; }
+  .task-row .box { width: 13px; height: 13px; border: 1.5px solid #4b5563; border-radius: 4px; flex: none; }
+  .task-row .prio { margin-left: auto; font-size: 10px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .task-row .prio.high { color: #f87171; border: 1px solid #5b2020; background: #2a1414; }
+  .task-row .prio.med { color: #fbbf24; border: 1px solid #57461b; background: #2a2313; }
+
+  /* ---- Connector chips ---- */
+  .conn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+  .conn { display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--line); background: #141722; border-radius: 8px; padding: 8px 10px; min-width: 0; }
+  .conn .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #888); flex: none; margin-top: 3px; }
+  .conn-main { min-width: 0; }
+  .conn .n { font-size: 12px; font-weight: 600; }
+  .conn .d { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .conn .b { font-size: 11px; color: #a5b4fc; line-height: 1.4; margin-top: 4px; border-left: 2px solid var(--line); padding-left: 6px; }
+
+  /* ---- Hidden ---- */
+  .hidden-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .note { padding: 12px 16px; border: 1px dashed #3a4156; border-radius: 8px; color: var(--muted); font-size: 12.5px; max-width: 760px; line-height: 1.5; }
+  .note.plain { border-style: solid; border-color: var(--line); }
+
+  /* ---- Service map ---- */
+  .map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .node { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent, #888); border-radius: 10px; padding: 12px 14px; }
+  .node .t { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .node .t .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #888); flex: none; }
+  .node .d { font-size: 11.5px; color: var(--muted); margin: 4px 0 10px; line-height: 1.4; }
+  .node .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .node .chips span { font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); background: #141722; }
+  .node .chips .hid { color: var(--muted); border-style: dashed; }
+  .node .chips .every { color: #c4b5fd; border-color: #4c3d8f; background: #1e1b3a; }
+
+  @media (max-width: 640px) { header { gap: 10px; } nav { margin-left: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<input type="radio" name="tab" id="tab-core" checked>
+<input type="radio" name="tab" id="tab-login">
+<input type="radio" name="tab" id="tab-hidden">
+<input type="radio" name="tab" id="tab-map">
+<header>
+  <div>
+    <h1>Compliance Suite — Service Map</h1>
+    <div class="sub">17 services · 8 pages · ✦ Copilot embedded in every page</div>
+  </div>
+  <nav>
+    <label for="tab-login">Login</label>
+    <label for="tab-core">Core UI</label>
+    <label for="tab-hidden">Hidden</label>
+    <label for="tab-map">Service Map</label>
+  </nav>
+</header>
+<main>
+  <!-- ================= LOGIN ================= -->
+  <section id="login">
+    <div style="max-width:380px;margin:60px auto">
+      <div style="text-align:center;margin-bottom:24px">
+        <div style="font-size:24px;font-weight:700;margin-bottom:6px">Compliance Suite</div>
+        <div style="font-size:13px;color:var(--muted)">Sign in to your account</div>
+      </div>
+      <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px">
+        <div style="margin-bottom:14px">
+          <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--muted)">Email</label>
+          <input type="email" id="login-email" placeholder="you@company.com" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:13px;outline:none">
+        </div>
+        <div style="margin-bottom:16px">
+          <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--muted)">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:13px;outline:none">
+        </div>
+        <div id="login-error" style="display:none;color:#f87171;font-size:12px;margin-bottom:12px"></div>
+        <button id="login-btn" onclick="doLogin()" style="width:100%;padding:10px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-size:13px;font-weight:600;cursor:pointer">Sign In</button>
+        <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--muted)">
+          No account? <a href="#" onclick="showRegister()" style="color:#60a5fa;text-decoration:none">Register</a>
+        </div>
+      </div>
+      <div id="register-form" style="display:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:16px">
+        <div style="text-align:center;margin-bottom:16px;font-size:14px;font-weight:600">Create Account</div>
+        <div style="margin-bottom:12px">
+          <input type="text" id="reg-name" placeholder="Full name" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:13px;outline:none">
+        </div>
+        <div style="margin-bottom:12px">
+          <input type="email" id="reg-email" placeholder="Email" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:13px;outline:none">
+        </div>
+        <div style="margin-bottom:16px">
+          <input type="password" id="reg-password" placeholder="Password" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:13px;outline:none">
+        </div>
+        <div id="reg-error" style="display:none;color:#f87171;font-size:12px;margin-bottom:12px"></div>
+        <button onclick="doRegister()" style="width:100%;padding:10px;border-radius:8px;border:none;background:#22c55e;color:#fff;font-size:13px;font-weight:600;cursor:pointer">Register</button>
+        <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--muted)">
+          Already have an account? <a href="#" onclick="hideRegister()" style="color:#60a5fa;text-decoration:none">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= CORE UI ================= -->
+  <section id="core">
+    <div class="sec-head"><h2>Core UI — where each service appears</h2><p>Each frame is an app page; cards inside are the services rendered there. The grey line under each service name is its value — what it does for you. <strong style="color:#a78bfa">✦ Copilot</strong> is embedded in every page.</p></div>
+    <div class="grid">
+
+      <div class="frame">
+        <div class="frame-bar"><span class="dot" style="background:#14b8a6"></span><span class="name">01 Landing</span><span class="hint">public</span><span class="cb">✦ Copilot</span></div>
+        <div class="frame-body">
+          <div class="land-hero">
+            <div class="h">🚀 Understand your compliance in seconds</div>
+            <div class="s">This preview shows how risks, scores, and actions are surfaced once your site is scanned.</div>
+          </div>
+          <div class="card" style="--accent:#14b8a6"><span class="swatch">WS</span><div class="meta"><div class="t">Website Scanner</div><div class="d">Paste any store URL — get an instant compliance scorecard (SSL, security headers, cookie banner, privacy policy, tracking scripts).</div></div><span class="tag">compliance</span></div>
+          <div class="card" style="--accent:#10b981"><span class="swatch">GD</span><div class="meta"><div class="t">GDPR Validator</div><div class="d">Checks your site against GDPR requirements — consent platform (Cookiebot, OneTrust…), cookie banner, privacy policy, DSR readiness.</div></div><span class="tag">compliance</span></div>
+          <div class="card" style="--accent:#f97316"><span class="swatch">DP</span><div class="meta"><div class="t">DPDP Validator</div><div class="d">Validates India's DPDP Act &amp; CERT-IN controls — SSL/TLS, HSTS, CSP, clickjacking protection, and security configuration.</div></div><span class="tag">compliance</span></div>
+          <div class="land-sec">
+            <div class="t">How compliance looks in action</div>
+            <div class="s">This is how your dashboard will appear once your website is scanned.</div>
+            <div class="mini-dash">
+              <div class="md-top">
+                <div class="md-donut" style="--p:82"><div class="md-hole"><b>82</b><span>/100</span></div></div>
+                <div class="md-stats">
+                  <div class="md-stat red"><b>3</b><span>open risks</span></div>
+                  <div class="md-stat amber"><b>2</b><span>high priority</span></div>
+                  <div class="md-stat green"><b>3</b><span>actions ready</span></div>
+                </div>
+              </div>
+              <div class="md-delta">▲ +12 points in 6 months — this is how your compliance improves over time.</div>
+            </div>
+          </div>
+          <div class="land-sec">
+            <div class="t">See how businesses like yours stay compliant</div>
+            <div class="s">These insights are based on real usage across our platform — giving you a clear view of your compliance posture.</div>
+          </div>
+          <div class="land-sec">
+            <div class="t">How teams get clarity on compliance</div>
+            <div class="s">These are real examples of how our platform surfaces risks, scores, and actions.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar"><span class="dot" style="background:#3b82f6"></span><span class="name">02 Dashboard</span><span class="hint">auth</span><span class="cb">✦ Copilot</span></div>
+        <div class="frame-body">
+          <div class="dash-score"><div class="md-donut" style="--p:82;margin:0 auto"><div class="md-hole"><b>82</b><span>/100</span></div></div><div class="lbl" style="margin-top:8px">Compliance Score — sample data</div></div>
+          <div class="dash-widget"><div class="w-t">Score bands — as per your score</div><ul>
+            <li><span class="dot" style="background:#22c55e"></span>82 — Good <span class="muted">audit-ready</span></li>
+            <li><span class="dot" style="background:#f59e0b"></span>58 — Needs work <span class="muted">actions pending</span></li>
+            <li><span class="dot" style="background:#ef4444"></span>31 — High risk <span class="muted">violations open</span></li>
+          </ul></div>
+          <div class="dash-widget"><div class="w-t">Top Risks</div><ul>
+            <li><span class="dot" style="background:#ef4444"></span>SSL certificate expires soon <span class="muted">High</span></li>
+            <li><span class="dot" style="background:#f59e0b"></span>No cookie banner on site <span class="muted">High</span></li>
+            <li><span class="dot" style="background:#f59e0b"></span>Vendor review overdue <span class="muted">Medium</span></li>
+          </ul></div>
+          <div class="dash-widget"><div class="w-t">Tasks — actionable</div><ul>
+            <li><span class="dot" style="background:#22c55e"></span>Add cookie banner <span class="muted">→ Fix Issues</span></li>
+            <li><span class="dot" style="background:#22c55e"></span>Update privacy policy <span class="muted">→ Fix Issues</span></li>
+            <li><span class="dot" style="background:#22c55e"></span>Assign DPO <span class="muted">→ Fix Issues</span></li>
+          </ul></div>
+          <div class="spark"><div class="w-t">Score Trend</div><svg class="sparkline" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,18 17,15 33,16 50,11 67,8 83,6 100,5" fill="none" stroke="#22c55e" stroke-width="2"/><polygon points="0,18 17,15 33,16 50,11 67,8 83,6 100,5 100,28 0,28" fill="#22c55e" opacity="0.12"/></svg></div>
+          <div class="dash-widget"><div class="w-t">Last Scan Summary</div><ul>
+            <li><span class="dot" style="background:#06b6d4"></span>Last scanned: 2 hours ago</li>
+            <li><span class="dot" style="background:#ef4444"></span>Issues found: 7</li>
+          </ul></div>
+          <div class="risk blue"><b>Why the compliance score matters</b>Global compliance starts with knowing where you stand — your score is the number auditors, buyers and regulators check first, across GDPR, CCPA, DPDP, LGPD and 100+ regulations. Ignore it and a routine inspection becomes fines, blocked deals and lost trust.</div>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar"><span class="dot" style="background:#f59e0b"></span><span class="name">03 Fix Issues</span><span class="hint">auth</span><span class="cb">✦ Copilot</span></div>
+        <div class="frame-body">
+          <div class="dash-widget"><div class="w-t">Recommended tasks</div></div>
+          <div class="task-row"><span class="box"></span>Add cookie banner<span class="prio high">High</span></div>
+          <div class="task-row"><span class="box"></span>Update privacy policy<span class="prio med">Medium</span></div>
+          <div class="task-row"><span class="box"></span>Assign DPO<span class="prio high">High</span></div>
+          <div class="note plain" style="max-width:none">Tasks auto-generated from scanner findings — each opens a guided flow with Copilot assistance.</div>
+          <div class="risk amber"><b>The cost of ignoring tasks</b>Every unresolved finding is an open data-protection violation. Regulators fine what you ignored, not what you fixed — this page is how compliance risk becomes completed action.</div>
+          <div class="card" style="--accent:#f43f5e"><span class="swatch">VR</span><div class="meta"><div class="t">Vendor Risk</div><div class="d">Know which vendors threaten your compliance posture.</div></div><span class="tag">compliance</span></div>
+          <div class="dash-widget"><div class="w-t">Vendor risk — color-coded</div><ul>
+            <li><span class="dot" style="background:#22c55e"></span>Stripe <span class="muted">Green — low risk</span></li>
+            <li><span class="dot" style="background:#f59e0b"></span>Shopify <span class="muted">Yellow — medium risk</span></li>
+            <li><span class="dot" style="background:#ef4444"></span>Mailchimp <span class="muted">Red — high risk</span></li>
+          </ul></div>
+          <div class="dash-widget"><div class="w-t">Vendors &amp; data processing agreements</div><ul>
+            <li><span class="dot" style="background:#22c55e"></span>Stripe <span class="muted">DPA signed · assessed 30d ago</span></li>
+            <li><span class="dot" style="background:#f59e0b"></span>Shopify <span class="muted">DPA signed · reassess in 14d</span></li>
+            <li><span class="dot" style="background:#ef4444"></span>Mailchimp <span class="muted">⚠ DPA missing · high risk</span></li>
+          </ul></div>
+          <div class="int-row"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#f59e0b"></span>Next assessment due<span class="ok" style="color:#fbbf24;border-color:#57461b;background:#2a2313">Mailchimp · 7d</span></div>
+          <div class="risk rose"><b>Why vendor risk matters</b>GDPR and DPDP hold you liable for what your processors do — your compliance ends where your vendors' begins. One unassessed vendor can sink your entire privacy posture.</div>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar"><span class="dot" style="background:#a855f7"></span><span class="name">04 Customer Data Requests</span><span class="hint">auth</span><span class="cb">✦ Copilot</span></div>
+        <div class="frame-body">
+          <div class="card" style="--accent:#a855f7"><span class="swatch">DS</span><div class="meta"><div class="t">DSR Automation</div><div class="d">GDPR / CCPA requests handled automatically — access, erasure, portability.</div></div><span class="tag">compliance</span></div>
+          <div class="dash-widget"><div class="w-t">Requests — status &amp; deadlines</div><ul>
+            <li><span class="dot" style="background:#f59e0b"></span>#1042 Erasure request <span class="muted">Pending</span></li>
+            <li><span class="dot" style="background:#22c55e"></span>#1039 Access request <span class="muted">Completed</span></li>
+            <li><span class="dot" style="background:#ef4444"></span>⏱ Deadline #1042 — 26h remaining <span class="muted">GDPR 30-day rule</span></li>
+          </ul></div>
+          <div class="risk purple"><b>Why DSR automation matters</b>Data subject requests are legally protected worldwide — GDPR (EU), CCPA/CPRA (California), DPDP (India), LGPD (Brazil). Every jurisdiction sets hard response deadlines; one missed deadline is an automatic violation with fines. Automate it or pay for it.</div>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar"><span class="dot" style="background:#22c55e"></span><span class="name">05 Cookie Banner &amp; Consent</span><span class="hint">auth</span><span class="cb">✦ Copilot</span></div>
+        <div class="frame-body">
+          <div class="card" style="--accent:#22c55e"><span class="swatch">CM</span><div class="meta"><div class="t">Consent Management</div><div class="d">Cookie banners + a preference center your visitors actually control.</div></div><span class="tag">compliance</span></div>
+          <div class="int-row"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#22c55e"></span>Consent proof export<span class="ok">Export</span></div>
+          <div class="note plain" style="max-width:none">One-click audit proof — every consent record exportable.</div>
+          <div class="risk green"><b>Why consent proof matters</b>Without provable consent records your cookie banner is a liability — GDPR, CCPA and DPDP enforcement starts with "show us the consent". No proof, no defence, real fines.</div>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar"><span class="dot" style="background:#ef4444"></span><span class="name">06 Incidents</span><span class="hint">auth</span><span class="cb">✦ Copilot</span></div>
+        <div class="frame-body">
+          <div class="card" style="--accent:#ef4444"><span class="swatch">BR</span><div class="meta"><div class="t">Breach</div><div class="d">Incident tracking with breach-notification workflows.</div></div><span class="tag">compliance</span></div>
+          <div class="dash-widget"><div class="w-t">Incident log</div><ul>
+            <li><span class="dot" style="background:#ef4444"></span>#IN-2041 Phishing attempt <span class="muted">Open · 18h of 72h used</span></li>
+            <li><span class="dot" style="background:#22c55e"></span>#IN-2038 Stolen device <span class="muted">Resolved · notified in 9h</span></li>
+            <li><span class="dot" style="background:#22c55e"></span>#IN-2029 Data leak <span class="muted">Closed · report filed</span></li>
+          </ul></div>
+          <div class="int-row"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#ef4444"></span>Breach notification deadline<span class="ok" style="color:#f87171;border-color:#5b2020;background:#2a1414">#IN-2041 · 54h left</span></div>
+          <div class="note plain" style="max-width:none">GDPR 72-hour breach notification window — countdown per incident.</div>
+          <div class="risk red"><b>Why the 72-hour rule matters</b>GDPR mandates breach notification within 72 hours — late filing carries fines up to €10M or 2% of turnover. Speed decides whether an incident becomes a penalty.</div>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar"><span class="dot" style="background:#06b6d4"></span><span class="name">07 Proof for Audit</span><span class="hint">auth</span><span class="cb">✦ Copilot</span></div>
+        <div class="frame-body">
+          <div class="card" style="--accent:#06b6d4"><span class="swatch">RP</span><div class="meta"><div class="t">Reporting</div><div class="d">Audit-ready compliance reports, generated in one click.</div></div><span class="tag">compliance</span></div>
+          <div class="int-row"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#06b6d4"></span>See how your compliance will look<span class="ok" style="color:#93c5fd;border-color:#1e3a5f;background:#0f2742">Preview</span></div>
+          <div class="note plain" style="max-width:none">Based on real platform insights, this preview shows how risks, scores, and actions are presented.</div>
+          <div class="dash-widget"><div class="w-t">Your reports</div><ul>
+            <li><span class="dot" style="background:#22c55e"></span>GDPR Readiness Report <span class="muted">Ready · PDF</span></li>
+            <li><span class="dot" style="background:#f59e0b"></span>DPDP Act Assessment <span class="muted">In progress</span></li>
+            <li><span class="dot" style="background:#06b6d4"></span>Quarterly Compliance Summary <span class="muted">Scheduled · auto</span></li>
+          </ul></div>
+          <div class="dash-widget"><div class="w-t">Report types</div><div class="conn-grid" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">
+            <div class="conn"><span class="dot" style="background:#22c55e"></span><span class="n">GDPR</span></div>
+            <div class="conn"><span class="dot" style="background:#f97316"></span><span class="n">DPDP Act</span></div>
+            <div class="conn"><span class="dot" style="background:#3b82f6"></span><span class="n">CCPA</span></div>
+            <div class="conn"><span class="dot" style="background:#f43f5e"></span><span class="n">CERT-IN</span></div>
+            <div class="conn"><span class="dot" style="background:#a855f7"></span><span class="n">Vendor Risk</span></div>
+            <div class="conn"><span class="dot" style="background:#ef4444"></span><span class="n">Incident</span></div>
+          </div></div>
+          <div class="risk cyan"><b>Why reports matter</b>Auditors, enterprise buyers and regulators all demand proof of GDPR compliance. No audit-ready report means failed due diligence, lost deals and enforcement action.</div>
+          <div class="card" style="--accent:#6366f1"><span class="swatch">EV</span><div class="meta"><div class="t">Evidence</div><div class="d">Every control backed by timestamped, reviewable evidence.</div></div><span class="tag">compliance</span></div>
+          <div class="dash-widget"><div class="w-t">Evidence status</div><ul>
+            <li><span class="dot" style="background:#22c55e"></span>✅ SSL certificate <span class="muted">Complete</span></li>
+            <li><span class="dot" style="background:#22c55e"></span>✅ Cookie banner <span class="muted">Complete</span></li>
+            <li><span class="dot" style="background:#f59e0b"></span>⚠️ Privacy policy <span class="muted">Missing</span></li>
+          </ul></div>
+          <div class="dash-widget"><div class="w-t">Evidence records</div><ul>
+            <li><span class="dot" style="background:#22c55e"></span>SSL certificate <span class="muted">Auto-verified · 2h ago</span></li>
+            <li><span class="dot" style="background:#22c55e"></span>Cookie banner deployment <span class="muted">Screenshot + config · 5d ago</span></li>
+            <li><span class="dot" style="background:#f59e0b"></span>Privacy policy <span class="muted">⚠ Missing — upload needed</span></li>
+            <li><span class="dot" style="background:#22c55e"></span>DPO appointment letter <span class="muted">PDF · 12d ago</span></li>
+          </ul></div>
+          <div class="int-row"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#22c55e"></span>Evidence coverage<span class="ok">3 of 4 controls</span></div>
+          <div class="risk indigo"><b>Why evidence matters</b>In any audit, missing evidence equals non-compliance by default — the control didn't happen unless you can prove it. An evidence trail is your only defence in a data-protection investigation.</div>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar"><span class="dot" style="background:#fbbf24"></span><span class="name">08 Integrations</span><span class="hint">auth</span><span class="cb">✦ Copilot</span></div>
+        <div class="frame-body">
+          <div class="card" style="--accent:#f59e0b"><span class="swatch">SH</span><div class="meta"><div class="t">Shopify Integration</div><div class="d">Connect your store — orders and consent events flow straight into the suite.</div></div><span class="tag">commerce_app_stack</span></div>
+          <div class="dash-widget"><div class="w-t">Connectors — what you get by integrating</div></div>
+          <div class="conn-grid">
+            <div class="conn"><span class="dot" style="background:#f59e0b"></span><div class="conn-main"><div class="n">Shopify</div><div class="d">E-commerce consent &amp; order events</div><div class="b">→ storefront consent sync, order events, DSR triggers from customer emails, automated page scanning.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#e879f9"></span><div class="conn-main"><div class="n">HubSpot</div><div class="d">CRM contact &amp; marketing events</div><div class="b">→ contact and marketing consent, DSR automation from CRM tickets, marketing audit trail.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#a3e635"></span><div class="conn-main"><div class="n">Zendesk</div><div class="d">Support ticket &amp; DSR events</div><div class="b">→ DSR intake straight from support tickets, consent verification, interaction audit trail.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#f472b6"></span><div class="conn-main"><div class="n">WooCommerce</div><div class="d">WordPress e-commerce events</div><div class="b">→ order and user events, consent records, DSR automation for your store.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#94a3b8"></span><div class="conn-main"><div class="n">WordPress</div><div class="d">CMS form &amp; user events</div><div class="b">→ form and user event capture, consent tracking, scheduled site scanning.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#60a5fa"></span><div class="conn-main"><div class="n">Salesforce</div><div class="d">CRM platform events</div><div class="b">→ CRM-wide consent flags, DSR automation, compliance reporting.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#818cf8"></span><div class="conn-main"><div class="n">Stripe</div><div class="d">Payment &amp; subscription events</div><div class="b">→ payment events, refund and chargeback consent records, financial data protection mapping.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#38bdf8"></span><div class="conn-main"><div class="n">Intercom</div><div class="d">Support conversation events</div><div class="b">→ conversation consent, DSR intake, support audit trail.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#fb923c"></span><div class="conn-main"><div class="n">Slack</div><div class="d">Workspace compliance signals</div><div class="b">→ real-time compliance alerts, breach countdowns, task reminders in your workspace.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#c084fc"></span><div class="conn-main"><div class="n">GitHub</div><div class="d">Org &amp; repo compliance signals</div><div class="b">→ repo security posture, dependency scanning signals, CI compliance checks.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#34d399"></span><div class="conn-main"><div class="n">Google Workspace</div><div class="d">Domain compliance signals</div><div class="b">→ domain-wide data protection, DLP signals, retention mapping.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#fbbf24"></span><div class="conn-main"><div class="n">AWS</div><div class="d">Cloud security &amp; config signals</div><div class="b">→ cloud security configuration, encryption posture, access audit signals.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#93c5fd"></span><div class="conn-main"><div class="n">Microsoft 365</div><div class="d">Tenant compliance signals</div><div class="b">→ tenant compliance, retention policies, DLP signals.</div></div></div>
+            <div class="conn"><span class="dot" style="background:#fda4af"></span><div class="conn-main"><div class="n">Jira</div><div class="d">Project &amp; issue signals</div><div class="b">→ issue-based compliance workflows, task tracking, audit trail.</div></div></div>
+          </div>
+          <div class="risk gold"><b>Why connectors matter</b>Manual compliance monitoring is blind compliance — if your data never flows in, breaches, DSRs and consent events go unnoticed until they become fines. Integrations make compliance software real-time.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= HIDDEN ================= -->
+  <section id="hidden">
+    <div class="sec-head"><h2>Hidden Services</h2><p>Run behind the scenes — not surfaced in the UI.</p></div>
+    <div class="hidden-grid">
+      <div class="card dim" style="--accent:#6b7280"><span class="swatch">EM</span><div class="meta"><div class="t">Email Service</div><div class="d">Transactional + notification emails, triggered by events.</div></div><span class="tag">compliance</span></div>
+      <div class="card dim" style="--accent:#6b7280"><span class="swatch">CI</span><div class="meta"><div class="t">Core Infra</div><div class="d">Auth, storage, and the backend everything runs on.</div></div><span class="tag">infra</span></div>
+      <div class="card dim" style="--accent:#6b7280"><span class="swatch">EMB</span><div class="meta"><div class="t">Embeddings</div><div class="d">Vector search that powers site search &amp; Copilot.</div></div><span class="tag">infra</span></div>
+    </div>
+    <div class="note">These three appear in <strong>no page</strong> of the UI — they are invoked by other services (notifications on events, embeddings behind search/Copilot, infra underneath everything). Kept dimmed in this map to reflect that.</div>
+  </section>
+
+  <!-- ================= SERVICE MAP ================= -->
+  <section id="map">
+    <div class="sec-head"><h2>Service Map — what appears where</h2><p>Every service, with the page(s) it renders on. Dashed chips = no UI surface. <strong style="color:#a78bfa">Every service</strong> chip = embedded in all pages.</p></div>
+    <div class="map-grid">
+      <div class="node" style="--accent:#14b8a6"><div class="t"><span class="dot"></span>Website Scanner</div><div class="d">URL → instant compliance scorecard</div><div class="chips"><span>Landing</span></div></div>
+      <div class="node" style="--accent:#10b981"><div class="t"><span class="dot"></span>GDPR Validator</div><div class="d">Consent platform, banner, privacy policy, DSR readiness</div><div class="chips"><span>Landing</span></div></div>
+      <div class="node" style="--accent:#f97316"><div class="t"><span class="dot"></span>DPDP Validator</div><div class="d">DPDP Act + CERT-IN security controls</div><div class="chips"><span>Landing</span></div></div>
+      <div class="node" style="--accent:#3b82f6"><div class="t"><span class="dot"></span>Compliance Dashboard</div><div class="d">Score, top risks, tasks, integration status, trend</div><div class="chips"><span>Dashboard</span></div></div>
+      <div class="node" style="--accent:#f59e0b"><div class="t"><span class="dot"></span>Fix Issues</div><div class="d">Guided compliance tasks from scanner findings</div><div class="chips"><span>Fix Issues</span></div></div>
+      <div class="node" style="--accent:#a855f7"><div class="t"><span class="dot"></span>DSR Automation</div><div class="d">GDPR / CCPA data subject request handling</div><div class="chips"><span>Customer Data Requests</span></div></div>
+      <div class="node" style="--accent:#22c55e"><div class="t"><span class="dot"></span>Consent Management</div><div class="d">Cookie banners and preference center</div><div class="chips"><span>Cookie Banner &amp; Consent</span></div></div>
+      <div class="node" style="--accent:#f59e0b"><div class="t"><span class="dot"></span>Shopify Integration</div><div class="d">Store sync — orders and consent events</div><div class="chips"><span>Integrations</span></div></div>
+      <div class="node" style="--accent:#fbbf24"><div class="t"><span class="dot"></span>Connectors</div><div class="d">14 platforms: Shopify, HubSpot, Zendesk, WooCommerce, WordPress, Salesforce, Stripe, Intercom, Slack, GitHub, Google Workspace, AWS, Microsoft 365, Jira</div><div class="chips"><span>Integrations</span></div></div>
+      <div class="node" style="--accent:#06b6d4"><div class="t"><span class="dot"></span>Reporting</div><div class="d">Compliance report generation</div><div class="chips"><span>Proof for Audit</span></div></div>
+      <div class="node" style="--accent:#6366f1"><div class="t"><span class="dot"></span>Evidence</div><div class="d">Audit trail and evidence collection</div><div class="chips"><span>Proof for Audit</span></div></div>
+      <div class="node" style="--accent:#f43f5e"><div class="t"><span class="dot"></span>Vendor Risk</div><div class="d">Vendor risk assessment and scoring</div><div class="chips"><span>Fix Issues</span></div></div>
+      <div class="node" style="--accent:#ef4444"><div class="t"><span class="dot"></span>Breach</div><div class="d">Incident and breach management</div><div class="chips"><span>Incidents</span></div></div>
+      <div class="node" style="--accent:#8b5cf6"><div class="t"><span class="dot"></span>AI Copilot</div><div class="d">AI assistant — answers grounded in your compliance data</div><div class="chips"><span class="every">Every service</span></div></div>
+      <div class="node" style="--accent:#6b7280"><div class="t"><span class="dot"></span>Email Service</div><div class="d">Transactional + notification emails</div><div class="chips"><span class="hid">Hidden — notifications</span></div></div>
+      <div class="node" style="--accent:#6b7280"><div class="t"><span class="dot"></span>Core Infra</div><div class="d">Backend infrastructure, auth, storage</div><div class="chips"><span class="hid">Hidden</span></div></div>
+      <div class="node" style="--accent:#6b7280"><div class="t"><span class="dot"></span>Embeddings</div><div class="d">Vector search powering search &amp; Copilot</div><div class="chips"><span class="hid">Hidden</span></div></div>
+    </div>
+  </section>
+</main>
+<script>
+const API = "http://localhost:8000";
+
+function showRegister() {
+  document.getElementById("register-form").style.display = "block";
+}
+function hideRegister() {
+  document.getElementById("register-form").style.display = "none";
+}
+
+async function doLogin() {
+  const email = document.getElementById("login-email").value;
+  const password = document.getElementById("login-password").value;
+  const errEl = document.getElementById("login-error");
+  errEl.style.display = "none";
+
+  if (!email || !password) { errEl.textContent = "Fill in all fields"; errEl.style.display = "block"; return; }
+
+  try {
+    const res = await fetch(`${API}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) { errEl.textContent = data.detail || "Login failed"; errEl.style.display = "block"; return; }
+    localStorage.setItem("auth_token", data.access_token);
+    localStorage.setItem("auth_user", JSON.stringify(data.user));
+    window.location.href = "http://localhost:3000/dashboard";
+  } catch (e) {
+    errEl.textContent = "Cannot reach backend — is it running?"; errEl.style.display = "block";
+  }
+}
+
+async function doRegister() {
+  const full_name = document.getElementById("reg-name").value;
+  const email = document.getElementById("reg-email").value;
+  const password = document.getElementById("reg-password").value;
+  const errEl = document.getElementById("reg-error");
+  errEl.style.display = "none";
+
+  if (!full_name || !email || !password) { errEl.textContent = "Fill in all fields"; errEl.style.display = "block"; return; }
+
+  try {
+    const res = await fetch(`${API}/auth/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, full_name }),
+    });
+    const data = await res.json();
+    if (!res.ok) { errEl.textContent = data.detail || "Registration failed"; errEl.style.display = "block"; return; }
+    hideRegister();
+    document.getElementById("login-email").value = email;
+    document.getElementById("login-password").value = password;
+    doLogin();
+  } catch (e) {
+    errEl.textContent = "Cannot reach backend — is it running?"; errEl.style.display = "block";
+  }
+}
+</script>
+</body>
+</html>

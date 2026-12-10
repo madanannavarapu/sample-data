@@ -1,0 +1,137 @@
+{
+  "mantras": [
+    {
+      "id": "hare_krishna",
+      "name": "Hare Krishna Maha Mantra",
+      "text": "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare, Hare Rama Hare Rama, Rama Rama Hare Hare",
+      "use_case": "Opening/closing meditation, background loop"
+    },
+    {
+      "id": "om_namo",
+      "name": "Om Namo Bhagavate Vasudevaya",
+      "text": "Om Namo Bhagavate Vasudevaya, Om Namo Bhagavate Vasudevaya, Om Namo Bhagavate Vasudevaya",
+      "use_case": "Morning devotional, peaceful atmosphere"
+    },
+    {
+      "id": "klim_krishnaya",
+      "name": "Klim Krishnaya Govindaya",
+      "text": "Klim Krishnaya Govindaya Gopijana Vallabhaya Swaha",
+      "use_case": "Radha Krishna scenes, romantic devotion"
+    },
+    {
+      "id": "narayana",
+      "name": "Om Namo Narayanaya",
+      "text": "Om Namo Narayanaya, Om Namo Narayanaya, Om Namo Narayanaya",
+      "use_case": "Universal form scenes, cosmic/divine atmosphere"
+    },
+    {
+      "id": "jai_shri_krishna",
+      "name": "Jai Shri Krishna",
+      "text": "Jai Shri Krishna, Jai Shri Krishna, Jai Shri Krishna, Jai Shri Krishna",
+      "use_case": "Victory moments, celebration scenes"
+    }
+  ],
+
+  "background_music_prompts": [
+    {
+      "id": "flute_meditation",
+      "name": "Krishna Flute Meditation",
+      "description": "Serene bansuri flute melody, slow tempo, soft tanpura drone, gentle tabla rhythm, peaceful morning raga, divine spiritual atmosphere, traditional Indian classical music"
+    },
+    {
+      "id": "raas_leela",
+      "name": "Raas Leela Dance Music",
+      "description": "Joyful Indian classical dance music, upbeat but graceful, bansuri flute lead, energetic tabla, mridangam rhythm, festive divine celebration, traditional Holi festival atmosphere"
+    },
+    {
+      "id": "cosmic_revelation",
+      "name": "Universal Form Cosmic Music",
+      "description": "Epic cosmic orchestral Indian fusion, deep chanting, powerful drums, divine crescendo, overwhelming grandeur, celestial choir, traditional Indian instruments with cinematic orchestration"
+    },
+    {
+      "id": "butter_thief",
+      "name": "Makhan Chor Playful Theme",
+      "description": "Playful whimsical Indian music, mischievous bansuri flute melody, light tabla, fun rhythmic pattern, innocent childlike joy, cute and endearing atmosphere"
+    },
+    {
+      "id": "govardhan",
+      "name": "Govardhan Leela Epic Theme",
+      "description": "Epic devotional Indian classical, powerful dholak drums, reverent chanting, majestic atmosphere, divine protection, traditional Indian celebration music with grand orchestration"
+    }
+  ],
+
+  "voiceover_scripts": [
+    {
+      "id": "intro",
+      "title": "Channel Introduction",
+      "text": "Welcome to the divine world of Lord Krishna. Experience the timeless stories of his childhood, his divine plays, and his eternal love through these cinematic animations.",
+      "duration_sec": 10
+    },
+    {
+      "id": "makhan_chor_narration",
+      "title": "Makhan Chor Narration",
+      "text": "In the moonlit village of Gokul, the little butter thief strikes again. With mischievous eyes and innocent smile, Krishna steals not just butter, but every heart.",
+      "duration_sec": 12
+    },
+    {
+      "id": "govardhan_narration",
+      "title": "Govardhan Leela Narration",
+      "text": "When Indra's fury threatened Vrindavan, little Krishna lifted the mighty Govardhan mountain with a single finger, sheltering all who believed in him.",
+      "duration_sec": 12
+    },
+    {
+      "id": "kaliya_narration",
+      "title": "Kaliya Mardan Narration",
+      "text": "Into the venomous waters of Yamuna, Krishna leapt fearlessly. Dancing upon the serpent's heads, he protected his beloved Vrindavan from poison and fear.",
+      "duration_sec": 12
+    },
+    {
+      "id": "radha_narration",
+      "title": "Radha Krishna Narration",
+      "text": "The eternal love of Radha and Krishna transcends time and space. Their divine union in the forests of Vrindavan is the soul's longing for the divine.",
+      "duration_sec": 12
+    },
+    {
+      "id": "vishvarupa_narration",
+      "title": "Universal Form Narration",
+      "text": "On the battlefield of Kurukshetra, Arjuna witnessed what no mortal eye could see - the infinite, terrifying, and beautiful Universal Form of Lord Krishna.",
+      "duration_sec": 12
+    }
+  ],
+
+  "audio_prompts": {
+    "description": "Audio tracks for each shot set. Use these with ElevenLabs (if available) for voiceover, or Edge TTS as fallback.",
+    "shot_set_audio": {
+      "makhan_chor": {
+        "voiceover_script": "makhan_chor_narration",
+        "music_prompt": "butter_thief",
+        "ambient": "night_crickets"
+      },
+      "govardhan_leela": {
+        "voiceover_script": "govardhan_narration",
+        "music_prompt": "govardhan",
+        "ambient": "wind_rain_thunder"
+      },
+      "kaliya_mardan": {
+        "voiceover_script": "kaliya_narration",
+        "music_prompt": "flute_meditation",
+        "ambient": "river_water_splashing"
+      },
+      "radha_krishna_prem": {
+        "voiceover_script": "radha_narration",
+        "music_prompt": "raas_leela",
+        "ambient": "birds_flowers_garden"
+      },
+      "childhood_leela": {
+        "voiceover_script": "makhan_chor_narration",
+        "music_prompt": "butter_thief",
+        "ambient": "morning_village_cows"
+      },
+      "universal_form": {
+        "voiceover_script": "vishvarupa_narration",
+        "music_prompt": "cosmic_revelation",
+        "ambient": "battlefield_epic"
+      }
+    }
+  }
+}

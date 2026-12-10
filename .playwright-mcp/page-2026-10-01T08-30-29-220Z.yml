@@ -1,0 +1,922 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - generic:
+      - link "Skip to content":
+        - /url: "#AppFrameMain"
+    - link [ref=e9] [cursor=pointer]:
+      - /url: /services/partner-app-submissions/dfe404fb62677a08df393f0bfc702b21/en
+    - generic "Navigation" [ref=e15]:
+      - navigation [ref=e16]:
+        - list [ref=e18]:
+          - listitem [ref=e19]:
+            - button "Basic app information" [ref=e22] [cursor=pointer]
+          - listitem [ref=e24]:
+            - button "App store listing content" [ref=e27] [cursor=pointer]
+          - listitem [ref=e29]:
+            - button "Pricing details" [ref=e32] [cursor=pointer]
+          - listitem [ref=e34]:
+            - button "App discovery content" [ref=e37] [cursor=pointer]
+          - listitem [ref=e39]:
+            - button "Install requirements" [ref=e42] [cursor=pointer]
+          - listitem [ref=e44]:
+            - button "Tracking information" [ref=e47] [cursor=pointer]
+          - listitem [ref=e49]:
+            - button "Contact information" [ref=e52] [cursor=pointer]
+          - listitem [ref=e54]:
+            - button "App testing information" [ref=e57] [cursor=pointer]
+    - main [ref=e13]:
+      - generic [ref=e59]:
+        - generic [ref=e62]:
+          - navigation [ref=e65]:
+            - link "Back to submission summary" [ref=e66] [cursor=pointer]:
+              - /url: https://partners.shopify.com/5036476/apps/redirect_to/app-store/dfe404fb62677a08df393f0bfc702b21
+          - generic [ref=e73]:
+            - generic [ref=e74]:
+              - heading "English listing" [level=1] [ref=e75]
+              - generic [ref=e76]: Draft
+            - paragraph [ref=e80]: Primary
+          - generic [ref=e84]:
+            - button "Preview listing" [ref=e87] [cursor=pointer]
+            - button "More actions" [ref=e99] [cursor=pointer]
+        - generic [ref=e108]:
+          - alert [ref=e1812]:
+            - generic [ref=e1820]:
+              - heading "This listing has 1 issues to fix" [level=2] [ref=e1821]
+              - generic [ref=e1824]:
+                - paragraph [ref=e1825]: "Review these elements and fix all issues:"
+                - list [ref=e1826]:
+                  - listitem [ref=e1827]: "App testing information: Screencast URL"
+          - heading "Welcome back to your app submission form" [level=2] [ref=e1784]
+          - generic [ref=e1785]:
+            - generic [ref=e1787]:
+              - paragraph [ref=e1788]: The content you previously added is saved. When you’re ready, pick up where you left off.
+              - paragraph [ref=e1789]:
+                - generic [ref=e1790]:
+                  - text: Make sure that your app and content meet all the
+                  - link "Shopify App Requirements" [ref=e1791] [cursor=pointer]:
+                    - /url: https://shopify.dev/docs/apps/store/requirements#general-requirements-for-all-apps
+                  - text: .
+            - generic [ref=e1793]:
+              - heading "Review tips" [level=2] [ref=e1795]
+              - generic [ref=e1796]: Remember, we’ll leave you personalized tips about things that will help your app get approved in review. Use them as guidance as you work through the form.
+          - generic [ref=e146]:
+            - heading "Basic app information" [level=2] [ref=e147]
+            - paragraph [ref=e148]:
+              - generic [ref=e149]:
+                - text: Once submitted and approved, this app listing information will be translated into the top languages for the Shopify App Store.
+                - link "Learn more" [ref=e150] [cursor=pointer]:
+                  - /url: https://shopify.dev/docs/apps/store/requirements#translate-your-app-listing
+                - text: about primary listings and translations.
+          - generic [ref=e151]:
+            - generic [ref=e153]:
+              - generic [ref=e155]:
+                - heading "App name" [level=2] [ref=e156]
+                - generic [ref=e158]:
+                  - generic [ref=e159]:
+                    - text: Use a name similar to your
+                    - link "app config" [ref=e160] [cursor=pointer]:
+                      - /url: https://partners.shopify.com/5036476/apps/redirect_to/app_setup/dfe404fb62677a08df393f0bfc702b21
+                    - text: and follow the
+                    - link "naming guidelines" [ref=e161] [cursor=pointer]:
+                      - /url: https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices#a-branding-your-app
+                    - text: .
+                  - heading "DO" [level=3] [ref=e162]
+                  - list [ref=e164]:
+                    - listitem [ref=e165]: Start with a distinctive name for your app or organization
+                  - heading "DON'T" [level=3] [ref=e166]
+                  - list [ref=e168]:
+                    - listitem [ref=e169]: Use a name that is identical to or could be confused with another app’s name
+                    - listitem [ref=e170]: Lead with a name associated with another product, service, or organization
+              - generic [ref=e176]:
+                - generic [ref=e177]: App name
+                - generic [ref=e182]:
+                  - textbox "App name" [ref=e183]: NiaDat Compliance Engine
+                  - generic "24 of 30 characters used": 24/30
+            - generic [ref=e185]:
+              - heading "App icon" [level=2] [ref=e188]
+              - generic [ref=e193]:
+                - generic [ref=e200]:
+                  - paragraph [ref=e202]: App icon
+                  - link "Change in Partner Dashboard" [ref=e210] [cursor=pointer]:
+                    - /url: https://dev.shopify.com/dashboard/225656886/apps/401586978817/settings
+                - paragraph [ref=e212]: This icon is synced from your Partner Dashboard. To update it, upload a new icon there.
+            - generic [ref=e214]:
+              - generic [ref=e216]:
+                - heading "App category" [level=2] [ref=e217]
+                - generic [ref=e219]:
+                  - paragraph [ref=e221]: Select the category that best describes your app’s main purpose. This helps merchants discover relevant apps for their needs.
+                  - heading "DO" [level=3] [ref=e222]
+                  - list [ref=e224]:
+                    - listitem [ref=e225]:
+                      - text: Check the full
+                      - link "list of categories" [ref=e226] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/categories#list-of-app-categories-subcategories-and-tags
+                    - listitem [ref=e227]:
+                      - text: Follow the
+                      - link "category guidelines" [ref=e228] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/categories#categorize-your-app
+              - generic [ref=e231]:
+                - status [ref=e233]:
+                  - generic [ref=e241]: Make sure your category is accurate. After submitting your app, you can’t edit unless you send an appeal.
+                - generic [ref=e243]:
+                  - heading "Primary category" [level=3] [ref=e244]
+                  - generic [ref=e245]:
+                    - heading "Store management › Security › Legal" [level=4] [ref=e246]
+                    - text: Apps that help with legal compliance, terms and conditions, etc.
+                - button "Edit" [ref=e248] [cursor=pointer]
+                - separator [ref=e252]
+                - paragraph [ref=e254]:
+                  - generic [ref=e255]:
+                    - text: If needed, you may add a
+                    - button "secondary category" [ref=e256] [cursor=pointer]
+                    - text: . This is subject to review.
+            - generic [ref=e260]:
+              - generic [ref=e262]:
+                - heading "App category details" [level=2] [ref=e263]
+                - generic [ref=e265]:
+                  - generic [ref=e266]:
+                    - paragraph [ref=e267]: List your app’s functionality. This helps merchants further discover and compare similar apps in the same category.
+                    - paragraph [ref=e268]: This will be used on your listing page and other surfaces on the Shopify App Store.
+                  - heading "DO" [level=3] [ref=e269]
+                  - list [ref=e271]:
+                    - listitem [ref=e272]: Add a minimum of 1 tag, maximum of 25 per field
+              - generic [ref=e276]:
+                - heading "Primary category details" [level=3] [ref=e277]
+                - heading "Store management › Security › Legal" [level=4] [ref=e279]
+                - generic [ref=e280]:
+                  - generic [ref=e281]:
+                    - generic [ref=e285]:
+                      - generic [ref=e286]: Compliance
+                      - generic [ref=e292]:
+                        - generic [ref=e293]:
+                          - generic [ref=e295]:
+                            - generic "Compliance reports" [ref=e296]
+                            - button "Remove Compliance reports" [ref=e297] [cursor=pointer]
+                          - generic [ref=e303]:
+                            - generic "Data privacy" [ref=e304]
+                            - button "Remove Data privacy" [ref=e305] [cursor=pointer]
+                          - generic [ref=e311]:
+                            - generic "Policy management" [ref=e312]
+                            - button "Remove Policy management" [ref=e313] [cursor=pointer]
+                        - combobox "Compliance Compliance reports Remove Compliance reports Data privacy Remove Data privacy Policy management Remove Policy management" [ref=e318]
+                    - generic [ref=e320] [cursor=pointer]:
+                      - checkbox "Not applicable for this app" [ref=e323]
+                      - generic [ref=e325]: Not applicable for this app
+                  - generic [ref=e326]:
+                    - generic [ref=e330]:
+                      - generic [ref=e331]: Customization
+                      - generic [ref=e337]:
+                        - generic [ref=e338]:
+                          - generic [ref=e340]:
+                            - generic "Widget position" [ref=e341]
+                            - button "Remove Widget position" [ref=e342] [cursor=pointer]
+                          - generic [ref=e348]:
+                            - generic "Checkboxes" [ref=e349]
+                            - button "Remove Checkboxes" [ref=e350] [cursor=pointer]
+                          - generic [ref=e356]:
+                            - generic "Buttons" [ref=e357]
+                            - button "Remove Buttons" [ref=e358] [cursor=pointer]
+                        - combobox "Customization Widget position Remove Widget position Checkboxes Remove Checkboxes Buttons Remove Buttons" [ref=e363]
+                    - generic [ref=e365] [cursor=pointer]:
+                      - checkbox "Not applicable for this app" [ref=e368]
+                      - generic [ref=e370]: Not applicable for this app
+            - generic [ref=e372]:
+              - generic [ref=e374]:
+                - heading "Languages" [level=2] [ref=e375]
+                - generic [ref=e377]:
+                  - generic [ref=e378]: Select each of the languages your app is fully available in.
+                  - heading "DO" [level=3] [ref=e379]
+                  - list [ref=e381]:
+                    - listitem [ref=e382]: Create a translated listing for each language
+                    - listitem [ref=e383]:
+                      - text: Follow the
+                      - link "language guidelines" [ref=e384] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/requirements#5-languages
+              - generic [ref=e388]:
+                - generic [ref=e389]: Languages
+                - button [ref=e394] [cursor=pointer]:
+                  - paragraph [ref=e395]: English
+          - generic [ref=e410]:
+            - heading "App store listing content" [level=2] [ref=e411]
+            - paragraph [ref=e412]: This is how merchants learn about your app. It helps them understand how your app can benefit their businesses. Your listing content should clearly communicate how your app can add value to Shopify stores.
+          - generic [ref=e413]:
+            - generic [ref=e415]:
+              - generic [ref=e417]:
+                - heading "App introduction" [level=2] [ref=e418]
+                - generic [ref=e420]:
+                  - generic [ref=e421]: Introduce your app with two brief sentences that clearly summarize your app’s purpose and main merchant benefit. This will display in prominently placed text on your listing.
+                  - heading "DO" [level=3] [ref=e422]
+                  - list [ref=e424]:
+                    - listitem [ref=e425]:
+                      - text: Follow the
+                      - link "introduction guidelines" [ref=e426] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/requirements#4-app-introduction
+                  - heading "DON'T" [level=3] [ref=e427]
+                  - list [ref=e429]:
+                    - listitem [ref=e430]: Add unnecessary keywords
+                    - listitem [ref=e431]: Use generic marketing language
+              - generic [ref=e437]:
+                - generic [ref=e438]: Introduction
+                - generic [ref=e443]:
+                  - textbox "Introduction" [ref=e444]:
+                    - /placeholder: What does your app do? How will your app benefit merchants?
+                    - text: Compliance, Consent Management, DSR (Data Subject Request), PII, GDPR, DPDP - actionable fixes
+                  - generic "94 of 100 characters used": 94/100
+            - generic [ref=e446]:
+              - generic [ref=e448]:
+                - heading "App details" [level=2] [ref=e449]
+                - generic [ref=e451]:
+                  - generic [ref=e452]:
+                    - text: Explain how your app solves problems and helps merchants run their businesses better. Keep it brief, informative, and factual. Make sure to follow the
+                    - link "complete guidelines" [ref=e453] [cursor=pointer]:
+                      - /url: https://shopify.dev/apps/store/requirements#5-app-details
+                    - text: .
+                  - heading "DO" [level=3] [ref=e454]
+                  - list [ref=e456]:
+                    - listitem [ref=e457]: Be clear and concise, using full sentences
+                    - listitem [ref=e458]:
+                      - text: Use the
+                      - strong [ref=e459]: Features
+                      - text: section below to list out specific app capabilities
+                  - heading "DON'T" [level=3] [ref=e460]
+                  - list [ref=e462]:
+                    - listitem [ref=e463]: Include links, URLs, or text formatting
+                    - listitem [ref=e464]: Use jargon, generic marketing language, or testimonials
+                    - listitem [ref=e465]: Add statistics or unverifiable claims
+              - generic [ref=e471]:
+                - generic [ref=e472]: App details
+                - generic [ref=e477]:
+                  - textbox "App details" [ref=e478]:
+                    - /placeholder: "What makes your app unique? Why will merchants like it? What problem does it solve? How does it help merchants? "
+                    - text: Compliance Engine helps Shopify merchants meet privacy regulations effortlessly. It scans your store for compliance issues, manages cookie consent banners, handles customer data requests (DSR), and displays a trust score. The app integrates directly into your Shopify admin with a clean 5-tab dashboard. No coding required. Install, configure your settings, and let the engine handle the rest. Supports GDPR, CCPA, and other major privacy frameworks.
+                  - generic "450 of 500 characters used": 450/500
+            - generic [ref=e480]:
+              - generic [ref=e482]:
+                - heading "Features" [level=2] [ref=e483]
+                - generic [ref=e485]:
+                  - generic [ref=e486]:
+                    - paragraph [ref=e487]: Provide a feature set here. These should be high-level descriptions of your app’s capabilities.
+                    - paragraph [ref=e488]: Focus on unique features that set your app apart from others.
+                  - heading "DO" [level=3] [ref=e489]
+                  - list [ref=e491]:
+                    - listitem [ref=e492]: Describe the functionality that’s meaningful to merchants
+                    - listitem [ref=e493]: Use plain language that is readable
+                    - listitem [ref=e494]: Add a minimum of 3 features, maximum of 5
+                    - listitem [ref=e495]:
+                      - text: Follow the
+                      - link "feature list guidelines" [ref=e496] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/requirements#6-feature-list
+                  - heading "DON'T" [level=3] [ref=e497]
+                  - list [ref=e499]:
+                    - listitem [ref=e500]: Use generic marketing language
+                    - listitem [ref=e501]: Describe the mechanics behind the features
+              - generic [ref=e504]:
+                - generic [ref=e506]:
+                  - heading "Features" [level=2] [ref=e508]
+                  - button "Add" [ref=e510] [cursor=pointer]
+                - generic [ref=e1831]:
+                  - generic [ref=e1833]:
+                    - generic [ref=e1834]: Feature 1
+                    - generic [ref=e1839]:
+                      - textbox "Feature 1" [ref=e1840]: Automated store scanning for GDPR, DPDP and CCPA compliance issues
+                      - generic "66 of 80 characters used": 66/80
+                  - button "Delete" [ref=e1846] [cursor=pointer]
+                - generic [ref=e1852]:
+                  - generic [ref=e1854]:
+                    - generic [ref=e1855]: Feature 2
+                    - generic [ref=e1860]:
+                      - textbox "Feature 2" [ref=e1861]: Cookie consent banner management with customizable templates
+                      - generic "60 of 80 characters used": 60/80
+                  - button "Delete" [ref=e1867] [cursor=pointer]
+                - generic [ref=e1873]:
+                  - generic [ref=e1875]:
+                    - generic [ref=e1876]: Feature 3
+                    - generic [ref=e1881]:
+                      - textbox "Feature 3" [ref=e1882]: Customer data request (DSR) handling and trust score display
+                      - generic "60 of 80 characters used": 60/80
+                  - button "Delete" [ref=e1888] [cursor=pointer]
+                - generic [ref=e1894]:
+                  - generic [ref=e1896]:
+                    - generic [ref=e1897]: Feature 4
+                    - generic [ref=e1902]:
+                      - textbox "Feature 4" [ref=e1903]: PII Detection Identify where personal data is exposed or collected
+                      - generic "66 of 80 characters used": 66/80
+                  - button "Delete" [ref=e1909] [cursor=pointer]
+            - generic [ref=e603]:
+              - generic [ref=e605]:
+                - heading "Demo store URL (optional)" [level=2] [ref=e606]
+                - generic [ref=e608]:
+                  - generic [ref=e609]: Merchants like to see app demos to get a sense of app benefits. They’re also more likely to install apps that have good demo stores. Consider creating a demo store if you haven’t, to invest in the success of your app.
+                  - heading "DO" [level=3] [ref=e610]
+                  - list [ref=e612]:
+                    - listitem [ref=e613]: Link to the relevant part of the store
+                    - listitem [ref=e614]: Provide contextual instructions in the store
+                    - listitem [ref=e615]:
+                      - text: Follow the
+                      - link "demo URL guidelines" [ref=e616] [cursor=pointer]:
+                        - /url: https://shopify.dev/docs/storefronts/themes/tools/development-stores#theme-store-and-app-store-listings
+                  - heading "DON'T" [level=3] [ref=e617]
+                  - list [ref=e619]:
+                    - listitem [ref=e620]: Include non-Shopify store URLs
+                    - listitem [ref=e621]: Include marketing videos
+                    - listitem [ref=e622]: Use a Shopify development store that you don't own
+              - generic [ref=e626]:
+                - generic [ref=e627]: Demo store URL
+                - generic [ref=e632]:
+                  - textbox "Demo store URL" [ref=e633]:
+                    - /placeholder: https://store.example.com
+                  - generic "0 of 255 characters used": 0/255
+            - generic [ref=e635]:
+              - generic [ref=e637]:
+                - heading "Feature media" [level=2] [ref=e638]
+                - generic [ref=e640]:
+                  - generic [ref=e641]:
+                    - paragraph [ref=e642]: Upload a video or image that highlights the impact of your app.
+                    - paragraph [ref=e643]: Videos are best to showcase the buyer experience or how the app influences the merchant’s business. Static images are best to show a specific impactful part of the app, or how a merchant’s workflow can be improved.
+                    - paragraph [ref=e644]: Media will display in the header area of the listing page.
+                  - heading "DO" [level=3] [ref=e645]
+                  - list [ref=e647]:
+                    - listitem [ref=e648]: Consider using a video rather than image
+                    - listitem [ref=e649]: Visually highlight your app’s benefits
+                    - listitem [ref=e650]: Use dimensions 1600px by 900px for image
+                    - listitem [ref=e651]: Use dimensions 1600px by 900px for video thumbnail
+                    - listitem [ref=e652]: Use a .jpg or .png for image
+                    - listitem [ref=e653]:
+                      - text: Follow the
+                      - link "feature media guidelines" [ref=e654] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/requirements#1-feature-media
+                  - heading "DON'T" [level=3] [ref=e655]
+                  - list [ref=e657]:
+                    - listitem [ref=e658]: Exceed 3 minutes in video length
+                    - listitem [ref=e659]: Use the Shopify logo in images
+                    - listitem [ref=e660]: Use heavy patterns or textured background images
+                    - listitem [ref=e661]: Use screenshots with a lot of text
+              - group [ref=e665]:
+                - generic [ref=e668]:
+                  - generic [ref=e670] [cursor=pointer]:
+                    - radio "Video" [ref=e673]
+                    - generic [ref=e675]: Video
+                  - separator [ref=e678]
+                  - generic [ref=e680] [cursor=pointer]:
+                    - radio "Image" [checked] [ref=e683]
+                    - generic [ref=e685]: Image
+                  - generic [ref=e690]:
+                    - generic [ref=e692]:
+                      - generic [ref=e693]: Upload image
+                      - generic [ref=e696]:
+                        - button "Upload image" [disabled] [ref=e698]
+                        - button [disabled] [ref=e703] [cursor=pointer]
+                    - generic [ref=e714]:
+                      - generic [ref=e715]: Image alt text (image description)
+                      - generic [ref=e720]:
+                        - textbox "Image alt text (image description)" [ref=e721]: Compliance Engine dashboard showing GDPR and DPDP scan results
+                        - generic "62 of 64 characters used": 62/64
+            - generic [ref=e723]:
+              - generic [ref=e725]:
+                - heading "Screenshots" [level=2] [ref=e726]
+                - generic [ref=e728]:
+                  - generic [ref=e729]:
+                    - text: Provide useful screenshots that show how your app works. Be sure to follow all
+                    - link "screenshot guidelines" [ref=e730] [cursor=pointer]:
+                      - /url: https://shopify.dev/apps/store/requirements#3-screenshots
+                    - text: . To ensure your screenshots are correctly sized, you can
+                    - link "download preformatted templates" [ref=e731] [cursor=pointer]:
+                      - /url: https://shopify.dev/zip/SubmissionTemplates.zip
+                    - text: .
+                  - heading "DO" [level=3] [ref=e732]
+                  - list [ref=e734]:
+                    - listitem [ref=e735]: Consider adding mobile screenshots. Most Shopify App Store visitors browse on mobile.
+                    - listitem [ref=e736]: Include POS screenshots if your app integrates with POS.
+                  - heading "DON'T" [level=3] [ref=e737]
+                  - list [ref=e739]:
+                    - listitem [ref=e740]:
+                      - text: Display any
+                      - link "personally identifiable information" [ref=e741] [cursor=pointer]:
+                        - /url: https://shopify.dev/docs/apps/launch/app-requirements-checklist#3-screenshots:~:text=Avoid%20using%20any,verifiable%20contact%20information.
+                      - text: in screenshots.
+                    - listitem [ref=e742]: Include browser UI or desktop backgrounds. Crop these out to focus on your app.
+              - generic [ref=e743]:
+                - generic [ref=e744]:
+                  - generic [ref=e748]:
+                    - generic [ref=e749]:
+                      - heading "Desktop screenshots" [level=3] [ref=e751]
+                      - button "Add" [ref=e753] [cursor=pointer]
+                    - generic [ref=e1913]:
+                      - heading "SCREENSHOT 1" [level=4] [ref=e1915]
+                      - generic [ref=e1916]:
+                        - generic [ref=e1918]:
+                          - generic [ref=e1919]: Upload image
+                          - generic [ref=e1922]:
+                            - button "Upload image" [disabled] [ref=e1924]
+                            - button [disabled] [ref=e1929] [cursor=pointer]
+                        - generic [ref=e1938]:
+                          - generic [ref=e1940]:
+                            - generic [ref=e1941]: Image alt text (image description)
+                            - generic [ref=e1946]:
+                              - textbox "Image alt text (image description)" [ref=e1947]: Compliance Engine website scanner showing GDPR and DPDP scan
+                              - generic "60 of 64 characters used": 60/64
+                          - button "Delete" [ref=e1949] [cursor=pointer]
+                    - generic [ref=e1953]:
+                      - heading "SCREENSHOT 2" [level=4] [ref=e1955]
+                      - generic [ref=e1956]:
+                        - generic [ref=e1958]:
+                          - generic [ref=e1959]: Upload image
+                          - generic [ref=e1962]:
+                            - button "Upload image" [disabled] [ref=e1964]
+                            - button [disabled] [ref=e1969] [cursor=pointer]
+                        - generic [ref=e1978]:
+                          - generic [ref=e1980]:
+                            - generic [ref=e1981]: Image alt text (image description)
+                            - generic [ref=e1986]:
+                              - textbox "Image alt text (image description)" [ref=e1987]: Compliance Engine regulatory assessment dashboard with question
+                              - generic "63 of 64 characters used": 63/64
+                          - button "Delete" [ref=e1989] [cursor=pointer]
+                    - generic [ref=e1993]:
+                      - heading "SCREENSHOT 3" [level=4] [ref=e1995]
+                      - generic [ref=e1996]:
+                        - generic [ref=e1998]:
+                          - generic [ref=e1999]: Upload image
+                          - generic [ref=e2002]:
+                            - button "Upload image" [disabled] [ref=e2004]
+                            - button [disabled] [ref=e2009] [cursor=pointer]
+                        - generic [ref=e2018]:
+                          - generic [ref=e2020]:
+                            - generic [ref=e2021]: Image alt text (image description)
+                            - generic [ref=e2026]:
+                              - textbox "Image alt text (image description)" [ref=e2027]: Compliance Engine dashboard showing Shopify compliance status
+                              - generic "61 of 64 characters used": 61/64
+                          - button "Delete" [ref=e2029] [cursor=pointer]
+                  - generic [ref=e885]:
+                    - heading "Mobile screenshots (optional)" [level=3] [ref=e887]
+                    - button "Add" [ref=e889] [cursor=pointer]
+                  - generic [ref=e901]:
+                    - heading "Point of Sale screenshots (optional)" [level=3] [ref=e903]
+                    - button "Add" [ref=e905] [cursor=pointer]
+                - paragraph [ref=e914]: By uploading an image, you confirm that you have the rights to use all materials in your app icons, screenshots, and previews, and any account information displayed is fictional and not data from a real person.
+            - generic [ref=e916]:
+              - generic [ref=e918]:
+                - heading "Integrations (optional)" [level=2] [ref=e919]
+                - generic [ref=e921]:
+                  - generic [ref=e922]: List any services or devices that your app integrates with.
+                  - heading "DO" [level=3] [ref=e923]
+                  - list [ref=e925]:
+                    - listitem [ref=e926]: Include a maximum of 6
+                    - listitem [ref=e927]:
+                      - text: Follow the
+                      - link "integrations guidelines" [ref=e928] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/requirements#7-integrations
+                  - heading "DON'T" [level=3] [ref=e929]
+                  - list [ref=e931]:
+                    - listitem [ref=e932]: Include Shopify
+              - generic [ref=e938]:
+                - generic [ref=e939]: Integrations
+                - generic [ref=e942]:
+                  - generic [ref=e944]:
+                    - textbox "Integrations" [ref=e945]
+                    - generic "0 of 30 characters used": 0/30
+                  - button "Add" [ref=e947] [cursor=pointer]
+            - generic [ref=e956]:
+              - generic [ref=e958]:
+                - heading "Support" [level=2] [ref=e959]
+                - paragraph [ref=e963]:
+                  - text: Let merchants know how to get in touch. Certain contact information is also used for your
+                  - link "business imprint" [ref=e964] [cursor=pointer]:
+                    - /url: https://help.shopify.com/en/partners/faq/business-imprint
+                  - text: .
+              - generic [ref=e967]:
+                - generic [ref=e968]:
+                  - generic [ref=e970]:
+                    - paragraph [ref=e972]: Preferred support channel
+                    - paragraph [ref=e974]: Will be linked prominently from your app listing and the Shopify admin
+                  - group "Preferred support channel" [ref=e975]:
+                    - list [ref=e977]:
+                      - listitem [ref=e978]:
+                        - generic [ref=e980] [cursor=pointer]:
+                          - radio "Support email address" [checked] [ref=e983]
+                          - generic [ref=e985]: Support email address
+                      - listitem [ref=e986]:
+                        - generic [ref=e988] [cursor=pointer]:
+                          - radio "Support portal" [ref=e991]
+                          - generic [ref=e993]: Support portal
+                  - separator [ref=e994]
+                - generic [ref=e997]:
+                  - generic [ref=e998]: Support email address
+                  - textbox "Support email address" [ref=e1004]:
+                    - /placeholder: support@example.com
+                    - text: support@niadat.com
+                - generic [ref=e1007]:
+                  - generic [ref=e1008]: Support portal URL (optional)
+                  - textbox "Support portal URL (optional)" [ref=e1014]:
+                    - /placeholder: https://store.example.com
+                - generic [ref=e1017]:
+                  - generic [ref=e1018]: Support phone number (optional)
+                  - textbox "Support phone number (optional)" [ref=e1024]:
+                    - /placeholder: 1-555-555-5555
+                    - text: "9962212128"
+            - generic [ref=e1026]:
+              - generic [ref=e1028]:
+                - heading "Resources" [level=2] [ref=e1029]
+                - generic [ref=e1031]:
+                  - generic [ref=e1032]:
+                    - paragraph [ref=e1033]: Share a link to your privacy policy so merchants can learn how their data is being used.
+                    - paragraph [ref=e1034]: Include links to additional resources (like FAQs, articles, and tutorials) to help merchants self-serve issues.
+                  - heading "DO" [level=3] [ref=e1035]
+                  - list [ref=e1037]:
+                    - listitem [ref=e1038]: Make sure links are up-to-date and functional
+                    - listitem [ref=e1039]:
+                      - text: Use the
+                      - link "privacy policy guidelines" [ref=e1040] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/requirements#privacy-policy-url-required
+              - generic [ref=e1043]:
+                - generic [ref=e1046]:
+                  - generic [ref=e1047]: Privacy policy URL
+                  - generic [ref=e1052]:
+                    - textbox "Privacy policy URL" [ref=e1053]:
+                      - /placeholder: https://example.com/privacy
+                      - text: https://niadat.com/privacy
+                    - generic "26 of 255 characters used": 26/255
+                - generic [ref=e1056]:
+                  - generic [ref=e1057]: Developer website (optional)
+                  - textbox "Developer website (optional)" [ref=e1063]:
+                    - /placeholder: https://example.com
+                    - text: https://niadat.com
+                - generic [ref=e1066]:
+                  - generic [ref=e1067]: FAQ (optional)
+                  - textbox "FAQ (optional)" [ref=e1073]:
+                    - /placeholder: https://faq.example.com
+                    - text: https://niadat.com/faq
+                - generic [ref=e1076]:
+                  - generic [ref=e1077]: Changelog (optional)
+                  - textbox "Changelog (optional)" [ref=e1083]:
+                    - /placeholder: https://store.example.com
+                    - text: https://niadat.com/changelog
+                - generic [ref=e1086]:
+                  - generic [ref=e1087]: Tutorial (optional)
+                  - textbox "Tutorial (optional)" [ref=e1093]:
+                    - /placeholder: https://store.example.com
+                - generic [ref=e1096]:
+                  - generic [ref=e1097]: Additional app documentation (optional)
+                  - textbox "Additional app documentation (optional)" [ref=e1103]:
+                    - /placeholder: https://store.example.com
+          - generic [ref=e1105]:
+            - heading "Pricing details" [level=2] [ref=e1106]
+            - paragraph
+          - generic [ref=e1109]:
+            - generic [ref=e1111]:
+              - heading [level=2]
+              - paragraph [ref=e1114]: For each public plan, add a descriptive display name and briefly describe its top features.
+            - generic [ref=e1115]:
+              - generic [ref=e1119]:
+                - generic [ref=e1120]:
+                  - generic [ref=e1121]:
+                    - paragraph [ref=e1122]: 1 public plan
+                    - paragraph [ref=e1123]: (plus 3 private plans)
+                  - paragraph [ref=e1124]: Changes to prices and billing cycles will be updated automatically
+                - button "Manage" [ref=e1125] [cursor=pointer]
+              - generic [ref=e2034]:
+                - generic [ref=e2036]:
+                  - generic [ref=e2037]:
+                    - paragraph [ref=e2039]: free
+                    - button "Edit" [ref=e2040] [cursor=pointer]
+                  - paragraph [ref=e2043]: Free
+                - generic [ref=e2046]:
+                  - generic [ref=e2047]: Display name
+                  - generic [ref=e2052]:
+                    - textbox "Display name" [ref=e2053]: Niadat
+                    - generic "6 of 18 characters used": 6/18
+                - generic [ref=e2058]:
+                  - heading "0 top features (8 remaining, optional)" [level=3] [ref=e2060]
+                  - button "Add" [ref=e2061] [cursor=pointer]
+              - generic [ref=e1168]:
+                - generic [ref=e1169]: Provide a URL where merchants can find more pricing information (optional)
+                - textbox "Provide a URL where merchants can find more pricing information (optional)" [ref=e1175]:
+                  - /placeholder: https://example.com/pricing
+              - generic [ref=e1182] [cursor=pointer]:
+                - checkbox "I have approval to charge merchants outside of the Shopify Billing API" [ref=e1185]
+                - generic [ref=e1187]: I have approval to charge merchants outside of the Shopify Billing API
+          - generic [ref=e1189]:
+            - heading "App discovery content" [level=2] [ref=e1190]
+            - paragraph [ref=e1191]: This content supports discoverability of your app outside of your listing page. It’ll also help merchants compare their options in places where your app might appear alongside similar apps - such as in search results or among featured apps.
+          - generic [ref=e1192]:
+            - generic [ref=e1194]:
+              - generic [ref=e1196]:
+                - heading "App card subtitle" [level=2] [ref=e1197]
+                - generic [ref=e1199]:
+                  - generic [ref=e1200]:
+                    - paragraph [ref=e1201]: Your app card appears in Shopify App Store search results and app recommendations.
+                    - paragraph [ref=e1202]: These are almost always viewed alongside other apps. A subtitle helps merchants quickly understand your app and what sets it apart from others. It should encourage merchants to want to visit your listing page to learn more.
+                    - paragraph [ref=e1203]: "Note: Your app card title will be your app name."
+                  - heading "DO" [level=3] [ref=e1204]
+                  - list [ref=e1206]:
+                    - listitem [ref=e1207]: Briefly summarize your app and unique benefits
+                    - listitem [ref=e1208]: Craft it as a sentence so it’s easy to read
+                    - listitem [ref=e1209]:
+                      - text: Follow the
+                      - link "app card subtitle guidelines" [ref=e1210] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/requirements#1-app-card-subtitle
+                  - heading "DON'T" [level=3] [ref=e1211]
+                  - list [ref=e1213]:
+                    - listitem [ref=e1214]: Use generic marketing language
+                    - listitem [ref=e1215]: Add unnecessary keywords
+              - generic [ref=e1221]:
+                - generic [ref=e1222]: Subtitle
+                - generic [ref=e1227]:
+                  - textbox "Subtitle" [ref=e1228]:
+                    - /placeholder: What sets your app apart?
+                    - text: Consent + DSR + PII + Dashboard + Trust Score in one app
+                  - generic "56 of 62 characters used": 56/62
+            - generic [ref=e1230]:
+              - generic [ref=e1232]:
+                - heading "App store search terms" [level=2] [ref=e1233]
+                - generic [ref=e1235]:
+                  - generic [ref=e1236]: Add search terms that fit your app’s description. This makes it easier for merchants to find your app in a Shopify App Store search.
+                  - heading "DO" [level=3] [ref=e1237]
+                  - list [ref=e1239]:
+                    - listitem [ref=e1240]: Add a minimum of 1 term, maximum of 5
+                    - listitem [ref=e1241]: Use complete words
+                    - listitem [ref=e1242]:
+                      - text: Follow the
+                      - link "search terms guidelines" [ref=e1243] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/requirements#2-search-terms
+                  - heading "DON'T" [level=3] [ref=e1244]
+                  - list [ref=e1246]:
+                    - listitem [ref=e1247]: Include “Shopify” in your terms
+                    - listitem [ref=e1248]: List your competitors as a term
+                    - listitem [ref=e1249]: Convey more than one idea in a single term
+              - generic [ref=e1252]:
+                - generic [ref=e1255]:
+                  - generic [ref=e1256]: Search terms
+                  - generic [ref=e1259]:
+                    - generic [ref=e1261]:
+                      - textbox "Search terms" [ref=e1262]
+                      - generic "0 of 20 characters used": 0/20
+                    - button "Add" [ref=e1264] [cursor=pointer]
+                - generic [ref=e1273]:
+                  - generic [ref=e1275]:
+                    - generic "gdpr, dpdp, ccpa" [ref=e1276]
+                    - button "Remove gdpr, dpdp, ccpa" [ref=e1277] [cursor=pointer]
+                  - generic [ref=e1283]:
+                    - generic "compliance, privacy" [ref=e1284]
+                    - button "Remove compliance, privacy" [ref=e1285] [cursor=pointer]
+                  - generic [ref=e1291]:
+                    - generic "consent, cookie" [ref=e1292]
+                    - button "Remove consent, cookie" [ref=e1293] [cursor=pointer]
+                  - generic [ref=e1299]:
+                    - generic "DSR, PII" [ref=e1300]
+                    - button "Remove DSR, PII" [ref=e1301] [cursor=pointer]
+            - generic [ref=e1307]:
+              - generic [ref=e1309]:
+                - heading "Web search content (optional)" [level=2] [ref=e1310]
+                - generic [ref=e1312]:
+                  - generic [ref=e1313]: Provide SEO content that you want to feed to Google and other search engines. This content helps the search engines to understand the purpose of your app listing page and to connect it to relevant search questions.
+                  - heading "DO" [level=3] [ref=e1314]
+                  - list [ref=e1316]:
+                    - listitem [ref=e1317]:
+                      - text: Follow the
+                      - link "web search content guidelines" [ref=e1318] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/requirements#3-web-search-content
+              - generic [ref=e1321]:
+                - generic [ref=e1324]:
+                  - generic [ref=e1325]: Title tag
+                  - generic [ref=e1330]:
+                    - textbox "Title tag" [ref=e1331]: Compliance Engine — Consent, DSR,PII & Privacy Compliance
+                    - generic "57 of 60 characters used": 57/60
+                - generic [ref=e1334]:
+                  - generic [ref=e1335]: Meta description
+                  - generic [ref=e1340]:
+                    - textbox "Meta description" [ref=e1341]: All-in-one compliance for Shopify stores. Cookie consent, data subject requests, PII scanning, trust score, and audit reports. GDPR & DPDP ready.
+                    - generic "145 of 160 characters used": 145/160
+          - generic [ref=e1343]:
+            - heading "Install requirements" [level=2] [ref=e1344]
+            - paragraph [ref=e1345]:
+              - generic [ref=e1346]:
+                - text: If your app only works for certain merchants, clarify
+                - link "those specifications" [ref=e1347] [cursor=pointer]:
+                  - /url: https://shopify.dev/docs/apps/store/requirements#f-merchant-install-requirements
+                - text: . This will help you reduce uninstalls and negative reviews from merchants who can’t benefit from your app.
+          - generic [ref=e1348]:
+            - generic [ref=e1350]:
+              - generic [ref=e1352]:
+                - heading "Sales channel requirements" [level=2] [ref=e1353]
+                - generic [ref=e1355]:
+                  - paragraph [ref=e1356]:
+                    - text: Specify if your app requires the
+                    - link "Online Store" [ref=e1357] [cursor=pointer]:
+                      - /url: https://shopify.dev/docs/apps/build/online-store
+                    - text: or
+                    - link "Shopify POS" [ref=e1358] [cursor=pointer]:
+                      - /url: https://shopify.dev/docs/apps/build/pos
+                    - text: sales channels to work.
+                  - heading "DO" [level=3] [ref=e1359]
+                  - list [ref=e1361]:
+                    - listitem [ref=e1362]:
+                      - text: Select Online Store if your app includes
+                      - link "theme app extensions" [ref=e1363] [cursor=pointer]:
+                        - /url: https://shopify.dev/docs/apps/build/online-store/theme-app-extensions
+                    - listitem [ref=e1364]:
+                      - text: Select Online Store if your app involves
+                      - link "editing theme assets" [ref=e1365] [cursor=pointer]:
+                        - /url: https://shopify.dev/docs/api/admin-graphql/latest/mutations/themeFilesUpsert
+              - generic [ref=e1370]:
+                - generic [ref=e1372] [cursor=pointer]:
+                  - radio "My app requires" [checked] [ref=e1375]
+                  - generic [ref=e1377]: My app requires
+                - generic [ref=e1380]:
+                  - generic [ref=e1382] [cursor=pointer]:
+                    - checkbox "Shopify Online Store" [checked] [ref=e1385]
+                    - link "Shopify Online Store" [ref=e1389]:
+                      - /url: https://shopify.dev/docs/apps/online-store
+                  - generic [ref=e1391] [cursor=pointer]:
+                    - checkbox "Shopify POS" [ref=e1394]
+                    - link "Shopify POS" [ref=e1398]:
+                      - /url: https://shopify.dev/docs/apps/pos
+                - generic [ref=e1400] [cursor=pointer]:
+                  - radio "My app doesn't require the Shopify Online Store or Shopify POS" [ref=e1403]
+                  - generic [ref=e1405]: My app doesn't require the Shopify Online Store or Shopify POS
+            - generic [ref=e1407]:
+              - generic [ref=e1409]:
+                - heading "Geographic requirements (optional)" [level=2] [ref=e1410]
+                - generic [ref=e1412]:
+                  - text: If your app only works in specific geographic regions or with specific currencies, specify the list of countries/regions or currencies that are supported.
+                  - heading "DO" [level=3] [ref=e1413]
+                  - list [ref=e1415]:
+                    - listitem [ref=e1416]:
+                      - text: Follow the
+                      - link "geographic requirements guidelines" [ref=e1417] [cursor=pointer]:
+                        - /url: https://shopify.dev/apps/store/requirements#2-geography-requirements
+              - generic [ref=e1423]:
+                - generic [ref=e1425] [cursor=pointer]:
+                  - checkbox "Merchant's business address must be in a specific country/region" [ref=e1428]
+                  - generic [ref=e1430]: Merchant's business address must be in a specific country/region
+                - generic [ref=e1432] [cursor=pointer]:
+                  - checkbox "Merchant must ship to a specific country/region" [ref=e1435]
+                  - generic [ref=e1437]: Merchant must ship to a specific country/region
+                - generic [ref=e1439] [cursor=pointer]:
+                  - checkbox "Merchant must accept specific currencies" [ref=e1442]
+                  - generic [ref=e1444]: Merchant must accept specific currencies
+          - generic [ref=e1446]:
+            - heading "Tracking information" [level=2] [ref=e1447]
+            - paragraph [ref=e1448]:
+              - generic [ref=e1449]:
+                - text: Provide tracking information to understand engagement on your app listing.
+                - link "Learn more about tracking your app listing traffic" [ref=e1450] [cursor=pointer]:
+                  - /url: https://shopify.dev/docs/apps/store/success/marketing/marketing-internally/tracking-your-listing-traffic
+          - generic [ref=e1451]:
+            - generic [ref=e1453]:
+              - generic [ref=e1455]:
+                - heading "Google analytics code (optional)" [level=2] [ref=e1456]
+                - generic [ref=e1458]:
+                  - generic [ref=e1459]: To track page views for your app listing enter your Measurement ID. To track both listing and app installs enter Measurement ID and API Secret.
+                  - link "Learn how to setup Google Analytics for an app" [ref=e1461] [cursor=pointer]:
+                    - /url: https://support.google.com/analytics/answer/9304153#add-tag&zippy=%2Cadd-the-google-tag-directly-to-your-web-pages
+              - generic [ref=e1464]:
+                - generic [ref=e1469]:
+                  - generic [ref=e1470]: Measurement ID
+                  - textbox "Measurement ID" [ref=e1476]:
+                    - /placeholder: G-xxx
+                - generic [ref=e1479]:
+                  - generic [ref=e1480]: API Secret
+                  - textbox "API Secret" [ref=e1486]
+            - generic [ref=e1488]:
+              - generic [ref=e1490]:
+                - heading "Google remarketing code (optional)" [level=2] [ref=e1491]
+                - generic [ref=e1493]:
+                  - text: To add Google remarketing code to your app listing, enter the number that follows "var google_conversion_id = " in the remarketing tag you received from Google. We do not currently support specific-tag remarketing lists.
+                  - link "Learn about Google remarketing" [ref=e1494] [cursor=pointer]:
+                    - /url: https://support.google.com/google-ads/answer/2453998
+              - generic [ref=e1502]:
+                - generic [ref=e1503]: Google conversion ID
+                - textbox "Google conversion ID" [ref=e1509]:
+                  - /placeholder: google_conversion_id
+            - generic [ref=e1511]:
+              - generic [ref=e1513]:
+                - heading "Facebook Pixel (optional)" [level=2] [ref=e1514]
+                - generic [ref=e1516]:
+                  - text: To add Facebook Pixel tracking to your app listing, enter the ID number for your app from the Facebook Event Manager. To track both listing and app installs, enter the Pixel ID and Access Token.
+                  - link "Learn about Facebook pixels" [ref=e1517] [cursor=pointer]:
+                    - /url: https://www.facebook.com/business/help/952192354843755?id=1205376682832142
+              - generic [ref=e1520]:
+                - generic [ref=e1525]:
+                  - generic [ref=e1526]: Pixel ID
+                  - textbox "Pixel ID" [ref=e1532]:
+                    - /placeholder: facebook_pixel_id
+                - generic [ref=e1535]:
+                  - generic [ref=e1536]: Access Token
+                  - textbox "Access Token" [ref=e1542]
+          - generic [ref=e1544]:
+            - heading "Contact information" [level=2] [ref=e1545]
+            - paragraph
+          - generic [ref=e1546]:
+            - generic [ref=e1548]:
+              - generic [ref=e1550]:
+                - heading "Merchant review email" [level=2] [ref=e1551]
+                - generic [ref=e1552]: When a merchant reviews your app or updates an existing review, you’ll be notified at this email address.
+              - generic [ref=e1559]:
+                - generic [ref=e1560]: Email address
+                - textbox "Email address" [ref=e1566]: madan@niadat.com
+            - generic [ref=e1568]:
+              - generic [ref=e1570]:
+                - heading "App submission email" [level=2] [ref=e1571]
+                - generic [ref=e1573]:
+                  - generic [ref=e1574]: We’ll communicate with you at this email address during the app testing process.
+                  - heading "DO" [level=3] [ref=e1575]
+                  - list [ref=e1577]:
+                    - listitem [ref=e1578]: "Prevent our emails from going to spam by adding the following to your allowlist: noreply@shopify.com"
+              - generic [ref=e1582]:
+                - generic [ref=e1583]: Email address
+                - textbox "Email address" [ref=e1589]: madan.annavarapu@gmail.com
+          - generic [ref=e1591]:
+            - heading "App testing information" [level=2] [ref=e1592]
+            - paragraph [ref=e1593]: This allows us to test your app to make sure it’s reliable, performs as expected, and meets our guidelines.
+          - generic [ref=e1594]:
+            - generic [ref=e1596]:
+              - generic [ref=e1598]:
+                - heading "Test account" [level=2] [ref=e1599]
+                - generic [ref=e1601]:
+                  - paragraph [ref=e1602]: Provide login information for a test account that gives us end-to-end access to your app.
+                  - paragraph [ref=e1603]: If your app includes features that require separate login (like access to a marketplace), include account information for those.
+                  - heading "DO" [level=3] [ref=e1604]
+                  - list [ref=e1606]:
+                    - listitem [ref=e1607]: Provide login information for all accounts needed to access the app
+                    - listitem [ref=e1608]: Add as many accounts as you need to
+                  - heading "DON'T" [level=3] [ref=e1609]
+                  - list [ref=e1611]:
+                    - listitem [ref=e1612]: Provide accounts that require Google single sign-on
+                    - listitem [ref=e1613]: Provide accounts that require two factor authentication, unless it's unavoidable
+                    - listitem [ref=e1614]: Provide credentials for any Shopify test stores
+              - generic [ref=e1617]:
+                - generic [ref=e1621] [cursor=pointer]:
+                  - checkbox "My app doesn't require an account to use it" [ref=e1624]
+                  - generic [ref=e1626]: My app doesn't require an account to use it
+                - generic [ref=e1627]:
+                  - separator [ref=e1628]
+                  - generic [ref=e1629]:
+                    - generic [ref=e1631]:
+                      - heading "Login details" [level=2] [ref=e1633]
+                      - button "Add account" [ref=e1635] [cursor=pointer]
+                    - generic [ref=e2071]:
+                      - generic [ref=e2074]:
+                        - generic [ref=e2075]: Username
+                        - textbox "Username" [ref=e2081]: shopify-review@niadat.com
+                      - generic [ref=e2084]:
+                        - generic [ref=e2085]: Password
+                        - generic [ref=e2090]:
+                          - textbox "Password Hide text" [ref=e2091]: TestPass123!
+                          - button "Hide text" [ref=e2094] [cursor=pointer]
+                      - generic [ref=e2104]:
+                        - generic [ref=e2105]: Account description
+                        - generic [ref=e2110]:
+                          - textbox "Account description" [ref=e2111]:
+                            - /placeholder: Indicate if this is to access the app, or a feature in the app
+                            - text: Test account to access the Compliance Engine dashboard, run website scans, manage consent widgets, handle DSRs, scan for PII, view trust score, and test all 5 services.
+                          - generic "168 of 255 characters used": 168/255
+                      - button "Delete account" [ref=e2117] [cursor=pointer]
+            - generic [ref=e1695]:
+              - generic [ref=e1697]:
+                - heading "Screencast URL" [level=2] [ref=e1698]
+                - generic [ref=e1700]:
+                  - generic [ref=e1701]: Video demo that shows how to use your app, including onboarding flow and core functionality.
+                  - heading "DO" [level=3] [ref=e1702]
+                  - list [ref=e1704]:
+                    - listitem [ref=e1705]: Demonstrate main features
+                    - listitem [ref=e1706]: Show the customer flow and the merchant flow
+                    - listitem [ref=e1707]: Aim for a 3 to 8 minute video
+                    - listitem [ref=e1708]: Link to YouTube or a video file that opens without a sign-in
+                  - heading "DON'T" [level=3] [ref=e1709]
+                  - list [ref=e1711]:
+                    - listitem [ref=e1712]: Include loud background noises
+                    - listitem [ref=e1713]: Link to Google Drive or Vimeo, which we can’t open
+              - generic [ref=e1717]:
+                - generic [ref=e1718]: URL
+                - generic [ref=e1723]:
+                  - textbox "URL" [invalid] [ref=e1724]:
+                    - /placeholder: https://example.com/screencast
+                    - text: https://niadat.com/screencast.webm
+                  - generic "34 of 255 characters used": 34/255
+                - generic [ref=e2120]: Screencast url can't be blank
+            - generic [ref=e1735]:
+              - generic [ref=e1737]:
+                - heading "Testing instructions" [level=2] [ref=e1738]
+                - generic [ref=e1740]:
+                  - generic [ref=e1741]: Any additional information to help us successfully test the full app.
+                  - heading "DO" [level=3] [ref=e1742]
+                  - list [ref=e1744]:
+                    - listitem [ref=e1745]: Provide step-by-step instructions
+                    - listitem [ref=e1746]: Use bullet points or numbered steps
+                    - listitem [ref=e1747]: Provide any app-specific settings
+                    - listitem [ref=e1748]: Be concise and clear
+                  - heading "DON'T" [level=3] [ref=e1749]
+                  - list [ref=e1751]:
+                    - listitem [ref=e1752]: Submit a long block of text
+              - generic [ref=e1756]:
+                - generic [ref=e1757]: Instruction notes
+                - generic [ref=e1762]:
+                  - textbox "Instruction notes" [ref=e1763]:
+                    - /placeholder: "Example: \n\nTo test this app:\n 1. Log in to https://example.com/app\n 2. Enter test app credentials\n 3. Click 'Get Started'\n 4. Enter the following URL: https://example.com/url"
+                    - text: "To test this app: 1. Install the app on a development store from your Partner Dashboard (or open it from the store's Apps menu), then approve the OAuth request (scopes: read_customers, write_customers, read_orders). The app opens embedded in the Shopify admin. 2. Dashboard tab: compliance score, app inventory, and alerts overview. 3. Scanner tab: click \"Run Compliance Scan\" to scan the store's apps and list findings by severity. 4. Consent tab: create and verify a consent record; use \"Verify Implementation\" to re-scan the site. 5. DSR tab: create a data subject request (export or delete), advance it through its status lifecycle, and download the CSV/PDF data package. 6. Settings tab: organization and integration settings. 7. GDPR verification: POST endpoints under /webhooks/shopify verify HMAC signatures; unsigned test requests are rejected with 401. Test account: shopify-review@niadat.com / TestPass123! (see Test account section) gives end-to-end access to the platform dashboard at https://niadat.com."
+                  - generic "1019 of 2800 characters used": 1019/2800
+          - generic [ref=e1766]:
+            - button "Save" [disabled]
+  - generic [ref=e2130]:
+    - generic [ref=e2131]: App listing saved
+    - button [ref=e2133] [cursor=pointer]

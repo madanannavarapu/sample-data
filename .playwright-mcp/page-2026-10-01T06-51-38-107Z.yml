@@ -1,0 +1,29 @@
+- generic [ref=f1e3]:
+  - generic [ref=f1e4]:
+    - status:
+      - paragraph [ref=f1e5]
+    - generic [ref=f1e8]:
+      - heading "App Orchestrator" [level=1] [ref=f1e10]
+      - paragraph [ref=f1e12]: Enterprise Shopify App Stack Audit & Governance Platform
+  - generic [ref=f1e14]:
+    - tablist [ref=f1e22]:
+      - tab "Dashboard" [ref=f1e23] [cursor=pointer]
+      - tab "Scanner" [active] [selected] [ref=f1e26] [cursor=pointer]
+      - tab "Consent" [ref=f1e29] [cursor=pointer]
+      - tab "DSR" [ref=f1e32] [cursor=pointer]
+      - tab "Settings" [ref=f1e35] [cursor=pointer]
+    - generic [ref=f1e164]:
+      - button "Run Compliance Scan" [ref=f1e166] [cursor=pointer]
+      - generic [ref=f1e168]:
+        - generic [ref=f1e170]:
+          - heading "High Severity" [level=3] [ref=f1e171]
+          - paragraph [ref=f1e172]: "0"
+        - generic [ref=f1e174]:
+          - heading "Medium Severity" [level=3] [ref=f1e175]
+          - paragraph [ref=f1e176]: "0"
+        - generic [ref=f1e178]:
+          - heading "Low Severity" [level=3] [ref=f1e179]
+          - paragraph [ref=f1e180]: "0"
+      - generic [ref=f1e182]:
+        - heading "Findings" [level=3] [ref=f1e183]
+        - paragraph [ref=f1e184]: No compliance findings. Run a scan to check your apps.

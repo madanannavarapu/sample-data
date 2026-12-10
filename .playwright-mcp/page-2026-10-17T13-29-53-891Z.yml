@@ -1,0 +1,199 @@
+- generic [ref=f9e4]:
+  - generic [ref=f9e5]:
+    - generic:
+      - status
+  - generic [ref=f9e6]:
+    - progressbar "Page loading bar"
+    - generic [ref=f9e21]:
+      - generic [ref=f9e22]:
+        - generic:
+          - status
+      - generic [ref=f9e24]:
+        - link "Skip to content":
+          - /url: "#AppFrameMain"
+          - strong:
+            - generic: Skip to content
+        - generic [ref=f9e25]:
+          - generic "Navigation" [ref=f9e26]:
+            - generic [ref=f9e27]:
+              - generic [ref=f9e30]:
+                - generic [ref=f9e31]:
+                  - img "Shopify" [ref=f9e33] [cursor=pointer]
+                  - button "Collapse navigation" [expanded] [ref=f9e38] [cursor=pointer]
+                - button "Search" [ref=f9e45] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f9e52]: Ctrl K
+              - navigation [ref=f9e54]:
+                - generic [ref=f9e56]:
+                  - generic [ref=f9e63]:
+                    - list [ref=f9e65]:
+                      - listitem [ref=f9e66]:
+                        - link "Home" [ref=f9e69] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store
+                      - listitem [ref=f9e77]:
+                        - link "Orders 5" [ref=f9e80] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/orders
+                          - generic [ref=f9e86]: Orders
+                          - generic [ref=f9e87]: "5"
+                      - listitem [ref=f9e94]:
+                        - link "Products" [ref=f9e97] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/products
+                      - listitem [ref=f9e106]:
+                        - link "Customers" [ref=f9e109] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/customers
+                      - listitem [ref=f9e117]:
+                        - link "Growth" [ref=f9e120] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/growth
+                      - listitem [ref=f9e129]:
+                        - link "Discounts" [ref=f9e132] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/discounts
+                      - listitem [ref=f9e142]:
+                        - link "Content" [ref=f9e145] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/content/metaobjects
+                      - listitem [ref=f9e154]:
+                        - link "Markets" [ref=f9e157] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/markets
+                      - listitem [ref=f9e168]:
+                        - link "Finance" [ref=f9e171] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/finance
+                      - listitem [ref=f9e179]:
+                        - link "Analytics" [ref=f9e182] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/analytics
+                    - list [ref=f9e191]:
+                      - listitem [ref=f9e192]:
+                        - button "Sales channels" [ref=f9e194] [cursor=pointer]
+                        - list [ref=f9e199]:
+                          - button [ref=f9e200]:
+                            - list [ref=f9e201]:
+                              - listitem [ref=f9e202]:
+                                - link "Online Store" [ref=f9e205] [cursor=pointer]:
+                                  - /url: /store/compliance-engine-test-store/themes?appLoadId=ad1416f3-df17-44c7-99e1-224b3d88a2e3
+                          - button [ref=f9e210]:
+                            - list [ref=f9e211]:
+                              - listitem [ref=f9e212]:
+                                - link "Agentic" [ref=f9e215] [cursor=pointer]:
+                                  - /url: /store/compliance-engine-test-store/apps/agentic?appLoadId=c5fef4ca-e517-41a0-a8c2-bfeb1a8cb0f5
+                        - status [ref=f9e220]
+                      - listitem [ref=f9e221]:
+                        - button "Apps" [ref=f9e223] [cursor=pointer]
+                        - list [ref=f9e228]:
+                          - listitem [ref=f9e229]:
+                            - list [ref=f9e230]:
+                              - listitem [ref=f9e231]:
+                                - generic [ref=f9e233]:
+                                  - link "Compliance Engine" [ref=f9e234] [cursor=pointer]:
+                                    - /url: /store/compliance-engine-test-store/apps/compliance-engine-2?appLoadId=0ac8a147-c9f1-474b-ab0b-246f440797b8
+                                  - button "Pin to your navigation" [ref=f9e240] [cursor=pointer]: •
+                        - status [ref=f9e246]
+                  - list [ref=f9e248]:
+                    - listitem [ref=f9e249]:
+                      - link "Settings" [ref=f9e252] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store/settings
+                    - listitem [ref=f9e260]:
+                      - generic [ref=f9e261]:
+                        - generic [ref=f9e263]:
+                          - button "Madan Mohan" [ref=f9e270] [cursor=pointer]:
+                            - generic [ref=f9e274]:
+                              - img "Compliance Engine Test Store" [ref=f9e279]:
+                                - generic [ref=f9e280]: CS
+                              - paragraph [ref=f9e282]: Compliance Engine Test Store
+                              - generic [ref=f9e283]: dev
+                          - generic:
+                            - generic:
+                              - generic:
+                                - generic: NiaDat
+                                - generic: View Dev Dashboard
+                                - generic: View Partner Dashboard
+                                - generic: dev
+                                - generic: Recent stores
+                        - generic [ref=f9e285]:
+                          - button "Alerts Feed - 0 unread alerts" [ref=f9e291] [cursor=pointer]
+                          - generic:
+                            - generic:
+                              - generic:
+                                - generic: Mark all as read
+                                - generic: Alerts about your store and account will show here
+          - main [ref=f9e300]:
+            - generic [ref=f9e305]:
+              - generic [ref=f9e307]:
+                - heading "Compliance Engine" [level=1] [ref=f9e322]
+                - button "More actions" [ref=f9e327] [cursor=pointer]
+              - iframe [ref=f9e337]:
+                - generic [ref=f10e3]:
+                  - generic [ref=f10e4]:
+                    - status:
+                      - paragraph [ref=f10e5]
+                    - generic [ref=f10e8]:
+                      - heading "App Orchestrator" [level=1] [ref=f10e10]
+                      - paragraph [ref=f10e12]: Enterprise Shopify App Stack Audit & Governance Platform
+                  - generic [ref=f10e14]:
+                    - tablist [ref=f10e22]:
+                      - tab "Dashboard" [selected] [ref=f10e23] [cursor=pointer]
+                      - tab "Scanner" [ref=f10e26] [cursor=pointer]
+                      - tab "Consent" [ref=f10e29] [cursor=pointer]
+                      - tab "DSR" [ref=f10e32] [cursor=pointer]
+                      - tab "Settings" [ref=f10e35] [cursor=pointer]
+                    - generic [ref=f10e39]:
+                      - generic [ref=f10e40]:
+                        - generic [ref=f10e42]:
+                          - heading "App Inventory" [level=3] [ref=f10e43]
+                          - paragraph [ref=f10e44]: "0"
+                          - paragraph [ref=f10e45]: 0 active · $0.00/mo
+                        - generic [ref=f10e47]:
+                          - heading "Compliance" [level=3] [ref=f10e48]
+                          - paragraph [ref=f10e49]: "0"
+                          - paragraph [ref=f10e50]: 0 high · 0 med · 0 low
+                        - generic [ref=f10e52]:
+                          - heading "Potential Savings" [level=3] [ref=f10e53]
+                          - paragraph [ref=f10e54]: $0.00/mo
+                          - paragraph [ref=f10e55]: $0/yr total spend
+                      - generic [ref=f10e56]:
+                        - generic [ref=f10e59]:
+                          - heading "Top Costly Apps" [level=3] [ref=f10e60]
+                          - paragraph [ref=f10e61]: Refresh your app inventory to see data.
+                        - generic [ref=f10e64]:
+                          - heading "Apps by Category" [level=3] [ref=f10e65]
+                          - paragraph [ref=f10e66]: Categorize apps to see breakdown.
+            - generic [ref=f9e338]:
+              - generic:
+                - status
+        - generic [ref=f9e339]:
+          - generic [ref=f9e340]:
+            - generic:
+              - status
+          - region "Sidekick" [ref=f9e342]:
+            - generic [ref=f9e344]:
+              - generic [ref=f9e345]:
+                - generic:
+                  - status
+              - generic [ref=f9e348]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - paragraph
+                - button "Close" [disabled] [ref=f9e349]
+              - generic [ref=f9e360]:
+                - generic [ref=f9e379]:
+                  - generic [aria-hidden]:
+                    - generic: Work with Sidekick
+                  - textbox "Work with Sidekick" [ref=f9e380]
+                - generic [ref=f9e382]:
+                  - button "Add files and more" [ref=f9e385] [cursor=pointer]
+                  - button "Voice" [ref=f9e391] [cursor=pointer]
+                  - button "Open Sidekick" [ref=f9e402] [cursor=pointer]
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic: General shortcuts
+            - generic: Adding items to your store
+            - generic: Navigating your admin panel
+            - generic: Navigating settings
+    - generic [ref=f9e409]:
+      - separator "Resize sidebar" [ref=f9e410]
+      - complementary "Sidekick" [ref=f9e411]
+    - generic:
+      - generic:
+        - generic:
+          - status
+          - alert

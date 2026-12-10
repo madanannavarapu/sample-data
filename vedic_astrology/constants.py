@@ -761,14 +761,26 @@ PLANET_GEMSTONES: Dict[Planet, Gemstone] = {
 # Planetary mantras
 PLANET_MANTRAS: Dict[Planet, str] = {
     Planet.SUN: "Om Hram Hreem Hraum Sah Suryaya Namaha",
-    Planet.MOON: "Om Shram Shreem Shraum Sah Chandramase Namaha",
-    Planet.MARS: "Om Kling Kling Kling Sauh Mangalaya Namaha",
+    Planet.MOON: (
+        "Om Shram Shreem Shraum Sah Chandramase Namaha (Vedic-dative paddhati) / "
+        "Om Shram Shreem Shraum Sah Chandraya Namaha (Purohit Darpan paddhati)"
+    ),
+    Planet.MARS: (
+        "Om Kram Kreem Kraum Sah Bhaumaya Namaha (Purohit Darpan / tantric triad) / "
+        "Om Kling Kling Kling Sauh Mangalaya Namaha (kāma-bīja tantric variant)"
+    ),
     Planet.MERCURY: "Om Bram Breem Broum Sah Budhaya Namaha",
     Planet.JUPITER: "Om Gram Greem Groum Sah Guruve Namaha",
     Planet.VENUS: "Om Dram Dreem Droum Sah Shukraya Namaha",
     Planet.SATURN: "Om Pram Preem Proum Sah Shanaishcharaya Namaha",
-    Planet.RAHU: "Om Raam Rahave Namaha",
-    Planet.KETU: "Om Kem Ketave Namaha",
+    Planet.RAHU: (
+        "Om Bhram Bhreem Bhraum Sah Rahave Namaha (Purohit Darpan / tantric triad) / "
+        "Om Raam Rahave Namaha (short compilation form)"
+    ),
+    Planet.KETU: (
+        "Om Sram Sreem Sraum Sah Ketave Namaha (Purohit Darpan / tantric triad) / "
+        "Om Kem Ketave Namaha (short compilation form)"
+    ),
 }
 
 # Planetary deities
@@ -1071,5 +1083,36 @@ DASHA_MEANINGS: Dict[Planet, Dict[str, str]] = {
         "reference": "BPHS Ch.36 - Mercury Mahadasha results",
     },
 }
+
+# ==================== PANCHANGA CONSTANTS (SPEC 8) ====================
+
+# 27 Nitya Yogas (Panchanga Yogas), each spanning 13°20' of Sun+Moon.
+# Standard 27 in order (Surya Siddhanta / classical Panchanga tradition).
+PANCHANGA_YOGA_NAMES: List[str] = [
+    "Vishkambha", "Priti", "Ayushmana", "Saubhagya", "Shobhana",
+    "Atiganda", "Sukarma", "Dhriti", "Shula", "Ganda",
+    "Vriddhi", "Dhruva", "Vyaghata", "Harshana", "Vajra",
+    "Siddhi", "Vyatipata", "Variyana", "Parigha", "Shiva",
+    "Siddha", "Sadhya", "Shubha", "Shukla", "Brahma",
+    "Indra", "Vaidhriti",
+]
+
+# 60 Karanas (half-Tithis), each spanning 6° of Moon-Sun separation.
+# Sequence: Kimstughna (fixed, first half of Shukla Pratipada), then the 7
+# movable Karanas (Bava..Vishti) repeated 8 times, then the 3 fixed Karanas
+# Shakuni, Chatushpada, Naga (closing the Krishna paksha at Amavasya).
+_KARANA_MOVABLE: List[str] = [
+    "Bava", "Balava", "Kaulava", "Taitila", "Gara", "Vanija", "Vishti",
+]
+KARANA_NAMES: List[str] = (
+    ["Kimstughna"] + _KARANA_MOVABLE * 8 + ["Shakuni", "Chatushpada", "Naga"]
+)
+# Fixed Karana positions (1-based) in the 60-Karana sequence.
+KARANA_FIXED_INDICES = frozenset({1, 58, 59, 60})
+
+# Vara (weekday) names, indexed by Python datetime.weekday() (Monday=0).
+VARA_NAMES: List[str] = [
+    "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+]
 
 # ==================== END OF CONSTANTS ====================

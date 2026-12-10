@@ -1,0 +1,61 @@
+- generic [ref=f2e3]:
+  - generic:
+    - link "Skip to content":
+      - /url: "#AppFrameMain"
+  - generic [ref=f2e5]:
+    - link [ref=f2e7] [cursor=pointer]:
+      - /url: /5036476
+      - img "Return to home page" [ref=f2e8]
+    - generic [ref=f2e9]:
+      - generic [ref=f2e11]:
+        - generic [ref=f2e12]: Search
+        - searchbox "Search" [ref=f2e13]
+      - button [ref=f2e18] [cursor=pointer]:
+        - link "Notifications" [ref=f2e19]:
+          - /url: /5036476/notifications
+      - button [ref=f2e26] [cursor=pointer]:
+        - img "Avatar with initials N I" [ref=f2e28]:
+          - img [ref=f2e30]:
+            - generic [ref=f2e31]: NI
+        - generic [ref=f2e32]:
+          - paragraph [ref=f2e33]: NiaDat
+          - paragraph [ref=f2e34]: Madan Mohan
+  - generic "Navigation" [ref=f2e35]:
+    - navigation [ref=f2e36]:
+      - generic [ref=f2e37]:
+        - list [ref=f2e38]:
+          - listitem [ref=f2e39]:
+            - link "Home" [ref=f2e42] [cursor=pointer]:
+              - /url: /5036476
+          - listitem [ref=f2e49]:
+            - link "Stores" [ref=f2e52] [cursor=pointer]:
+              - /url: https://dev.shopify.com/dashboard/225656886/stores
+          - listitem [ref=f2e60]:
+            - link "Sales" [ref=f2e63] [cursor=pointer]:
+              - /url: /5036476/partner_leads
+          - listitem [ref=f2e70]:
+            - link "App distribution" [ref=f2e73] [cursor=pointer]:
+              - /url: /5036476/apps
+          - listitem [ref=f2e80]:
+            - link "Catalogs" [ref=f2e83] [cursor=pointer]:
+              - /url: https://dev.shopify.com/dashboard/225656886/catalogs
+          - listitem [ref=f2e92]:
+            - link "Themes" [ref=f2e95] [cursor=pointer]:
+              - /url: /5036476/themes
+        - list [ref=f2e102]:
+          - listitem [ref=f2e103]:
+            - generic [ref=f2e104]: Admin
+          - listitem [ref=f2e105]:
+            - link "Payouts" [ref=f2e108] [cursor=pointer]:
+              - /url: /5036476/payments
+          - listitem [ref=f2e115]:
+            - link "Partner settings" [ref=f2e118] [cursor=pointer]:
+              - /url: /5036476/settings
+        - list [ref=f2e125]:
+          - listitem [ref=f2e126]:
+            - link "Organization" [ref=f2e129] [cursor=pointer]:
+              - /url: https://admin.shopify.com/organization/225656886/settings/organization-account
+          - listitem [ref=f2e137]:
+            - link "Dev dashboard" [ref=f2e140] [cursor=pointer]:
+              - /url: https://dev.shopify.com/dashboard/225656886
+  - main [ref=f2e147]

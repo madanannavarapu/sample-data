@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal — College Operations Support | BIE Andhra Pradesh</title>
+<style>
+  :root{
+    --navy:#0B2E4F;
+    --navy-2:#123E68;
+    --gold:#C9A227;
+    --ink:#16232F;
+    --muted:#5A6B7B;
+    --line:#DCE4EC;
+    --bg:#F5F8FB;
+    --white:#fff;
+    --good:#1E7A46;
+    --warn:#B45309;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .deck{position:relative;height:100vh;overflow:hidden}
+  .slide{
+    position:absolute;inset:0;
+    display:none;
+    flex-direction:column;
+    padding:56px 72px 84px;
+    background:var(--white);
+    overflow-y:auto;
+  }
+  .slide.active{display:flex;animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .kicker{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;margin:0 0 10px;
+  }
+  h1{font-size:40px;line-height:1.15;margin:0 0 14px;color:var(--navy);font-weight:700;letter-spacing:-.5px}
+  h2{font-size:31px;line-height:1.2;margin:0 0 8px;color:var(--navy);font-weight:700;letter-spacing:-.4px}
+  .sub{font-size:16px;color:var(--muted);margin:0 0 26px;max-width:64ch;line-height:1.55}
+
+  .rule{height:4px;width:64px;background:var(--gold);border-radius:2px;margin:0 0 22px}
+
+  ul{margin:0 0 18px;padding:0;list-style:none}
+  li{
+    position:relative;padding:0 0 13px 30px;margin:0 0 13px;
+    font-size:17px;line-height:1.55;border-bottom:1px solid var(--line);
+  }
+  li:last-child{border-bottom:none}
+  li::before{
+    content:"";position:absolute;left:6px;top:9px;
+    width:9px;height:9px;border-radius:50%;background:var(--gold);
+  }
+  li b{color:var(--navy)}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+
+  .card{
+    background:var(--bg);border:1px solid var(--line);
+    border-radius:10px;padding:18px 20px;
+  }
+  .card h3{margin:0 0 7px;font-size:16px;color:var(--navy);font-weight:700}
+  .card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+  .card .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--navy);color:#fff;font-size:13px;font-weight:700;
+    margin-bottom:9px;
+  }
+
+  .steps{counter-reset:s;margin:0;padding:0;list-style:none}
+  .steps li{
+    counter-increment:s;border-bottom:1px solid var(--line);
+    padding:0 0 15px 52px;min-height:44px;
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:-2px;
+    width:34px;height:34px;border-radius:50%;
+    background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:700;
+  }
+
+  table{width:100%;border-collapse:collapse;font-size:15.5px}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+  th{
+    background:var(--navy);color:#fff;font-weight:600;
+    font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  }
+  th:first-child{border-radius:8px 0 0 0}
+  th:last-child{border-radius:0 8px 0 0}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--navy)}
+
+  .badge{
+    display:inline-block;padding:3px 10px;border-radius:999px;
+    font-size:12px;font-weight:700;letter-spacing:.04em;
+  }
+  .b-good{background:#E4F3EA;color:var(--good)}
+  .b-warn{background:#FDF0E0;color:var(--warn)}
+  .b-info{background:#E7EEF6;color:var(--navy)}
+
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 20px}
+  .metric{background:var(--navy);color:#fff;border-radius:10px;padding:18px 16px;text-align:center}
+  .metric .v{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-1px}
+  .metric .l{font-size:12.5px;opacity:.82;margin-top:6px;line-height:1.35}
+
+  .example{
+    background:var(--bg);border-left:4px solid var(--gold);
+    border-radius:0 10px 10px 0;padding:18px 22px;margin:0 0 16px;
+  }
+  .example .tag{
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;margin:0 0 7px;
+  }
+  .example .outcome{
+    margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:15.5px;color:var(--navy);font-weight:600;
+  }
+
+  .callout{
+    background:var(--navy);color:#fff;border-radius:12px;
+    padding:26px 30px;margin:0 0 20px;
+  }
+  .callout p{margin:0;font-size:19px;line-height:1.55}
+  .callout .lbl{
+    font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;margin:0 0 9px;
+  }
+
+  .note{
+    margin-top:auto;padding-top:18px;font-size:12.5px;
+    color:var(--muted);border-top:1px solid var(--line);
+  }
+  .note b{color:var(--navy)}
+
+  .placeholder{background:#FFF6DC;border-bottom:2px dotted var(--gold);padding:0 3px}
+
+  /* cover */
+  .cover{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;justify-content:center;
+  }
+  .cover h1{color:#fff;font-size:46px;max-width:20ch}
+  .cover .kicker{color:var(--gold)}
+  .cover .sub{color:rgba(255,255,255,.8);font-size:17px}
+  .cover .logo{
+    display:inline-block;border:1.5px solid rgba(255,255,255,.35);
+    border-radius:8px;padding:10px 16px;font-size:12.5px;
+    color:rgba(255,255,255,.7);margin-bottom:30px;letter-spacing:.06em;
+  }
+  .cover .meta{
+    margin-top:34px;padding-top:22px;
+    border-top:1px solid rgba(255,255,255,.2);
+    font-size:14.5px;color:rgba(255,255,255,.75);line-height:1.8;
+  }
+
+  /* nav */
+  .nav{
+    position:fixed;left:0;right:0;bottom:0;height:56px;
+    background:rgba(255,255,255,.96);border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 24px;z-index:50;backdrop-filter:blur(6px);
+  }
+  .nav .grp{display:flex;align-items:center;gap:10px}
+  .nav button{
+    font:inherit;font-size:13.5px;font-weight:600;
+    padding:8px 16px;border-radius:7px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:var(--navy);
+  }
+  .nav button:hover{background:var(--bg)}
+  .nav button:disabled{opacity:.4;cursor:default}
+  .nav .primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .nav .primary:hover{background:var(--navy-2)}
+  .counter{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .counter b{color:var(--navy)}
+  .hint{font-size:12.5px;color:var(--muted)}
+
+  @media print{
+    .nav{display:none}
+    .deck{height:auto;overflow:visible}
+    .slide{
+      display:flex !important;position:static;
+      height:100vh;page-break-after:always;break-after:page;
+      padding:44px 56px;animation:none;
+    }
+    @page{size:A4 landscape;margin:0}
+  }
+  @media (max-width:900px){
+    .slide{padding:34px 26px 76px}
+    .g2,.g3,.g4,.metrics{grid-template-columns:1fr}
+    h1{font-size:30px}h2{font-size:25px}
+    li{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide cover active">
+    <span class="logo">[ Insert letterhead / agency logo here ]</span>
+    <p class="kicker">Proposal to the Board of Intermediate Education</p>
+    <h1>College Operations Support &amp; Query Management</h1>
+    <p class="sub">A single point of contact between BIE and every junior college — deadline compliance, query resolution, and live performance reporting.</p>
+    <div class="meta">
+      Presented by: <span class="placeholder">[ Your consultancy name ]</span><br>
+      Date: <span class="placeholder">[ DD Month YYYY ]</span> &nbsp;·&nbsp;
+      Prepared for: <span class="placeholder">[ Secretary / Commissioner, BIE ]</span>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <p class="kicker">The situation today</p>
+    <h2>Fixed deadlines, hundreds of colleges, no single record</h2>
+    <div class="rule"></div>
+    <p class="sub">Every exam cycle runs against unforgiving dates. When a window closes, it closes — and the consequences land on students.</p>
+    <ul>
+      <li><b>Colleges call, email and visit for status.</b> Fee confirmation, admission reconciliation, hall tickets, marks entry — most of it is "where does this stand?"</li>
+      <li><b>Issues surface after the deadline, not before.</b> By the time a college reports a problem, the window has often already closed.</li>
+      <li><b>Staff absorb the volume.</b> Answering the same status questions leaves less time for actual exceptions.</li>
+      <li><b>There is no consolidated record</b> of what was asked, by whom, who owned it, and when it was closed.</li>
+    </ul>
+    <div class="note"><b>Scale:</b> <span class="placeholder">[ number of affiliated colleges ]</span> colleges across <span class="placeholder">[ number of districts ]</span> districts, against <span class="placeholder">[ number of key deadlines per cycle ]</span> fixed deadlines each academic year.</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <p class="kicker">The proposal</p>
+    <h2>One line: we become the buffer between BIE and the colleges</h2>
+    <div class="rule"></div>
+    <div class="callout">
+      <p class="lbl">What changes if you grant access</p>
+      <p>Give us read-only access and one designated contact, and we become the single point of contact for every college — catching problems before deadlines, answering queries without your phone ringing, and giving management a live view of exactly where each college stands.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <h3>For BIE management</h3>
+        <p>Live visibility of compliance and pending work, plus a complete record of every college interaction.</p>
+      </div>
+      <div class="card">
+        <h3>For BIE staff</h3>
+        <p>Fewer status calls. Exceptions arrive as complete case files, not half-finished complaints.</p>
+      </div>
+      <div class="card">
+        <h3>For colleges</h3>
+        <p>One number, one inbox, one owner. Answers in hours instead of chasing for days.</p>
+      </div>
+    </div>
+    <div class="note"><b>Boundary:</b> read-only throughout. We do not enter, edit or delete any record in BIE's systems.</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <p class="kicker">Scope of work</p>
+    <h2>Five services we operate</h2>
+    <div class="rule"></div>
+    <div class="grid g2">
+      <div class="card">
+        <span class="num">1</span>
+        <h3>Single point of contact</h3>
+        <p>One inbox and one phone number for all colleges. Every query logged with a reference number, timestamp and owner.</p>
+      </div>
+      <div class="card">
+        <span class="num">2</span>
+        <h3>Deadline compliance monitoring</h3>
+        <p>We track every date in the academic calendar and report which colleges are on track, at risk, or overdue — before the date passes.</p>
+      </div>
+      <div class="card">
+        <span class="num">3</span>
+        <h3>Query resolution</h3>
+        <p>Investigated and closed by our team where possible; escalated to BIE with a complete case file where it is not.</p>
+      </div>
+      <div class="card">
+        <span class="num">4</span>
+        <h3>College performance reporting</h3>
+        <p>Weekly view of compliance by college and by district. Which colleges are performing, which need intervention.</p>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <span class="num">5</span>
+        <h3>Escalation with complete case files</h3>
+        <p>When something must go to BIE, it arrives pre-investigated: what was checked, what is missing, who is waiting, and what decision is needed. Your team starts at the decision, not at the diagnosis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <p class="kicker">Operating model</p>
+    <h2>How a query moves through us</h2>
+    <div class="rule"></div>
+    <ol class="steps">
+      <li><b>Raised by the college</b> — email, web form, or the self-service status page. No phone tag required.</li>
+      <li><b>Logged automatically</b> — timestamp, college, district, category, and a reference number issued to the college.</li>
+      <li><b>Routed to the right owner</b> — admissions, fees, attendance, hall tickets or marks, assigned by category.</li>
+      <li><b>Worked and closed</b> — or escalated to BIE as a complete case file with everything already checked.</li>
+      <li><b>Recorded on close</b> — resolution time stored against the reference number. Nothing is closed without a record.</li>
+    </ol>
+    <div class="note"><b>Why this matters:</b> the reference number is what the college quotes, what your team audits, and what management reports on. It is the audit trail the current process does not have.</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <p class="kicker">Worked example 1</p>
+    <h2>The exam fee window</h2>
+    <div class="rule"></div>
+    <div class="example">
+      <p class="tag">Three days before the window closes</p>
+      <ul>
+        <li>We run the compliance check and find <b>14 colleges</b> with incomplete fee submission.</li>
+        <li>Those 14 are contacted directly, each told <b>exactly which students or rows are outstanding</b> — not "please submit your fees."</li>
+        <li><b>11 resolve the same day.</b> The remaining 3 need help; we walk their staff through it on a call.</li>
+      </ul>
+      <p class="outcome">Result: no college misses the deadline. BIE's phones ring for genuine exceptions only.</p>
+    </div>
+    <div class="note"><b>The shift:</b> the problem is found at T-3 days, not on the morning after the deadline when it can no longer be fixed. Figures shown are illustrative.</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <p class="kicker">Worked example 2</p>
+    <h2>A student-level query — hall ticket not generated</h2>
+    <div class="rule"></div>
+    <ol class="steps">
+      <li><b>Raised:</b> a college reports that a student's hall ticket has not been generated. Reference number issued immediately.</li>
+      <li><b>Investigated:</b> we check the student record against the portal — photograph missing, fee not confirmed, or data mismatch.</li>
+      <li><b>Resolved or escalated:</b> if it is within the college's control, we resolve it with them. If it needs BIE action, it goes as a complete case file.</li>
+      <li><b>Closed:</b> the college is notified, and the resolution time is recorded against the reference.</li>
+    </ol>
+    <div class="example">
+      <p class="tag">What BIE receives when escalation is needed</p>
+      <p style="margin:0;font-size:15.5px;line-height:1.6">Student and roll number · what we already checked · the specific cause identified · what is required to resolve · who is waiting and since when · the decision needed from BIE.</p>
+      <p class="outcome">Your team is handed the answer, not the question.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <p class="kicker">Worked example 3</p>
+    <h2>Proactive deadline monitoring</h2>
+    <div class="rule"></div>
+    <p class="sub">Rather than waiting for colleges to report a problem, the compliance board shows it while there is still time to act.</p>
+    <table>
+      <thead>
+        <tr><th style="width:30%">Deadline</th><th style="width:22%">Status</th><th>Action taken</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Unit-wise marks entry</b><br><span style="font-size:13.5px;color:var(--muted)">3 days remaining</span></td>
+          <td><span class="badge b-warn">91% complete</span></td>
+          <td>9 colleges not started. Chased individually with the exact pending list.</td>
+        </tr>
+        <tr>
+          <td><b>Theory attendance submission</b><br><span style="font-size:13.5px;color:var(--muted)">2 days remaining</span></td>
+          <td><span class="badge b-warn">4 overdue</span></td>
+          <td>District-wise follow-up; 3 resolved, 1 escalated to the Joint Director.</td>
+        </tr>
+        <tr>
+          <td><b>Admission reconciliation</b><br><span style="font-size:13.5px;color:var(--muted)">10 days remaining</span></td>
+          <td><span class="badge b-good">On track</span></td>
+          <td>Monitoring only. Variance list prepared for any college showing a gap.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note"><b>For management:</b> one board, every deadline, every college — updated daily. Figures shown are illustrative.</div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <p class="kicker">Reporting</p>
+    <h2>What management sees</h2>
+    <div class="rule"></div>
+    <div class="metrics">
+      <div class="metric"><div class="v">248</div><div class="l">Queries received this week</div></div>
+      <div class="metric"><div class="v">96%</div><div class="l">Resolved within SLA</div></div>
+      <div class="metric"><div class="v">4.2h</div><div class="l">Average resolution time</div></div>
+      <div class="metric"><div class="v">7</div><div class="l">Escalations pending with BIE</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Compliance board</h3>
+        <p>Every deadline in the cycle, with colleges grouped as <b>on track</b>, <b>at risk</b>, or <b>overdue</b>. Filterable by district.</p>
+      </div>
+      <div class="card">
+        <h3>Volume and trend</h3>
+        <p>Queries received vs. resolved, day and week. Rising categories flagged before they become a pattern.</p>
+      </div>
+      <div class="card">
+        <h3>By college</h3>
+        <p>Which colleges generate the most queries and which repeatedly miss deadlines — your intervention list.</p>
+      </div>
+      <div class="card">
+        <h3>By category</h3>
+        <p>Where the friction actually is. If fee-related queries spike every cycle, that is a process to fix upstream.</p>
+      </div>
+    </div>
+    <div class="note"><b>Delivered as:</b> a live dashboard plus a written weekly report. Figures shown are illustrative.</div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide">
+    <p class="kicker">Distinction</p>
+    <h2>This is not a call centre</h2>
+    <div class="rule"></div>
+    <table>
+      <thead>
+        <tr><th style="width:26%">A call centre</th><th style="width:36%">What we operate</th><th>Why it matters to BIE</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Answers calls</td><td><b>Prevents calls</b> — self-service status and proactive notification</td><td>Volume drops instead of being absorbed</td></tr>
+        <tr><td>Reactive</td><td><b>Proactive</b> — issues found before the deadline</td><td>Missed windows become rare, not routine</td></tr>
+        <tr><td>No record</td><td><b>Every query logged</b>, owned, timed and closed</td><td>A complete audit trail, ready for review</td></tr>
+        <tr><td>Deflects</td><td><b>Resolves or escalates</b> with a complete case file</td><td>Your team starts at the decision</td></tr>
+        <tr><td>Reports call volume</td><td><b>Reports compliance and resolution time</b></td><td>Measures the outcome, not the activity</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide">
+    <p class="kicker">The gap we fill</p>
+    <h2>You currently have no record of college interactions</h2>
+    <div class="rule"></div>
+    <p class="sub">The portal records what is in the system. It does not record who asked for what, when they asked, who handled it, or how long it took.</p>
+    <ul>
+      <li><b>Every query we handle becomes a timestamped, categorised, owned record</b> — closed only when resolved.</li>
+      <li><b>Useful for audit, RTI and process review:</b> you can answer "how many admission queries came in this cycle and how long did they take?" today. Right now that answer does not exist.</li>
+      <li><b>Pattern detection:</b> repeated queries from the same college, or the same category spiking each cycle, become visible early.</li>
+      <li><b>We alter nothing in your system.</b> The record lives in ours, under your oversight.</li>
+    </ul>
+    <div class="note"><b>In short:</b> BIE keeps control of the data. We create the operational history around it.</div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide">
+    <p class="kicker">What we need</p>
+    <h2>Five things from BIE to start</h2>
+    <div class="rule"></div>
+    <ul>
+      <li><b>1. Read-only access</b> — a monitoring role, or viewer access to existing reports. Write access is neither requested nor required.</li>
+      <li><b>2. The college contact directory</b> — principal and office contacts, district-wise.</li>
+      <li><b>3. One designated BIE focal point</b> — a named officer who receives our escalations and signs off weekly.</li>
+      <li><b>4. The academic year deadline calendar</b> — every fee, attendance, marks and hall ticket date for the cycle.</li>
+      <li><b>5. A 30-minute weekly review</b> for the first month, to tune categories and escalation rules.</li>
+    </ul>
+    <div class="note"><b>Effort on your side:</b> minimal and front-loaded. After week one, the weekly review is the only standing commitment.</div>
+  </section>
+
+  <!-- 13 -->
+  <section class="slide">
+    <p class="kicker">Our commitment</p>
+    <h2>Guardrails, in writing</h2>
+    <div class="rule"></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Read-only, contractually</h3>
+        <p>Not "we promise not to edit" — an account that structurally cannot edit, delete or alter any record.</p>
+      </div>
+      <div class="card">
+        <h3>Every query logged</h3>
+        <p>Nothing handled off the record. You can audit any reference number at any time.</p>
+      </div>
+      <div class="card">
+        <h3>Named response commitments</h3>
+        <p>First response within <span class="placeholder">[ X ]</span> working hours; resolution within <span class="placeholder">[ Y ]</span>. Reported weekly against target.</p>
+      </div>
+      <div class="card">
+        <h3>Data confidentiality</h3>
+        <p>Student and college data handled under DPDP Act 2023 — purpose limitation, retention limits, and a defined breach process.</p>
+      </div>
+      <div class="card">
+        <h3>Named team</h3>
+        <p>A designated team lead as your single point of accountability, with backup cover during leave.</p>
+      </div>
+      <div class="card">
+        <h3>Weekly written report</h3>
+        <p>Volume, resolution time, compliance status, escalations pending — delivered every week without being chased.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="slide">
+    <p class="kicker">Rollout</p>
+    <h2>Three phases, value from week one</h2>
+    <div class="rule"></div>
+    <div class="grid g3">
+      <div class="card">
+        <span class="num">1</span>
+        <h3>Weeks 1–4 · Helpdesk live</h3>
+        <p>Single point of contact, reference numbering, self-service status page, and the management dashboard. Immediate relief on call volume.</p>
+      </div>
+      <div class="card">
+        <span class="num">2</span>
+        <h3>Months 2–3 · Proactive</h3>
+        <p>Deadline compliance board, at-risk college alerts, and district-wise reporting. Problems surface before dates pass.</p>
+      </div>
+      <div class="card">
+        <span class="num">3</span>
+        <h3>Month 4 onward · Analytics</h3>
+        <p>College performance benchmarking, cycle-on-cycle comparison, and process recommendations based on query patterns.</p>
+      </div>
+    </div>
+    <div class="note"><b>Phase 1 does not depend on any change to BIE's systems</b> — it can begin with the contact directory alone while access is being approved.</div>
+  </section>
+
+  <!-- 15 -->
+  <section class="slide">
+    <p class="kicker">Next step</p>
+    <h2>A 30-day pilot, at no obligation</h2>
+    <div class="rule"></div>
+    <div class="callout">
+      <p class="lbl">What we are asking for</p>
+      <p>Grant read-only access to one office for 30 days. We operate the helpdesk for a defined set of colleges, report weekly with live metrics, and you review the results at day 30 before any wider commitment.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Day 1–7</h3><p>Access, contacts and deadline calendar onboarded. Dashboard configured.</p></div>
+      <div class="card"><h3>Day 8–24</h3><p>Queries handled live. Weekly reports delivered. Categories tuned with your focal point.</p></div>
+      <div class="card"><h3>Day 30</h3><p>Review meeting: volume, resolution time, college coverage, and a decision on scale.</p></div>
+    </div>
+    <div class="note"><b>Success at day 30 is measured on:</b> average resolution time, percentage of queries resolved without BIE escalation, and college coverage.</div>
+  </section>
+
+  <!-- 16 -->
+  <section class="slide">
+    <p class="kicker">Contact</p>
+    <h2>Thank you</h2>
+    <div class="rule"></div>
+    <p class="sub">We would be glad to walk through the live dashboard and the compliance board with your team, using a sample of real college data.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Primary contact</h3>
+        <p><span class="placeholder">[ Name ]</span><br><span class="placeholder">[ Designation ]</span><br><span class="placeholder">[ Mobile ]</span><br><span class="placeholder">[ Email ]</span></p>
+      </div>
+      <div class="card">
+        <h3>Organisation</h3>
+        <p><span class="placeholder">[ Consultancy name ]</span><br><span class="placeholder">[ Address ]</span><br><span class="placeholder">[ GST / registration no. ]</span></p>
+      </div>
+    </div>
+    <div class="note"><b>Note:</b> figures used in this deck are illustrative and marked where they should be replaced with actual BIE data before presenting.</div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <div class="grp">
+    <button id="prev">← Previous</button>
+    <button id="next" class="primary">Next →</button>
+  </div>
+  <div class="counter"><b id="cur">1</b> / <span id="tot">16</span></div>
+  <div class="grp">
+    <span class="hint">← → to navigate · Ctrl+P to save as PDF</span>
+    <button id="print" class="primary">Save as PDF</button>
+  </div>
+</div>
+
+<script>
+  var slides = document.querySelectorAll(".slide");
+  var i = 0;
+  document.getElementById("tot").textContent = slides.length;
+
+  function show(n){
+    if (n < 0) n = 0;
+    if (n > slides.length - 1) n = slides.length - 1;
+    slides[i].classList.remove("active");
+    i = n;
+    slides[i].classList.add("active");
+    document.getElementById("cur").textContent = i + 1;
+    document.getElementById("prev").disabled = (i === 0);
+    document.getElementById("next").disabled = (i === slides.length - 1);
+    slides[i].scrollTop = 0;
+  }
+
+  document.getElementById("next").addEventListener("click", function(){ show(i + 1); });
+  document.getElementById("prev").addEventListener("click", function(){ show(i - 1); });
+  document.getElementById("print").addEventListener("click", function(){ window.print(); });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") { show(0); }
+    else if (e.key === "End") { show(slides.length - 1); }
+  });
+
+  show(0);
+</script>
+
+</body>
+</html>

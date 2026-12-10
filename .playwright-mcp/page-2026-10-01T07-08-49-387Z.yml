@@ -1,0 +1,62 @@
+- generic [ref=f11e3]:
+  - generic:
+    - link "Skip to content":
+      - /url: "#AppFrameMain"
+  - generic [ref=f11e5]:
+    - link [ref=f11e7] [cursor=pointer]:
+      - /url: /5036476
+      - img "Return to home page" [ref=f11e8]
+    - generic [ref=f11e9]:
+      - generic [ref=f11e11]:
+        - generic [ref=f11e12]: Search
+        - searchbox "Search" [ref=f11e13]
+      - button [ref=f11e18] [cursor=pointer]:
+        - link "Notifications" [ref=f11e19]:
+          - /url: /5036476/notifications
+      - button [ref=f11e26] [cursor=pointer]:
+        - img "Avatar with initials N I" [ref=f11e28]:
+          - img [ref=f11e30]:
+            - generic [ref=f11e31]: NI
+        - generic [ref=f11e32]:
+          - paragraph [ref=f11e33]: NiaDat
+          - paragraph [ref=f11e34]: Madan Mohan
+  - generic "Navigation" [ref=f11e35]:
+    - navigation [ref=f11e36]:
+      - generic [ref=f11e37]:
+        - list [ref=f11e39]:
+          - listitem [ref=f11e40]:
+            - link "ALL APPS" [ref=f11e43] [cursor=pointer]:
+              - /url: /5036476/apps
+        - heading "Compliance Engine" [level=2] [ref=f11e51]
+        - list [ref=f11e53]:
+          - listitem [ref=f11e54]:
+            - link "Overview" [ref=f11e57] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/overview
+          - listitem [ref=f11e59]:
+            - link "API access requests" [ref=f11e62] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/api_access
+          - listitem [ref=f11e64]:
+            - link "Distribution" [ref=f11e67] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/distribution
+          - listitem [ref=f11e69]:
+            - link "App history" [ref=f11e72] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/history
+  - progressbar "Page loading bar" [ref=f11e75]
+  - main [ref=f11e76]:
+    - status "Page loading" [ref=f11e79]:
+      - generic [ref=f11e80]:
+        - heading "Protected customer data access" [level=1] [ref=f11e86]
+        - generic [ref=f11e88]:
+          - generic [ref=f11e95]:
+            - generic [ref=f11e97]:
+              - generic [ref=f11e98]: Step
+              - generic [ref=f11e99]: "1"
+            - generic [ref=f11e100]:
+              - heading "Select your data use and reasons" [level=2] [ref=f11e101]
+              - text: You can access your selected data in development without submitting for review.
+          - generic [ref=f11e117]:
+            - generic [ref=f11e119]:
+              - generic [ref=f11e120]: Step
+              - generic [ref=f11e121]: "2"
+            - heading "Provide your data protection details" [level=2] [ref=f11e123]
+          - separator [ref=f11e133]

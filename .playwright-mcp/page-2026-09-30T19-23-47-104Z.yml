@@ -1,0 +1,159 @@
+- generic [active] [ref=f14e673]:
+  - link "Skip to main content" [ref=f14e674] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f14e675]:
+    - dialog "Main navigation" [ref=f14e676]:
+      - navigation "Main" [ref=f14e678]:
+        - generic [ref=f14e679]:
+          - link "$ shopify dev" [ref=f14e680] [cursor=pointer]:
+            - /url: /dashboard/225656886
+          - generic [ref=f14e690]:
+            - link "Back" [ref=f14e691] [cursor=pointer]:
+              - /url: /dashboard/225656886/apps
+              - generic [ref=f14e696]:
+                - generic [ref=f14e698]: Compliance Engine
+                - generic [aria-hidden] [ref=f14e712]: Back
+            - list [ref=f14e713]:
+              - listitem [ref=f14e714]:
+                - link "Overview" [ref=f14e715] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817
+              - listitem [ref=f14e717]:
+                - link "Logs" [ref=f14e718] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817/logs
+              - listitem [ref=f14e720]:
+                - link "Versions" [ref=f14e721] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817/versions
+              - listitem [ref=f14e723]:
+                - link "App settings" [ref=f14e724] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817/settings
+        - generic [ref=f14e726]:
+          - link "Settings" [ref=f14e727] [cursor=pointer]:
+            - /url: https://admin.shopify.com/login?login_hint=madan.annavarapu%40gmail.com&returnPath=%2Forganization%2F225656886%2Fsettings%2Forganization-account%3Ffrom%3Ddev
+          - button "NiaDat" [ref=f14e735] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f14e737]: "N"
+    - main [ref=f14e740]:
+      - generic [ref=f14e746]:
+        - navigation "Breadcrumb" [ref=f14e747]:
+          - list [ref=f14e748]:
+            - listitem [ref=f14e749]:
+              - link "Apps" [ref=f14e750] [cursor=pointer]:
+                - /url: /dashboard/225656886/apps
+            - listitem [ref=f14e758]:
+              - generic [aria-hidden] [ref=f14e759]: /
+              - link "Compliance Engine" [ref=f14e760] [cursor=pointer]:
+                - /url: /dashboard/225656886/apps/401586978817
+        - generic [aria-hidden] [ref=f14e772]: /
+        - heading "Settings" [level=1] [ref=f14e773]
+      - main [ref=f14e774]:
+        - generic [ref=f14e776]:
+          - generic [ref=f14e778]:
+            - generic [ref=f14e780]:
+              - heading "Credentials" [level=2] [ref=f14e781]
+              - link "Docs" [ref=f14e782] [cursor=pointer]:
+                - /url: https://shopify.dev/docs/apps/build/authentication-authorization/client-secrets
+            - generic [ref=f14e789]:
+              - generic [ref=f14e790]: Client ID
+              - generic [ref=f14e792]:
+                - generic [ref=f14e793]: Client ID
+                - textbox "Client ID" [ref=f14e795]: dfe404fb62677a08df393f0bfc702b21
+              - button "Copy client ID to clipboard" [ref=f14e797] [cursor=pointer]
+            - separator [ref=f14e808]
+            - generic [ref=f14e811]:
+              - generic [ref=f14e812]: Client secret
+              - generic [ref=f14e814]:
+                - generic [ref=f14e815]: Client secret
+                - textbox "Client secret" [ref=f14e817]: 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
+                - paragraph [ref=f14e818]:
+                  - generic [ref=f14e819]:
+                    - text: Created
+                    - button [ref=f14e821]:
+                      - time [ref=f14e822]: July 23, 2026 at 10:22 pm
+              - generic [ref=f14e823]:
+                - button "Reveal client secret" [ref=f14e824] [cursor=pointer]
+                - button "Copy client secret to clipboard" [ref=f14e831] [cursor=pointer]
+                - button "Rotate client secret" [ref=f14e843] [cursor=pointer]:
+                  - generic [ref=f14e844]: Rotate
+          - generic [ref=f14e846]:
+            - generic [ref=f14e848]:
+              - generic [ref=f14e849]:
+                - heading "Google Cloud Pub/Sub" [level=2] [ref=f14e850]
+                - link "Docs" [ref=f14e851] [cursor=pointer]:
+                  - /url: https://shopify.dev/docs/apps/build/webhooks/subscribe/get-started?framework=remix&deliveryMethod=pubSub
+              - paragraph [ref=f14e856]: Recommended solution for handling a high volume of webhooks across app versions
+            - generic [ref=f14e859]:
+              - generic [ref=f14e860]: Shopify service account address
+              - generic [ref=f14e862]:
+                - generic [ref=f14e863]: Shopify service account address
+                - textbox "Shopify service account address" [ref=f14e865]: delivery@shopify-pubsub-webhooks.iam.gserviceaccount.com
+              - button "Copy Google Cloud Pub/Sub Shopify service account address to clipboard" [ref=f14e867] [cursor=pointer]
+            - separator [ref=f14e878]
+            - generic [ref=f14e881]:
+              - generic [ref=f14e882]:
+                - generic [ref=f14e883]:
+                  - heading "Amazon EventBridge" [level=2] [ref=f14e884]
+                  - link "Docs" [ref=f14e885] [cursor=pointer]:
+                    - /url: https://shopify.dev/docs/apps/build/webhooks/subscribe/get-started?framework=remix&deliveryMethod=eventBridge
+                - paragraph [ref=f14e890]: Connect Shopify and Amazon EventBridge to handle webhook deliveries at scale across app versions
+              - button "Add source" [ref=f14e894] [cursor=pointer]
+          - generic [ref=f14e897]:
+            - generic [ref=f14e899]:
+              - heading "Surfaces" [level=2] [ref=f14e900]
+              - paragraph [ref=f14e901]: Choose where this app appears across admin navigation, storefront APIs, and sales surfaces
+            - generic [ref=f14e903]:
+              - generic [ref=f14e904]:
+                - generic [ref=f14e905]:
+                  - heading "Navigation bar" [level=3] [ref=f14e906]
+                  - link "Docs" [ref=f14e907] [cursor=pointer]:
+                    - /url: https://shopify.dev/docs/apps/build/admin/admin-links
+                - paragraph [ref=f14e912]: Static navigation is supported until December 2026
+              - link "Manage" [ref=f14e914] [cursor=pointer]:
+                - /url: https://partners.shopify.com/org/225656886/org_apps/401586978817/embedded_app_navigation
+            - separator [ref=f14e922]
+            - generic [ref=f14e924]:
+              - generic [ref=f14e925]:
+                - generic [ref=f14e926]:
+                  - heading "Storefront API" [level=3] [ref=f14e927]
+                  - link "Docs" [ref=f14e928] [cursor=pointer]:
+                    - /url: https://shopify.dev/docs/storefront-api
+                - paragraph [ref=f14e933]: Only available to custom apps
+              - link "Manage" [ref=f14e935] [cursor=pointer]:
+                - /url: https://partners.shopify.com/org/225656886/org_apps/401586978817/api_access
+            - separator [ref=f14e943]
+            - generic [ref=f14e945]:
+              - generic [ref=f14e946]:
+                - generic [ref=f14e947]:
+                  - heading "Sales channel" [level=3] [ref=f14e948]
+                  - link "Docs" [ref=f14e949] [cursor=pointer]:
+                    - /url: https://shopify.dev/docs/apps/build/sales-channels
+                - paragraph [ref=f14e954]: Enables merchants to publish their products from their Shopify admin to your platform, whether they're marketing and selling online, on mobile apps, or through social media.
+              - link "Manage" [ref=f14e956] [cursor=pointer]:
+                - /url: https://partners.shopify.com/org/225656886/org_apps/401586978817/edit
+          - generic [ref=f14e966]:
+            - generic [ref=f14e968]:
+              - heading "App icon" [level=2] [ref=f14e970]
+              - generic [ref=f14e971]:
+                - button "Upload icon" [ref=f14e972] [cursor=pointer]
+                - button "Choose File" [ref=f14e975]
+            - generic [ref=f14e977]:
+              - img "Compliance Engine app icon" [ref=f14e978]
+              - generic [ref=f14e987]:
+                - generic [ref=f14e988]: Recommended size
+                - generic [ref=f14e989]: 1200 × 1200 px · PNG or JPG · 1MB max
+          - generic [ref=f14e991]:
+            - generic [ref=f14e993]:
+              - heading "Contact information" [level=2] [ref=f14e995]
+              - button "Edit" [ref=f14e999] [cursor=pointer]
+            - generic [ref=f14e1003]:
+              - generic [ref=f14e1004]: API contact email
+              - generic [ref=f14e1006]:
+                - generic [ref=f14e1007]: API contact email
+                - textbox "API contact email" [ref=f14e1009]: madan.annavarapu@gmail.com
+          - generic [ref=f14e1013]:
+            - generic [ref=f14e1014]:
+              - generic [ref=f14e1015]:
+                - heading "App automation token" [level=2] [ref=f14e1016]
+                - link "Docs" [ref=f14e1017] [cursor=pointer]:
+                  - /url: https://shopify.dev/docs/apps/build/dev-dashboard/app-automation-tokens
+              - paragraph [ref=f14e1022]: For CI/CD workflows only
+            - button "Create automation token" [ref=f14e1025] [cursor=pointer]
+          - button "Delete app" [ref=f14e1030] [cursor=pointer]

@@ -1,0 +1,83 @@
+- generic [active] [ref=f6e1]:
+  - link "Skip to main content" [ref=f6e2] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f6e3]:
+    - dialog "Main navigation" [ref=f6e4]:
+      - navigation "Main" [ref=f6e6]:
+        - generic [ref=f6e7]:
+          - link "$ shopify dev" [ref=f6e8] [cursor=pointer]:
+            - /url: /dashboard/225656886
+          - list [ref=f6e19]:
+            - listitem [ref=f6e20]:
+              - link "Home" [ref=f6e21] [cursor=pointer]:
+                - /url: /dashboard/225656886
+            - listitem [ref=f6e27]:
+              - link "Apps" [ref=f6e28] [cursor=pointer]:
+                - /url: /dashboard/225656886/apps
+            - listitem [ref=f6e37]:
+              - link "Stores" [ref=f6e38] [cursor=pointer]:
+                - /url: /dashboard/225656886/stores
+            - listitem [ref=f6e44]:
+              - link "Catalogs" [ref=f6e45] [cursor=pointer]:
+                - /url: /dashboard/225656886/catalogs
+        - generic [ref=f6e54]:
+          - link "Settings" [ref=f6e55] [cursor=pointer]:
+            - /url: https://admin.shopify.com/login?login_hint=madan.annavarapu%40gmail.com&returnPath=%2Forganization%2F225656886%2Fsettings%2Forganization-account%3Ffrom%3Ddev
+          - button "NiaDat" [ref=f6e63] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f6e65]: "N"
+    - main [ref=f6e68]:
+      - generic [ref=f6e72]:
+        - heading "Stores" [level=1] [ref=f6e73]
+        - generic [ref=f6e74]:
+          - link "Request store access" [ref=f6e75] [cursor=pointer]:
+            - /url: /dashboard/225656886/stores/collaborations/new
+          - link "Create store" [ref=f6e78] [cursor=pointer]:
+            - /url: https://admin.shopify.com/store-create/organization/225656886
+      - main [ref=f6e81]:
+        - generic [ref=f6e83]:
+          - generic [ref=f6e86]:
+            - generic [ref=f6e87]:
+              - generic [ref=f6e88]: Search and filter
+              - combobox "Search and filter" [ref=f6e90]
+            - status [ref=f6e91]: 3 suggestions available.
+          - table "Stores" [ref=f6e95]:
+            - caption [ref=f6e96]: Stores
+            - rowgroup [ref=f6e105]:
+              - row [ref=f6e106]:
+                - columnheader [ref=f6e107]:
+                  - link "Name" [ref=f6e108] [cursor=pointer]:
+                    - /url: /dashboard/225656886/stores?direction=asc&sort=name
+                - columnheader [ref=f6e113]:
+                  - link "Type" [ref=f6e114] [cursor=pointer]:
+                    - /url: /dashboard/225656886/stores?direction=asc&sort=type
+                - columnheader [ref=f6e119]:
+                  - link "Status" [ref=f6e120] [cursor=pointer]:
+                    - /url: /dashboard/225656886/stores?direction=asc&sort=status
+                - columnheader [ref=f6e125]:
+                  - link "Organization" [ref=f6e126] [cursor=pointer]:
+                    - /url: /dashboard/225656886/stores?direction=asc&sort=organization
+                - columnheader [ref=f6e131]:
+                  - link "Plan" [ref=f6e132] [cursor=pointer]:
+                    - /url: /dashboard/225656886/stores?direction=asc&sort=plan
+                - columnheader [ref=f6e137]:
+                  - link "Last accessed" [ref=f6e138] [cursor=pointer]:
+                    - /url: /dashboard/225656886/stores?direction=asc&sort=last_accessed
+                - columnheader "Actions" [ref=f6e143]
+            - rowgroup [ref=f6e145]:
+              - row [ref=f6e146] [cursor=pointer]:
+                - cell "Compliance Engine Test Store Compliance Engine Test Store compliance-engine-test-store.myshopify.com" [ref=f6e147]:
+                  - generic [ref=f6e148]:
+                    - img "Compliance Engine Test Store" [ref=f6e149]:
+                      - generic [aria-hidden] [ref=f6e150]: CO
+                    - generic [ref=f6e151]:
+                      - link "Compliance Engine Test Store" [ref=f6e152]:
+                        - /url: /dashboard/225656886/stores/78699298987/login
+                      - generic [ref=f6e153]: compliance-engine-test-store.myshopify.com
+                - cell "Dev" [ref=f6e154]:
+                  - generic "Dev" [ref=f6e162]
+                - cell "—" [ref=f6e163]
+                - cell "NiaDat" [ref=f6e165]
+                - cell "Basic" [ref=f6e167]
+                - cell "Oct 2, 2026" [ref=f6e169]
+                - cell [ref=f6e171]:
+                  - button "Actions" [ref=f6e174]

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance Suite — Free Website Compliance Scanner</title>
+<meta name="description" content="GDPR compliance, DPDP Act and data privacy compliance software. Scan your website, get a compliance score, manage cookie consent, DSR automation, vendor risk and breach notifications in one compliance suite.">
+<style>
+  :root {
+    --bg: #0f1117; --panel: #171a23; --panel2: #1d2130; --line: #262b3a;
+    --text: #e5e7eb; --muted: #9ca3af;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; min-height: 100vh; }
+  header { position: sticky; top: 0; z-index: 10; background: #0b0d12; border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  header h1 { font-size: 16px; font-weight: 600; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  header .right { margin-left: auto; display: flex; gap: 10px; }
+  header .right a { padding: 7px 14px; border-radius: 8px; font-size: 13px; text-decoration: none; }
+  header .right .ghost { color: var(--muted); border: 1px solid var(--line); }
+  header .right .solid { background: #3b82f6; color: #fff; font-weight: 600; }
+  main { padding: 24px; max-width: 1100px; margin: 0 auto; }
+
+  .hero { text-align: center; padding: 40px 0 10px; }
+  .hero h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.15; }
+  .hero h2 span { background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { color: var(--muted); font-size: 14px; max-width: 640px; margin: 12px auto 0; line-height: 1.6; }
+
+  .scanbox { max-width: 640px; margin: 28px auto 8px; display: flex; gap: 10px; }
+  .scanbox input { flex: 1; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 14px; outline: none; }
+  .scanbox input:focus { border-color: #4c5a8f; }
+  .scanbox button { padding: 14px 26px; border-radius: 10px; border: none; background: #3b82f6; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .scanbox button:disabled { opacity: .6; cursor: wait; }
+  .scan-hint { text-align: center; color: var(--muted); font-size: 12px; }
+
+  .status { max-width: 640px; margin: 18px auto 0; text-align: center; font-size: 13px; display: none; }
+  .status.err { color: #f87171; display: block; }
+  .status.ok { color: #4ade80; display: block; }
+
+  .results { display: none; margin-top: 28px; }
+  .results.show { display: block; }
+
+  .score-row { display: grid; grid-template-columns: 240px 1fr; gap: 16px; margin-bottom: 16px; }
+  .score-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; text-align: center; }
+  .donut { width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(#22c55e calc(var(--p) * 1%), #1e2433 0); margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  .donut .hole { width: 92px; height: 92px; border-radius: 50%; background: #0d1117; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .donut .hole b { font-size: 30px; color: #22c55e; line-height: 1; }
+  .donut .hole span { font-size: 11px; color: var(--muted); }
+  .grade { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 999px; }
+  .grade.A { background: #0e2a18; color: #4ade80; border: 1px solid #1d4a2e; }
+  .grade.B { background: #2a2313; color: #fbbf24; border: 1px solid #57461b; }
+  .grade.C { background: #2a1f13; color: #fdba74; border: 1px solid #57462b; }
+  .grade.D { background: #2a1414; color: #f87171; border: 1px solid #5b2020; }
+  .grade.F { background: #2a0f0f; color: #fca5a5; border: 1px solid #6b1f1f; }
+  .score-sub { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .score-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-align: center; }
+  .stat b { display: block; font-size: 26px; line-height: 1.1; }
+  .stat span { font-size: 11px; color: var(--muted); }
+  .stat.crit b { color: #f87171; } .stat.high b { color: #fbbf24; } .stat.pass b { color: #22c55e; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; margin-top: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent, #888); border-radius: 12px; padding: 16px; }
+  .card h3 { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .card h3 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+  .card .list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .card .list li { font-size: 12.5px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+  .card .list li .ic { flex: none; margin-top: 1px; }
+  .card .list li .sev { margin-left: auto; font-size: 9.5px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; flex: none; margin-top: 2px; }
+  .sev.critical { color: #fca5a5; background: #2a1414; border: 1px solid #5b2020; }
+  .sev.high { color: #fcd34d; background: #2a2313; border: 1px solid #57461b; }
+  .sev.medium { color: #fdba74; background: #2a1f13; border: 1px solid #57462b; }
+  .sev.low { color: var(--muted); background: #1d2130; border: 1px solid #2f3550; }
+  .sev.inconclusive { color: #fdba74; background: #2a1f13; border: 1px solid #57462b; }
+  .sev.pass { color: #4ade80; background: #0e2a18; border: 1px solid #1d4a2e; }
+  .card .empty { color: var(--muted); font-size: 12px; }
+  .rec { font-size: 12px; color: #93c5fd; line-height: 1.5; border-left: 2px solid var(--line); padding-left: 10px; margin-top: 2px; }
+
+  .dash { margin-top: 24px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 18px; }
+  .dash h3 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .dash .s { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .dash .dash-grid { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: center; }
+  .dash .dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .dash .ds { border: 1px solid var(--line); border-radius: 8px; padding: 12px; text-align: center; }
+  .dash .ds b { display: block; font-size: 22px; line-height: 1.1; }
+  .dash .ds.red b { color: #f87171; } .dash .ds.amber b { color: #fbbf24; } .dash .ds.green b { color: #22c55e; }
+  .dash .ds span { font-size: 10.5px; color: var(--muted); }
+  .dash .hdr { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: var(--muted); margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .dash .hdr b { color: var(--text); }
+
+
+  .services { margin-top: 44px; }
+  .services h2 { font-size: 22px; font-weight: 800; text-align: center; }
+  .services .sub { color: var(--muted); font-size: 13px; text-align: center; margin: 8px 0 20px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .svc { display: flex; align-items: flex-start; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); transition: border-color .15s, background .15s; }
+  .svc:hover { border-color: #4c5a8f; background: var(--panel2); }
+  .svc .svc-ic { font-size: 18px; line-height: 1.3; flex: none; }
+  .svc b { font-size: 13.5px; display: block; }
+  .svc p { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 3px; }
+  .svc .svc-go { margin-left: auto; flex: none; font-size: 11px; color: #60a5fa; font-weight: 600; padding-top: 2px; }
+  @media (max-width: 720px) { .svc-grid { grid-template-columns: 1fr; } }
+
+  footer { text-align: center; color: var(--muted); font-size: 11.5px; padding: 30px 0 24px; }
+  footer a { color: #60a5fa; text-decoration: none; }
+  @media (max-width: 720px) {
+    .score-row, .dash .dash-grid { grid-template-columns: 1fr; }
+    .scanbox { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Compliance Suite</h1>
+    <div class="sub">Free public scanner · GDPR · DPDP Act · CERT-IN</div>
+  </div>
+  <div class="right">
+    <a class="ghost" href="/login">Sign In</a>
+    <a class="solid" href="/register">Get Started</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>Understand your compliance <span>in seconds</span></h2>
+    <p>Paste any website URL — get an instant compliance scorecard covering the DPDP Act (India), GDPR, and CERT-IN security controls. Free, no signup required.</p>
+  </section>
+
+  <div class="scanbox">
+    <input type="text" id="url" placeholder="https://yourstore.com" autocomplete="off" spellcheck="false">
+    <button id="scan-btn" onclick="runScan()">Scan Website</button>
+  </div>
+  <div class="scan-hint">Try: yourstore.com · example.com · any public site</div>
+  <div class="status" id="status"></div>
+
+  <section class="results" id="results">
+    <div class="score-row">
+      <div class="score-card">
+        <div class="donut" id="donut" style="--p:0"><div class="hole"><b id="score-num">—</b><span>/100</span></div></div>
+        <div><span class="grade" id="grade" style="display:none"></span></div>
+        <div class="score-sub" id="score-sub"></div>
+      </div>
+      <div class="score-stats">
+        <div class="stat crit"><b id="st-crit">—</b><span>critical issues</span></div>
+        <div class="stat high"><b id="st-high">—</b><span>high priority</span></div>
+        <div class="stat pass"><b id="st-pass">—</b><span>checks passed</span></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card" style="--accent:#14b8a6">
+        <h3><span class="dot"></span>Website Scanner</h3>
+        <div class="s" style="color:var(--muted);font-size:12px;margin-bottom:10px">Instant compliance scorecard — SSL, security headers, cookie banner, privacy policy, tracking scripts.</div>
+        <ul class="list" id="ws-score"></ul>
+        <h3 style="margin-top:14px;font-size:12.5px">Issues found</h3>
+        <ul class="list" id="ws-issues"></ul>
+      </div>
+      <div class="card" style="--accent:#10b981">
+        <h3><span class="dot"></span>GDPR Validator</h3>
+        <div class="s" style="color:var(--muted);font-size:12px;margin-bottom:10px">GDPR (EU) 2016/679 — consent, privacy notice, data subject rights, DSR readiness.</div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
+          <span class="grade" id="gdpr-grade" style="display:none"></span>
+          <span style="font-size:12px;color:var(--muted)">GDPR score <b id="gdpr-score" style="color:var(--text)">—</b>/100</span>
+        </div>
+        <ul class="list" id="gdpr-issues"></ul>
+      </div>
+      <div class="card" style="--accent:#f97316">
+        <h3><span class="dot"></span>DPDP Validator</h3>
+        <div class="s" style="color:var(--muted);font-size:12px;margin-bottom:10px">India's DPDP Act &amp; CERT-IN — findings and remediation steps.</div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
+          <span class="grade" id="dpdp-grade" style="display:none"></span>
+          <span style="font-size:12px;color:var(--muted)">DPDP score <b id="dpdp-score" style="color:var(--text)">—</b>/100</span>
+        </div>
+        <ul class="list" id="dpdp-findings"></ul>
+        <h3 style="margin-top:14px">Recommendations</h3>
+        <div id="dpdp-recs"></div>
+      </div>
+    </div>
+
+    <div class="dash" id="dash">
+      <h3>How your compliance looks in action</h3>
+      <div class="s">Live from this scan — not a preview.</div>
+      <div class="dash-grid">
+        <div class="donut" id="dash-donut" style="--p:0"><div class="hole"><b id="dash-score">—</b><span>/100</span></div></div>
+        <div class="dash-stats">
+          <div class="ds red"><b id="dash-open">—</b><span>open risks</span></div>
+          <div class="ds amber"><b id="dash-hi">—</b><span>high priority</span></div>
+          <div class="ds green"><b id="dash-ok">—</b><span>checks passed</span></div>
+        </div>
+      </div>
+      <div class="hdr" id="dash-meta"></div>
+    </div>
+  </section>
+
+
+  <section class="services">
+    <h2>All Services</h2>
+    <div class="sub">Browse every service — sign in when you want to use one. Scanning is free, no account needed.</div>
+    <div class="svc-grid">
+      <a class="svc" href="/dashboard" style="--accent:#6366f1"><span class="svc-ic">◈</span><div><b>Dashboard</b><p>Compliance overview, Shopify score, risk trends and key metrics at a glance.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/dashboard" style="--accent:#3b82f6"><span class="svc-ic">⌗</span><div><b>Website Scanner</b><p>Instant public compliance scorecard for any website — GDPR, DPDP Act, CERT-IN. Free.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/assessment" style="--accent:#10b981"><span class="svc-ic">✓</span><div><b>Compliance</b><p>Run full regulatory assessments against GDPR, DPDP Act, RBI, CERT-IN and SOC2.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/control-library" style="--accent:#14b8a6"><span class="svc-ic">❏</span><div><b>Control Library</b><p>Browse pre-built controls and map them to your organization's obligations.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/tasks" style="--accent:#f59e0b"><span class="svc-ic">☑</span><div><b>Action Center</b><p>Track remediation tasks generated from scans and assessments.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/evidence" style="--accent:#8b5cf6"><span class="svc-ic">□</span><div><b>Evidence</b><p>Attach and manage compliance evidence for audits.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/reports" style="--accent:#ec4899"><span class="svc-ic">☰</span><div><b>Reports</b><p>Generate compliance reports and exportable summaries.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/connectors" style="--accent:#22c55e"><span class="svc-ic">⧉</span><div><b>Connectors</b><p>Connect Shopify and other platforms to stream compliance data.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/consents" style="--accent:#06b6d4"><span class="svc-ic">◎</span><div><b>Consents</b><p>Cookie consent records, banners and consent export.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/dsrs" style="--accent:#f97316"><span class="svc-ic">⚠</span><div><b>DSRs</b><p>Data subject request automation — access, deletion, portability.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/vendor-risk" style="--accent:#a855f7"><span class="svc-ic">⊞</span><div><b>Vendor Risk</b><p>Assess and monitor third-party vendor risk.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/users" style="--accent:#84cc16"><span class="svc-ic">◉</span><div><b>Users</b><p>Manage team members, roles and permissions.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/activity" style="--accent:#ef4444"><span class="svc-ic">↻</span><div><b>Activity Log</b><p>Audit trail of every action across the workspace.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/cloud-cost-optimization" style="--accent:#0ea5e9"><span class="svc-ic">☁</span><div><b>Cloud Cost Optimization</b><p>Track and optimize cloud spend against budgets.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/commerce-app-stack" style="--accent:#f43f5e"><span class="svc-ic">✦</span><div><b>Commerce App Stack</b><p>Compliance coverage for your commerce app stack.</p></div><span class="svc-go">Use &#8594;</span></a>
+      <a class="svc" href="/settings" style="--accent:#94a3b8"><span class="svc-ic">⚙</span><div><b>Settings</b><p>Workspace configuration, branding and preferences.</p></div><span class="svc-go">Use &#8594;</span></a>
+    </div>
+  </section>
+
+  <footer>Compliance Suite</footer>
+</main>
+
+<script>
+const SCAN_API = "/api/scan/public";
+const DPDP_API = "/api/website-dpdp/analyze";
+
+const $ = (id) => document.getElementById(id);
+
+function setStatus(msg, isErr) {
+  const el = $("status");
+  el.className = isErr ? "status err" : "status ok";
+  el.textContent = msg;
+}
+
+async function runScan() {
+  const url = $("url").value.trim();
+  if (!url) { setStatus("Enter a website URL first", true); return; }
+  const btn = $("scan-btn");
+  btn.disabled = true; btn.textContent = "Scanning…";
+  setStatus("Scanning…", false);
+  $("results").classList.remove("show");
+
+  try {
+    const [scanRes, dpdpRes] = await Promise.all([
+      fetch(SCAN_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url }) }),
+      fetch(DPDP_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url }) }),
+    ]);
+    if (!scanRes.ok) {
+      const err = await scanRes.json().catch(() => ({}));
+      setStatus(err.detail || "Scan failed", true);
+      return;
+    }
+    const scan = await scanRes.json();
+    let dpdp = null;
+    if (dpdpRes.ok) dpdp = await dpdpRes.json();
+
+    render(scan, dpdp);
+    setStatus("Scan complete", false);
+  } catch (e) {
+    setStatus("Cannot reach the scanner — try again in a moment", true);
+  } finally {
+    btn.disabled = false; btn.textContent = "Scan Website";
+  }
+}
+
+function render(scan, dpdp) {
+  const score = scan.score || 0;
+  $("donut").style.setProperty("--p", score);
+  $("score-num").textContent = score;
+  const g = $("grade");
+  g.textContent = `${scan.grade || "—"} · ${scan.grade_label || ""}`;
+  g.className = `grade ${scan.grade || ""}`;
+  g.style.display = "inline-block";
+  $("score-sub").textContent = `${scan.url} · scanned ${(scan.scanned_at || "").slice(0, 10)}`;
+  $("st-crit").textContent = scan.critical_count ?? 0;
+  $("st-high").textContent = scan.high_count ?? 0;
+  $("st-pass").textContent = (scan.passed || []).length;
+
+  const issues = scan.issues || [];
+  const passed = scan.passed || [];
+  const has = (name) => passed.some((p) => p.name === name);
+  const miss = (name) => issues.some((i) => i.name === name);
+  const state = (name) => {
+    if (has(name)) return { ok: true, txt: "present" };
+    const i = issues.find((x) => x.name === name);
+    return i && i.severity === "inconclusive" ? { ok: null, txt: "needs JS verification" } : { ok: false, txt: "missing" };
+  };
+
+  const scoreRow = (label, ok, txt) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="ic">${ok === null ? "⚠️" : ok ? "✅" : "❌"}</span><span>${label}</span><span class="sev ${ok ? "pass" : "medium"}">${txt}</span>`;
+    return li;
+  };
+
+  $("ws-score").innerHTML = "";
+  const scoreRows = [
+    scoreRow("SSL / HTTPS", has("HTTPS Encryption"), state("HTTPS Encryption").txt),
+    scoreRow("Cookie banner", state("Cookie Consent Banner").ok, state("Cookie Consent Banner").txt),
+    scoreRow("Privacy policy", has("Privacy Policy"), state("Privacy Policy").txt),
+  ];
+  const track = miss("Third-party Tracking");
+  scoreRows.push(scoreRow("Tracking scripts", !track, track ? "detected" : "not detected"));
+  scoreRows.forEach((li) => $("ws-score").appendChild(li));
+
+  const hdrs = scan.security_headers || {};
+  const hdrMap = [
+    ["hsts", "Strict-Transport-Security (HSTS)"],
+    ["csp", "Content-Security-Policy (CSP)"],
+    ["x_frame_options", "X-Frame-Options (clickjacking)"],
+    ["x_content_type_options", "X-Content-Type-Options"],
+    ["referrer_policy", "Referrer-Policy"],
+  ];
+  const hdrOk = hdrMap.filter(([k]) => hdrs[k]).length;
+  $("ws-score").appendChild(scoreRow(`Security headers (${hdrOk}/${hdrMap.length})`, hdrOk > 0, hdrOk > 0 ? `${hdrOk} present` : "none present"));
+
+  $("ws-issues").innerHTML = "";
+  const sorted = [...issues].sort((a, b) => ({ critical: 0, high: 1, medium: 2, low: 3 }[a.severity] ?? 4) - ({ critical: 0, high: 1, medium: 2, low: 3 }[b.severity] ?? 4));
+  sorted.slice(0, 8).forEach((i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="ic">⚠️</span><span>${i.name}</span><span class="sev ${i.severity}">${i.severity}</span>`;
+    li.title = i.message || "";
+    $("ws-issues").appendChild(li);
+  });
+  if (!sorted.length) $("ws-issues").innerHTML = "<li class='empty'>No issues found</li>";
+
+  const gdpr = scan.gdpr || { issues: [], passed: [] };
+  const gdprGrade = $("gdpr-grade");
+  gdprGrade.textContent = `${gdpr.grade || "—"} · ${gdpr.grade_label || ""}`;
+  gdprGrade.className = `grade ${gdpr.grade || ""}`;
+  gdprGrade.style.display = "inline-block";
+  $("gdpr-score").textContent = gdpr.score ?? "—";
+  $("gdpr-issues").innerHTML = "";
+  (gdpr.issues || []).slice(0, 8).forEach((i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="ic">⚠️</span><span>${i.name}</span><span class="sev ${i.severity}">${i.severity}</span>`;
+    li.title = `${i.message || ""} — ${i.regulation || ""}`;
+    $("gdpr-issues").appendChild(li);
+  });
+  if ((gdpr.passed || []).length) {
+    const ph = document.createElement("li");
+    ph.innerHTML = `<span class="ic">✅</span><span>${gdpr.passed.length} checks passed</span><span class="sev pass">pass</span>`;
+    $("gdpr-issues").appendChild(ph);
+  }
+  if (!(gdpr.issues || []).length && !(gdpr.passed || []).length) $("gdpr-issues").innerHTML = "<li class='empty'>No GDPR data returned</li>";
+
+  const findings = (dpdp && dpdp.findings) || [];
+  const dpdpGrade = $("dpdp-grade");
+  if (dpdp && dpdp.score != null) {
+    const dg = dpdp.score >= 80 ? "A" : dpdp.score >= 60 ? "B" : dpdp.score >= 40 ? "C" : dpdp.score >= 20 ? "D" : "F";
+    dpdpGrade.textContent = `${dg} · ${dg === "A" ? "Excellent" : dg === "B" ? "Good" : dg === "C" ? "Needs Improvement" : dg === "D" ? "Poor" : "Critical"}`;
+    dpdpGrade.className = `grade ${dg}`;
+    dpdpGrade.style.display = "inline-block";
+    $("dpdp-score").textContent = dpdp.score;
+  }
+  $("dpdp-findings").innerHTML = "";
+  findings.slice(0, 8).forEach((f) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="ic">📋</span><span>${f}</span>`;
+    $("dpdp-findings").appendChild(li);
+  });
+  if (!findings.length) $("dpdp-findings").innerHTML = "<li class='empty'>No specific findings returned</li>";
+  const recs = (dpdp && dpdp.recommendations) || [];
+  $("dpdp-recs").innerHTML = recs.slice(0, 6).map((r) => `<div class="rec">→ ${r}</div>`).join("") || "<div class='rec'>No recommendations</div>";
+  const dpdpScore = (dpdp && dpdp.score) ?? score;
+  $("dash-donut").style.setProperty("--p", dpdpScore);
+  $("dash-score").textContent = dpdpScore;
+  $("dash-open").textContent = (scan.critical_count ?? 0) + (scan.high_count ?? 0);
+  $("dash-hi").textContent = scan.high_count ?? 0;
+  $("dash-ok").textContent = (scan.passed || []).length;
+  $("dash-meta").innerHTML = `<span>URL: <b>${scan.url}</b></span><span>Checks: <b>${scan.total_checks ?? 0}</b></span><span>GDPR score: <b>${gdpr.score ?? "—"}</b> · DPDP score: <b>${dpdpScore}</b></span>`;
+
+  $("results").classList.add("show");
+  $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+$("url").addEventListener("keydown", (e) => { if (e.key === "Enter") runScan(); });
+</script>
+</body>
+</html>

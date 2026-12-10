@@ -1,0 +1,192 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=e3]:
+    - dialog "Main navigation" [ref=e4]:
+      - navigation "Main" [ref=e6]:
+        - generic [ref=e7]:
+          - link "$ shopify dev" [ref=e8] [cursor=pointer]:
+            - /url: /dashboard/225656886
+          - generic [ref=e18]:
+            - link "Back" [ref=e19] [cursor=pointer]:
+              - /url: /dashboard/225656886/apps
+              - generic [ref=e24]:
+                - generic [ref=e26]: Compliance Engine
+                - generic [aria-hidden] [ref=e40]: Back
+            - list [ref=e41]:
+              - listitem [ref=e42]:
+                - link "Overview" [ref=e43] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817
+              - listitem [ref=e45]:
+                - link "Logs" [ref=e46] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817/logs
+              - listitem [ref=e48]:
+                - link "Versions" [ref=e49] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817/versions
+              - listitem [ref=e51]:
+                - link "App settings" [ref=e52] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817/settings
+        - generic [ref=e54]:
+          - link "Settings" [ref=e55] [cursor=pointer]:
+            - /url: https://admin.shopify.com/login?login_hint=madan.annavarapu%40gmail.com&returnPath=%2Forganization%2F225656886%2Fsettings%2Forganization-account%3Ffrom%3Ddev
+          - button "NiaDat" [ref=e63] [cursor=pointer]:
+            - generic [aria-hidden] [ref=e65]: "N"
+    - main [ref=e68]:
+      - generic [ref=e73]:
+        - navigation "Breadcrumb" [ref=e74]:
+          - list [ref=e75]:
+            - listitem [ref=e76]:
+              - link "Apps" [ref=e77] [cursor=pointer]:
+                - /url: /dashboard/225656886/apps
+            - listitem [ref=e85]:
+              - generic [aria-hidden] [ref=e86]: /
+              - link "Compliance Engine" [ref=e87] [cursor=pointer]:
+                - /url: /dashboard/225656886/apps/401586978817
+            - listitem [ref=e99]:
+              - generic [aria-hidden] [ref=e100]: /
+              - link "Versions" [ref=e101] [cursor=pointer]:
+                - /url: /dashboard/225656886/apps/401586978817/versions
+        - generic [aria-hidden] [ref=e103]: /
+        - heading "compliance-engine-6" [level=1] [ref=e104]
+        - generic [ref=e105]: Active
+      - main [ref=e108]:
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - generic [ref=e112]:
+              - heading "App details" [level=2] [ref=e114]
+              - generic [ref=e116]:
+                - generic [ref=e117]:
+                  - term [ref=e118]: name
+                  - definition [ref=e119]:
+                    - code [ref=e120]: Compliance Engine
+                - generic [ref=e121]:
+                  - term [ref=e122]: application_url
+                  - definition [ref=e123]:
+                    - code [ref=e124]: https://niadat.com/orchestrator
+                - generic [ref=e125]:
+                  - term [ref=e126]: embedded
+                  - definition [ref=e127]:
+                    - code [ref=e128]: "true"
+            - generic [ref=e129]:
+              - heading "Access scopes" [level=2] [ref=e131]
+              - generic [ref=e134]:
+                - term [ref=e135]: scopes
+                - definition [ref=e136]:
+                  - code [ref=e137]: read_customers,read_orders,write_customers
+            - generic [ref=e138]:
+              - heading "Authentication" [level=2] [ref=e140]
+              - generic [ref=e143]:
+                - term [ref=e144]: redirect_urls
+                - definition [ref=e145]:
+                  - code [ref=e146]: http://localhost:3000/auth/callbackhttps://niadat.com/auth/callback
+            - generic [ref=e147]:
+              - heading "Webhooks" [level=2] [ref=e149]
+              - generic [ref=e152]:
+                - term [ref=e153]: api_version
+                - definition [ref=e154]:
+                  - code [ref=e155]: 2024-10
+              - separator [ref=e156]
+              - generic [ref=e158]:
+                - generic [ref=e159]:
+                  - heading "Subscriptions" [level=3] [ref=e160]
+                  - generic [ref=e161]: "6"
+                - generic [ref=e163]:
+                  - generic [ref=e165]:
+                    - generic [ref=e166]:
+                      - term [ref=e167]: topic
+                      - definition [ref=e168]:
+                        - code [ref=e169]: orders/cancelled
+                    - generic [ref=e170]:
+                      - term [ref=e171]: uri
+                      - definition [ref=e172]:
+                        - code [ref=e173]: https://niadat.com/orchestrator/webhooks/shopify
+                  - generic [ref=e175]:
+                    - generic [ref=e176]:
+                      - term [ref=e177]: topic
+                      - definition [ref=e178]:
+                        - code [ref=e179]: app/uninstalled
+                    - generic [ref=e180]:
+                      - term [ref=e181]: uri
+                      - definition [ref=e182]:
+                        - code [ref=e183]: https://niadat.com/orchestrator/webhooks/shopify/uninstall
+                  - generic [ref=e185]:
+                    - generic [ref=e186]:
+                      - term [ref=e187]: topic
+                      - definition [ref=e188]:
+                        - code [ref=e189]: orders/create
+                    - generic [ref=e190]:
+                      - term [ref=e191]: uri
+                      - definition [ref=e192]:
+                        - code [ref=e193]: https://niadat.com/orchestrator/webhooks/shopify
+                  - generic [ref=e195]:
+                    - generic [ref=e196]:
+                      - term [ref=e197]: topic
+                      - definition [ref=e198]:
+                        - code [ref=e199]: orders/fulfilled
+                    - generic [ref=e200]:
+                      - term [ref=e201]: uri
+                      - definition [ref=e202]:
+                        - code [ref=e203]: https://niadat.com/orchestrator/webhooks/shopify
+                  - generic [ref=e205]:
+                    - generic [ref=e206]:
+                      - term [ref=e207]: topic
+                      - definition [ref=e208]:
+                        - code [ref=e209]: customers/create
+                    - generic [ref=e210]:
+                      - term [ref=e211]: uri
+                      - definition [ref=e212]:
+                        - code [ref=e213]: https://niadat.com/orchestrator/webhooks/shopify
+                  - generic [ref=e215]:
+                    - generic [ref=e216]:
+                      - term [ref=e217]: topic
+                      - definition [ref=e218]:
+                        - code [ref=e219]: customers/update
+                    - generic [ref=e220]:
+                      - term [ref=e221]: uri
+                      - definition [ref=e222]:
+                        - code [ref=e223]: https://niadat.com/orchestrator/webhooks/shopify
+            - generic [ref=e224]:
+              - heading "POS" [level=2] [ref=e227]
+              - generic [ref=e230]:
+                - term [ref=e231]: embedded
+                - definition [ref=e232]:
+                  - code [ref=e233]: "false"
+            - generic [ref=e234]:
+              - heading "Privacy compliance webhook subscriptions" [level=2] [ref=e237]
+              - generic [ref=e239]:
+                - generic [ref=e240]:
+                  - term [ref=e241]: api_version
+                  - definition [ref=e242]:
+                    - code [ref=e243]: 2024-10
+                - generic [ref=e244]:
+                  - term [ref=e245]: customers_redact_url
+                  - definition [ref=e246]:
+                    - code [ref=e247]: https://niadat.com/orchestrator/webhooks/shopify/gdpr-redact
+                - generic [ref=e248]:
+                  - term [ref=e249]: customers_data_request_url
+                  - definition [ref=e250]:
+                    - code [ref=e251]: https://niadat.com/orchestrator/webhooks/shopify/gdpr-data-request
+                - generic [ref=e252]:
+                  - term [ref=e253]: shop_redact_url
+                  - definition [ref=e254]:
+                    - code [ref=e255]: https://niadat.com/orchestrator/webhooks/shopify/gdpr-redact
+          - complementary [ref=e256]:
+            - generic [ref=e257]:
+              - heading "Timeline" [level=2] [ref=e259]
+              - list [ref=e261]:
+                - listitem [ref=e262]:
+                  - generic [ref=e266]:
+                    - generic [ref=e267]: Released
+                    - generic [ref=e268]:
+                      - button [ref=e271]:
+                        - time [ref=e272]: Oct 1, 2026 · 11:25 am
+                      - generic [aria-hidden] [ref=e273]: ·
+                      - generic [ref=e274]: Madan Mohan
+                - listitem [ref=e275]:
+                  - generic [ref=e279]:
+                    - generic [ref=e280]: Created
+                    - generic [ref=e281]:
+                      - button [ref=e284]:
+                        - time [ref=e285]: Oct 1, 2026 · 11:25 am
+                      - generic [aria-hidden] [ref=e286]: ·
+                      - generic [ref=e287]: Madan Mohan

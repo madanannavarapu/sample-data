@@ -1,0 +1,61 @@
+- generic [ref=f3e3]:
+  - generic [ref=f3e4]:
+    - status:
+      - paragraph [ref=f3e5]
+    - generic [ref=f3e8]:
+      - heading "App Orchestrator" [level=1] [ref=f3e10]
+      - paragraph [ref=f3e12]: Enterprise Shopify App Stack Audit & Governance Platform
+  - generic [ref=f3e14]:
+    - tablist [ref=f3e22]:
+      - tab "Dashboard" [ref=f3e23] [cursor=pointer]
+      - tab "Scanner" [ref=f3e26] [cursor=pointer]
+      - tab "Consent" [ref=f3e29] [cursor=pointer]
+      - tab "DSR" [active] [selected] [ref=f3e32] [cursor=pointer]
+      - tab "Settings" [ref=f3e35] [cursor=pointer]
+    - generic [ref=f3e67]:
+      - alert [ref=f3e68]:
+        - generic [ref=f3e70]:
+          - generic [ref=f3e71]: DSR not found
+          - button [ref=f3e85] [cursor=pointer]
+      - tablist [ref=f3e95]:
+        - tab "Requests (0)" [selected] [ref=f3e96] [cursor=pointer]
+        - tab "Templates (0)" [ref=f3e99] [cursor=pointer]
+        - tab "Statistics" [ref=f3e102] [cursor=pointer]
+      - generic [ref=f3e106]:
+        - generic [ref=f3e107]:
+          - heading "Data Subject Requests" [level=3] [ref=f3e108]
+          - button "New Request" [ref=f3e109] [cursor=pointer]
+        - generic [ref=f3e111]:
+          - generic [ref=f3e112]:
+            - generic [ref=f3e113]: Status
+            - generic [ref=f3e116]:
+              - combobox "Status" [ref=f3e117]:
+                - option "All" [selected]
+                - option "pending"
+                - option "processing"
+                - option "completed"
+                - option "rejected"
+                - option "withdrawn"
+              - generic [ref=f3e119]: All
+          - generic [ref=f3e126]:
+            - generic [ref=f3e127]: Type
+            - generic [ref=f3e130]:
+              - combobox "Type" [ref=f3e131]:
+                - option "All" [selected]
+                - option "access"
+                - option "rectification"
+                - option "erasure"
+                - option "restriction"
+                - option "portability"
+                - option "objection"
+              - generic [ref=f3e133]: All
+        - table [ref=f3e143]:
+          - rowgroup [ref=f3e144]:
+            - row [ref=f3e145]:
+              - columnheader "Customer" [ref=f3e146]
+              - columnheader "Email" [ref=f3e147]
+              - columnheader "Type" [ref=f3e148]
+              - columnheader "Status" [ref=f3e149]
+              - columnheader "Deadline" [ref=f3e150]
+              - columnheader "Actions" [ref=f3e151]
+          - rowgroup

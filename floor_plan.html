@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GYROS DINING AREA (1,599 sq.ft)</title>
+<style>
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #fff;
+  }
+  .container {
+    width: 339px;
+    height: 572px;
+    border: 3px solid #000;
+    position: relative;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background: #faf8f5;
+  }
+  .title {
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 4px 0 2px 0;
+    margin: 0;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 9px;
+    color: #666;
+    margin: 0 0 2px 0;
+  }
+  .zone-label {
+    position: absolute;
+    font-size: 7px;
+    font-weight: bold;
+    color: #333;
+    background: #fff;
+    padding: 1px 4px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+  }
+  .counter-note {
+    position: absolute;
+    font-size: 7px;
+    color: #666;
+    font-style: italic;
+  }
+  .aisle-note {
+    position: absolute;
+    font-size: 7px;
+    color: #666;
+    text-align: center;
+    width: 100%;
+  }
+  .grid-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 2px 8px;
+  }
+  .cell {
+    width: 52px;
+    height: 22px;
+    border: 1.5px solid #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    background: #fff;
+    box-sizing: border-box;
+  }
+  .cell .label {
+    font-size: 10px;
+    font-weight: bold;
+  }
+  .cell .size {
+    font-size: 6px;
+    color: #666;
+  }
+  .bench {
+    background: #e8e8e8;
+    border-color: #555;
+  }
+  .table {
+    background: #fff;
+  }
+  .aisle {
+    background: #f0f0f0;
+    border-color: #999;
+    border-style: dashed;
+    font-size: 7px;
+    color: #666;
+  }
+  .counter {
+    background: #ffeaa7;
+    border-color: #e67e22;
+    border-style: double;
+  }
+  .kitchen {
+    background: #d5f5e3;
+    border-color: #27ae60;
+  }
+  .entry {
+    background: #d6eaf8;
+    border-color: #2980b9;
+  }
+  .axis-label {
+    position: absolute;
+    font-size: 7px;
+    color: #333;
+    font-weight: bold;
+  }
+  .bottom-label {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 7px;
+    color: #333;
+    font-weight: bold;
+    text-align: center;
+    width: 100%;
+  }
+  .corner-label {
+    position: absolute;
+    font-size: 7px;
+    color: #333;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <p class="title">GYROS DINING AREA (1,599 sq.ft)</p>
+  <p class="subtitle">Scale: 1 ft = 10 px</p>
+
+  <!-- Z=57 -->
+  <div class="zone-label" style="top:42px;left:10px;">Z=57ft</div>
+  <div class="counter-note" style="top:55px;left:50%;transform:translateX(-50%);">&#8592; 3ft Counter Aisle &#8594;</div>
+
+  <!-- Z=54 row -->
+  <div class="grid-row" style="position:absolute;top:62px;left:20px;">
+    <div class="cell bench"><span class="label">B6</span><span class="size">3s</span></div>
+    <div class="cell table"><span class="label">T18</span><span class="size">4s</span></div>
+    <div class="cell table"><span class="label">T30</span><span class="size">6s</span></div>
+    <div class="cell table"><span class="label">T29</span><span class="size">6s</span></div>
+    <div class="cell bench"><span class="label">B12</span><span class="size">3s</span></div>
+  </div>
+
+  <!-- Z=48 row -->
+  <div class="grid-row" style="position:absolute;top:90px;left:20px;">
+    <div class="cell bench"><span class="label">B5</span><span class="size">3s</span></div>
+    <div class="cell table"><span class="label">T17</span><span class="size">4s</span></div>
+    <div class="cell table"><span class="label">T28</span><span class="size">6s</span></div>
+    <div class="cell table"><span class="label">T27</span><span class="size">6s</span></div>
+    <div class="cell bench"><span class="label">B11</span><span class="size">3s</span></div>
+  </div>
+
+  <!-- Z=42 row -->
+  <div class="grid-row" style="position:absolute;top:118px;left:20px;">
+    <div class="cell bench"><span class="label">B4</span><span class="size">3s</span></div>
+    <div class="cell table"><span class="label">T16</span><span class="size">4s</span></div>
+    <div class="cell table"><span class="label">T26</span><span class="size">6s</span></div>
+    <div class="cell table"><span class="label">T25</span><span class="size">6s</span></div>
+    <div class="cell bench"><span class="label">B10</span><span class="size">3s</span></div>
+  </div>
+
+  <!-- Z=36 row -->
+  <div class="grid-row" style="position:absolute;top:146px;left:20px;">
+    <div class="cell bench"><span class="label">B3</span><span class="size">3s</span></div>
+    <div class="cell table"><span class="label">T15</span><span class="size">4s</span></div>
+    <div class="cell table"><span class="label">T24</span><span class="size">6s</span></div>
+    <div class="cell table"><span class="label">T23</span><span class="size">6s</span></div>
+    <div class="cell bench"><span class="label">B9</span><span class="size">3s</span></div>
+  </div>
+
+  <!-- Z=30 row -->
+  <div class="grid-row" style="position:absolute;top:174px;left:20px;">
+    <div class="cell bench"><span class="label">B2</span><span class="size">3s</span></div>
+    <div class="cell table"><span class="label">T14</span><span class="size">4s</span></div>
+    <div class="cell table"><span class="label">T22</span><span class="size">6s</span></div>
+    <div class="cell table"><span class="label">T21</span><span class="size">6s</span></div>
+    <div class="cell bench"><span class="label">B8</span><span class="size">3s</span></div>
+  </div>
+
+  <!-- Z=24 row -->
+  <div class="grid-row" style="position:absolute;top:202px;left:20px;">
+    <div class="cell bench"><span class="label">B1</span><span class="size">3s</span></div>
+    <div class="cell table"><span class="label">T13</span><span class="size">4s</span></div>
+    <div class="cell table"><span class="label">T20</span><span class="size">6s</span></div>
+    <div class="cell table"><span class="label">T19</span><span class="size">6s</span></div>
+    <div class="cell bench"><span class="label">B7</span><span class="size">3s</span></div>
+  </div>
+
+  <!-- Z=21 row (aisles) -->
+  <div class="zone-label" style="top:230px;left:10px;">Z=21ft</div>
+  <div class="grid-row" style="position:absolute;top:248px;left:20px;">
+    <div class="cell aisle">Aisle<br>3ft</div>
+    <div class="cell table"><span class="label">T12</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>4ft</div>
+    <div class="cell table"><span class="label">T11</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>3ft</div>
+  </div>
+
+  <!-- Z=18 row -->
+  <div class="grid-row" style="position:absolute;top:276px;left:20px;">
+    <div class="cell aisle">Aisle<br>3ft</div>
+    <div class="cell table"><span class="label">T10</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>4ft</div>
+    <div class="cell table"><span class="label">T9</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>3ft</div>
+  </div>
+
+  <!-- Z=15 row -->
+  <div class="grid-row" style="position:absolute;top:304px;left:20px;">
+    <div class="cell aisle">Aisle<br>3ft</div>
+    <div class="cell table"><span class="label">T8</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>4ft</div>
+    <div class="cell table"><span class="label">T7</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>3ft</div>
+  </div>
+
+  <!-- Z=12 row -->
+  <div class="grid-row" style="position:absolute;top:332px;left:20px;">
+    <div class="cell aisle">Aisle<br>3ft</div>
+    <div class="cell table"><span class="label">T6</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>4ft</div>
+    <div class="cell table"><span class="label">T5</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>3ft</div>
+  </div>
+
+  <!-- Z=9 row -->
+  <div class="grid-row" style="position:absolute;top:360px;left:20px;">
+    <div class="cell aisle">Aisle<br>3ft</div>
+    <div class="cell table"><span class="label">T4</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>4ft</div>
+    <div class="cell table"><span class="label">T3</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>3ft</div>
+  </div>
+
+  <!-- Z=6 row -->
+  <div class="grid-row" style="position:absolute;top:388px;left:20px;">
+    <div class="cell aisle">Aisle<br>3ft</div>
+    <div class="cell table"><span class="label">T2</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>4ft</div>
+    <div class="cell table"><span class="label">T1</span><span class="size">4s</span></div>
+    <div class="cell aisle">Aisle<br>3ft</div>
+  </div>
+
+  <!-- Z=3 -->
+  <div class="zone-label" style="top:416px;left:10px;">Z=3ft</div>
+  <div class="kitchen" style="position:absolute;top:434px;left:20px;width:300px;height:28px;border:1.5px solid #27ae60;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:bold;color:#1e8449;">[KITCHEN ACCESS - 4ft door]</div>
+
+  <!-- Z=0 -->
+  <div class="entry" style="position:absolute;top:470px;left:20px;width:300px;height:28px;border:1.5px solid #2980b9;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:bold;color:#1a5276;">Z=0ft &nbsp; ← MAIN ENTRY from Lounge side →</div>
+
+  <!-- Axis labels -->
+  <div class="corner-label" style="bottom:8px;left:20px;font-size:7px;">X=0ft</div>
+  <div class="corner-label" style="bottom:8px;left:95px;font-size:7px;">X=5ft</div>
+  <div class="corner-label" style="bottom:8px;left:170px;font-size:7px;">X=10ft</div>
+  <div class="corner-label" style="bottom:8px;left:245px;font-size:7px;">X=15ft</div>
+  <div class="corner-label" style="bottom:8px;left:320px;font-size:7px;">X=20ft</div>
+  <div class="corner-label" style="bottom:25px;left:320px;font-size:7px;">X=25ft</div>
+
+  <!-- Counter aisle note -->
+  <div class="aisle-note" style="top:40px;left:50%;transform:translateX(-50%);font-size:7px;color:#e67e22;font-weight:bold;">← 3ft Counter Aisle →</div>
+
+  <!-- Secondary aisle note -->
+  <div class="aisle-note" style="bottom:60px;left:50%;transform:translateX(-50%);font-size:7px;color:#666;">← 3ft Secondary Aisle → &nbsp; ← 4ft Main Aisle →</div>
+</div>
+</body>
+</html>

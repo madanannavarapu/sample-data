@@ -1,0 +1,57 @@
+- generic [ref=f1e3]:
+  - generic [ref=f1e4]:
+    - status:
+      - paragraph [ref=f1e5]
+    - generic [ref=f1e8]:
+      - heading "App Orchestrator" [level=1] [ref=f1e10]
+      - paragraph [ref=f1e12]: Enterprise Shopify App Stack Audit & Governance Platform
+  - generic [ref=f1e14]:
+    - tablist [ref=f1e22]:
+      - tab "Dashboard" [ref=f1e23] [cursor=pointer]
+      - tab "Scanner" [ref=f1e26] [cursor=pointer]
+      - tab "Consent" [ref=f1e29] [cursor=pointer]
+      - tab "DSR" [active] [selected] [ref=f1e32] [cursor=pointer]
+      - tab "Settings" [ref=f1e35] [cursor=pointer]
+    - generic [ref=f1e67]:
+      - tablist [ref=f1e72]:
+        - tab "Requests (0)" [selected] [ref=f1e73] [cursor=pointer]
+        - tab "Templates (0)" [ref=f1e76] [cursor=pointer]
+        - tab "Statistics" [ref=f1e79] [cursor=pointer]
+      - generic [ref=f1e83]:
+        - generic [ref=f1e84]:
+          - heading "Data Subject Requests" [level=3] [ref=f1e85]
+          - button "New Request" [ref=f1e86] [cursor=pointer]
+        - generic [ref=f1e88]:
+          - generic [ref=f1e89]:
+            - generic [ref=f1e90]: Status
+            - generic [ref=f1e93]:
+              - combobox "Status" [ref=f1e94]:
+                - option "All" [selected]
+                - option "pending"
+                - option "processing"
+                - option "completed"
+                - option "rejected"
+                - option "withdrawn"
+              - generic [ref=f1e96]: All
+          - generic [ref=f1e103]:
+            - generic [ref=f1e104]: Type
+            - generic [ref=f1e107]:
+              - combobox "Type" [ref=f1e108]:
+                - option "All" [selected]
+                - option "access"
+                - option "rectification"
+                - option "erasure"
+                - option "restriction"
+                - option "portability"
+                - option "objection"
+              - generic [ref=f1e110]: All
+        - table [ref=f1e120]:
+          - rowgroup [ref=f1e121]:
+            - row [ref=f1e122]:
+              - columnheader "Customer" [ref=f1e123]
+              - columnheader "Email" [ref=f1e124]
+              - columnheader "Type" [ref=f1e125]
+              - columnheader "Status" [ref=f1e126]
+              - columnheader "Deadline" [ref=f1e127]
+              - columnheader "Actions" [ref=f1e128]
+          - rowgroup

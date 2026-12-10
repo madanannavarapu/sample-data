@@ -1,0 +1,145 @@
+- generic [ref=f2e3]:
+  - generic:
+    - link "Skip to content":
+      - /url: "#AppFrameMain"
+  - generic [ref=f2e5]:
+    - link [ref=f2e7] [cursor=pointer]:
+      - /url: /5036476
+      - img "Return to home page" [ref=f2e8]
+    - generic [ref=f2e9]:
+      - generic [ref=f2e11]:
+        - generic [ref=f2e12]: Search
+        - searchbox "Search" [ref=f2e13]
+      - button [ref=f2e18] [cursor=pointer]:
+        - link "Notifications" [ref=f2e19]:
+          - /url: /5036476/notifications
+      - button [ref=f2e26] [cursor=pointer]:
+        - img "Avatar with initials N I" [ref=f2e28]:
+          - img [ref=f2e30]:
+            - generic [ref=f2e31]: NI
+        - generic [ref=f2e32]:
+          - paragraph [ref=f2e33]: NiaDat
+          - paragraph [ref=f2e34]: Madan Mohan
+  - generic "Navigation" [ref=f2e35]:
+    - navigation [ref=f2e36]:
+      - generic [ref=f2e37]:
+        - list [ref=f2e39]:
+          - listitem [ref=f2e40]:
+            - link "ALL APPS" [ref=f2e43] [cursor=pointer]:
+              - /url: /5036476/apps
+        - heading "Compliance Engine" [level=2] [ref=f2e51]
+        - list [ref=f2e53]:
+          - listitem [ref=f2e54]:
+            - link "Overview" [ref=f2e57] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/overview
+          - listitem [ref=f2e59]:
+            - link "API access requests" [ref=f2e62] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/api_access
+          - listitem [ref=f2e64]:
+            - link "Distribution" [ref=f2e67] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/distribution
+          - listitem [ref=f2e69]:
+            - link "App history" [ref=f2e72] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/history
+  - main [ref=f2e77]:
+    - generic [ref=f2e90]:
+      - generic [ref=f2e93]:
+        - navigation [ref=f2e96]:
+          - link "Click to go back" [ref=f2e97] [cursor=pointer]:
+            - /url: /5036476/apps/401586978817/overview
+        - heading "App Store review" [level=1] [ref=f2e105]
+      - generic [ref=f2e106]:
+        - generic [ref=f2e108]:
+          - generic [ref=f2e110]:
+            - generic [ref=f2e111]: Attention
+            - generic [ref=f2e112]: Draft
+          - generic [ref=f2e113]:
+            - paragraph [ref=f2e115]: Complete preliminary steps to prepare your submission
+            - generic [ref=f2e116]:
+              - button "Submit for review" [disabled]
+        - generic [ref=f2e117]:
+          - heading "Preliminary steps" [level=2] [ref=f2e119]
+          - generic [ref=f2e121]:
+            - heading "Queries supported API versions" [level=3] [ref=f2e136]
+            - heading "Fixed requirement issues with configuration" [level=3] [ref=f2e151]
+            - heading "Added an emergency contact for your account" [level=3] [ref=f2e166]
+            - generic [ref=f2e179]:
+              - heading "Created listing (English)" [level=3] [ref=f2e181]
+              - link "Edit" [ref=f2e183] [cursor=pointer]:
+                - /url: /5036476/apps/401586978817/edit_listing/en
+            - generic [ref=f2e194]:
+              - heading "Recommended changes for Shopify App Store listing" [level=3] [ref=f2e198]
+              - generic [ref=f2e199]: An AI check recommended changes for your listing.
+              - button "View suggestions" [ref=f2e202] [cursor=pointer]
+            - generic [ref=f2e217]:
+              - heading "Completed request to access protected customer data" [level=3] [ref=f2e219]
+              - link "Review" [ref=f2e221] [cursor=pointer]:
+                - /url: /5036476/apps/401586978817/customer_data
+            - generic [ref=f2e222]:
+              - generic [ref=f2e223]: Automated check in progress
+              - generic [ref=f2e232]:
+                - heading "Automated checks for common errors" [level=3] [ref=f2e236]
+                - list [ref=f2e429]:
+                  - listitem [ref=f2e430]:
+                    - generic [ref=f2e438]:
+                      - text: Immediately
+                      - link "authenticates after install" [ref=f2e439] [cursor=pointer]:
+                        - /url: https://shopify.dev/docs/apps/launch/app-requirements-checklist#a-authentication
+                  - listitem [ref=f2e440]:
+                    - generic [ref=f2e448]:
+                      - text: Immediately
+                      - link "redirects to app UI" [ref=f2e449] [cursor=pointer]:
+                        - /url: https://shopify.dev/docs/apps/launch/app-requirements-checklist#b-permissions
+                      - text: after authentication
+                  - listitem [ref=f2e450]:
+                    - generic [ref=f2e458]:
+                      - text: Provides mandatory
+                      - link "compliance webhooks" [ref=f2e459] [cursor=pointer]:
+                        - /url: https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance#mandatory-compliance-webhooks
+                  - listitem [ref=f2e460]:
+                    - generic [ref=f2e468]:
+                      - text: Verifies webhooks with
+                      - link "HMAC signatures" [ref=f2e469] [cursor=pointer]:
+                        - /url: https://shopify.dev/docs/apps/build/webhooks/verify-deliveries#hmac-verification
+                  - listitem [ref=f2e470]:
+                    - generic [ref=f2e478]:
+                      - text: Uses a
+                      - link "valid TLS certificate" [ref=f2e479] [cursor=pointer]:
+                        - /url: https://shopify.dev/docs/apps/store/security/tls-certificates
+                - generic [ref=f2e480]:
+                  - button "Run" [disabled]
+                  - paragraph [ref=f2e482]: You can leave this page while these checks are running
+            - generic [ref=f2e308]:
+              - 'heading "Selected app capabilities: embedded" [level=3] [ref=f2e310]'
+              - button "Change" [ref=f2e312] [cursor=pointer]
+            - generic [ref=f2e322]:
+              - heading "Embedded app checks" [level=3] [ref=f2e326]
+              - paragraph [ref=f2e328]: Auto-checked every 2 hours. Log in and interact with your app on a dev store to generate session data.
+              - paragraph [ref=f2e342]: Using the latest App Bridge script loaded from Shopify's CDN
+              - paragraph [ref=f2e356]:
+                - text: Using
+                - link "session tokens" [ref=f2e357] [cursor=pointer]:
+                  - /url: https://shopify.dev/docs/apps/build/authentication-authorization/session-tokens
+                - text: for user authentication
+            - generic [ref=f2e367]:
+              - heading "Run AI self review and confirm all App Store Requirements are met" [level=3] [ref=f2e371]
+              - paragraph [ref=f2e373]:
+                - generic [ref=f2e374]:
+                  - generic [ref=f2e375]: Use your AI assistant to run through the app review checks and get feedback before you submit. This can reduce review time and increase your chances of approval.
+                  - generic [ref=f2e376]:
+                    - text: Install the
+                    - link "Shopify AI Toolkit" [ref=f2e377] [cursor=pointer]:
+                      - /url: https://shopify.dev/docs/apps/build/ai-toolkit
+                    - text: "if you haven't already, then run this command:"
+              - generic [ref=f2e379]:
+                - generic [ref=f2e384]:
+                  - generic [ref=f2e385]: Shopify AI Toolkit command
+                  - generic [ref=f2e390]:
+                    - alert "Shopify AI Toolkit command Copy text to clipboard" [ref=f2e391]: /shopify-app-store-review
+                    - button "Copy text to clipboard" [ref=f2e394] [cursor=pointer]
+                - generic [ref=f2e404]:
+                  - checkbox "I've reviewed all the App Store Requirements" [checked] [disabled] [ref=f2e407]
+                  - generic [ref=f2e410]:
+                    - text: I've reviewed all the
+                    - link "App Store Requirements" [ref=f2e411] [cursor=pointer]:
+                      - /url: https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements

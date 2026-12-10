@@ -1,0 +1,330 @@
+{
+  "character_reference": "Child Krishna, age 5, glowing blue skin, large expressive dark eyes with mischievous sparkle, charming innocent smile, golden crown with peacock feather, intricate gold necklaces and armbands, bright yellow silk dhoti with gold floral embroidery, dark curly hair slightly disheveled",
+
+  "shot_sets": [
+    {
+      "id": "makhan_chor",
+      "project": "Bal Krishna Makhan Thief - 30s Cinematic Animation",
+      "shots": [
+        {
+          "id": 1,
+          "name": "Wide Establishing",
+          "time": "0:00-0:05",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Wide establishing shot of moonlit traditional Indian village courtyard in Gokul at night. Cows resting under banyan tree. Warm golden glow from kitchen window. Oil lamps flickering. Soft moonlight casting blue-silver tones across mud-walled houses. Floating golden dust particles. Photorealistic textures, dreamy atmosphere.",
+          "camera": "Static wide shot, slight low angle"
+        },
+        {
+          "id": 2,
+          "name": "Tiptoe Shot",
+          "time": "0:05-0:10",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Medium shot of child Krishna (glowing blue skin, mischievous dark eyes, golden crown with peacock feather, yellow silk dhoti) standing on tiptoe reaching for clay butter pots hanging from ceiling. Playfully guilty expression. Warm golden light from oil lamp. Floating golden dust. Photorealistic.",
+          "camera": "Slow push-in from medium shot"
+        },
+        {
+          "id": 3,
+          "name": "Mischievous Eyes Close-up",
+          "time": "0:10-0:15",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Extreme close-up of child Krishna's face. Glowing blue skin, large dark eyes with mischievous sparkle and divine glow. Charming smile forming. Golden crown with peacock feather. Soft warm lighting, bokeh background. Divine aura. Floating golden dust. Dreamy atmosphere. Photorealistic.",
+          "camera": "Slow push-in to extreme close-up, shallow depth of field"
+        },
+        {
+          "id": 4,
+          "name": "Butter Pot Tipping",
+          "time": "0:15-0:20",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Child Krishna (glowing blue skin, golden crown, yellow dhoti) tips clay butter pot. Golden butter drips slowly onto kitchen floor, catching warm light. Delighted smile, eyes wide. Slow-motion drip. Warm golden lighting, floating golden dust. Traditional Indian kitchen. Photorealistic.",
+          "camera": "Medium close-up, slow motion on butter drip"
+        },
+        {
+          "id": 5,
+          "name": "Butter on Cheek",
+          "time": "0:20-0:25",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Medium shot of child Krishna (glowing blue skin, golden crown with peacock feather) with golden butter smeared on cheek. Playfully guilty yet adorable. One hand reaching toward pots. Warm golden lamplight. Traditional kitchen, clay pots, cows through window. Floating marigold petals. Divine glow. Photorealistic.",
+          "camera": "Medium shot, slight tilt, warm color grading"
+        },
+        {
+          "id": 6,
+          "name": "Final Smile",
+          "time": "0:25-0:30",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Warm close-up of child Krishna (glowing blue skin, dark sparkling eyes, golden crown) smiling directly at camera with butter on cheek. Pure innocent joy and divine warmth. Soft golden glow intensifying. Golden dust swirling. Warm lighting, dreamy bokeh. Fade to golden light. Divine aura. Photorealistic, emotionally captivating.",
+          "camera": "Close-up, slow zoom in, gentle fade to gold"
+        }
+      ]
+    },
+    {
+      "id": "govardhan_leela",
+      "project": "Govardhan Leela - Krishna Lifts the Mountain - 30s Cinematic Animation",
+      "shots": [
+        {
+          "id": 1,
+          "name": "Village Establishing",
+          "time": "0:00-0:05",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Wide establishing shot of Vrindavan village with massive Govardhan mountain in background. Villagers gathering cows and families. Dark storm clouds gathering on horizon. Tension in the air. Traditional Indian mud houses, green fields, banyan trees. Dramatic lighting. Photorealistic textures.",
+          "camera": "Wide establishing shot, slow pan across landscape"
+        },
+        {
+          "id": 2,
+          "name": "Krishna Commands",
+          "time": "0:05-0:10",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Medium shot of child Krishna (glowing blue skin, golden crown with peacock feather, yellow dhoti) standing confidently before Govardhan mountain. He raises one hand with finger pointed upward. Calm divine authority in expression. Villagers watching in awe behind him. Dramatic sky. Photorealistic.",
+          "camera": "Medium shot, slight low angle to show authority"
+        },
+        {
+          "id": 3,
+          "name": "Lifting the Mountain",
+          "time": "0:10-0:15",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Epic wide shot of child Krishna (small glowing blue figure) lifting massive Govardhan mountain with single finger of left hand. Mountain rising into clouds. Villagers and cows rushing underneath for shelter. Divine golden light radiating from Krishna. Storm clouds parting. Breathtaking scale contrast. Photorealistic.",
+          "camera": "Wide shot showing scale, slow tilt up following mountain"
+        },
+        {
+          "id": 4,
+          "name": "Shelter Under Mountain",
+          "time": "0:15-0:20",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Under Govardhan mountain held aloft by Krishna's finger. Villagers, cows, children sheltered safely underneath. Warm golden light emanating from Krishna (glowing blue, golden crown) at center. Peaceful expressions despite storm raging outside. Rain falling around mountain edges. Safe haven. Photorealistic, warm lighting.",
+          "camera": "Medium wide shot under mountain, warm golden tones"
+        },
+        {
+          "id": 5,
+          "name": "Devotee Worship",
+          "time": "0:20-0:25",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Close-up of elderly village woman with folded hands (namaste) looking up at Krishna with tears of devotion. Other villagers around her, some placing flowers at his feet. Krishna (glowing blue, golden crown) looking down with gentle loving smile. Warm golden divine light. Floating flower petals. Emotional devotional moment. Photorealistic.",
+          "camera": "Close-up on devotee, pull back to reveal group"
+        },
+        {
+          "id": 6,
+          "name": "Final Divine Shot",
+          "time": "0:25-0:30",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Epic wide shot of Krishna (glowing blue, golden crown with peacock feather) holding Govardhan mountain with one finger, divine golden aura radiating. Storm clearing, rainbow appearing. Villagers safe underneath. Majestic composition. Floating golden particles and flower petals. Divine radiance. Fade to golden light. Photorealistic, breathtaking.",
+          "camera": "Wide epic shot, slow zoom out, fade to gold"
+        }
+      ]
+    },
+    {
+      "id": "kaliya_mardan",
+      "project": "Kaliya Mardan - Krishna Subdues the Serpent - 30s Cinematic Animation",
+      "shots": [
+        {
+          "id": 1,
+          "name": "River Yamuna",
+          "time": "0:00-0:05",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Wide shot of Yamuna river in Vrindavan. Serene blue-green water reflecting sky. Birds flying. Trees along banks. Suddenly water surface ripples ominously. Dark serpentine shadow moving beneath. Peaceful yet foreboding atmosphere. Photorealistic water textures, natural lighting.",
+          "camera": "Wide establishing shot, slow pan over river"
+        },
+        {
+          "id": 2,
+          "name": "Kaliya Emerges",
+          "time": "0:05-0:10",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Dramatic shot of massive multi-headed serpent Kaliya emerging from Yamuna river. Five venomous hoods spread wide. Dark scales glistening with water. Poisonous fumes rising. River churning violently. Terrifying creature towering over riverbank. Dramatic lighting, dark mood. Photorealistic serpent textures.",
+          "camera": "Low angle looking up at Kaliya, dramatic reveal"
+        },
+        {
+          "id": 3,
+          "name": "Krishna Jumps In",
+          "time": "0:10-0:15",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Child Krishna (glowing blue skin, golden crown, yellow dhoti) leaping gracefully from tree branch into Yamuna river. Mid-air pose, arms outstretched, expression of fearless determination mixed with divine playfulness. Golden crown gleaming. Water splashing below. Dynamic action pose. Dramatic lighting. Photorealistic.",
+          "camera": "Action shot, tracking jump, slow motion"
+        },
+        {
+          "id": 4,
+          "name": "Dancing on Heads",
+          "time": "0:15-0:20",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Child Krishna (glowing blue skin, golden crown with peacock feather) dancing triumphantly on heads of multi-headed serpent Kaliya in Yamuna river. One foot on each hood, graceful dance pose. Serpent writhing beneath. Water splashing dramatically. Divine golden glow around Krishna. Victorious expression. Epic composition. Photorealistic.",
+          "camera": "Dynamic medium shot, circling around the action"
+        },
+        {
+          "id": 5,
+          "name": "Kaliya Subdued",
+          "time": "0:20-0:25",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Kaliya serpent bowed in submission, multiple heads lowered. Krishna (glowing blue, golden crown) standing on serpent, divine light radiating. Serpent wives (naginis) emerging from water with folded hands pleading for mercy. Calm after storm. Peaceful river scene returning. Warm golden light. Photorealistic.",
+          "camera": "Wide shot showing submission, warm tones returning"
+        },
+        {
+          "id": 6,
+          "name": "Victory Pose",
+          "time": "0:25-0:30",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Close-up of child Krishna (glowing blue skin, radiant dark eyes, golden crown with peacock feather) standing victorious, arms raised in triumph. Divine golden aura intensifying. Serene smile. Yamuna river calm and blue behind him. Floating golden particles and flower petals. Sunset lighting. Majestic divine hero. Fade to golden light. Photorealistic.",
+          "camera": "Close-up, slow zoom in, fade to gold"
+        }
+      ]
+    },
+    {
+      "id": "radha_krishna_prem",
+      "project": "Radha Krishna - Divine Love - 30s Cinematic Animation",
+      "shots": [
+        {
+          "id": 1,
+          "name": "Vrindavan Garden",
+          "time": "0:00-0:05",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Wide shot of enchanted Vrindavan garden at golden hour. Flowering kadamba trees, lotus ponds, parrots. Soft golden sunlight filtering through leaves. Romantic serene atmosphere. Petals floating in warm breeze. Traditional Indian divine garden setting. Photorealistic flowers, warm golden tones.",
+          "camera": "Wide establishing shot, gentle floating camera"
+        },
+        {
+          "id": 2,
+          "name": "Radha Appears",
+          "time": "0:05-0:10",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Beautiful Radha (golden skin, large expressive dark eyes, traditional white and red sari with gold border, jasmine flowers in braided hair, golden jewelry) walking through Vrindavan garden. Graceful movements. Looking around with gentle longing expression. Soft golden sunlight. Flower petals falling. Photorealistic, warm romantic tones.",
+          "camera": "Medium shot, tracking her movement"
+        },
+        {
+          "id": 3,
+          "name": "Krishna Playing Flute",
+          "time": "0:10-0:15",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Medium shot of Krishna (glowing blue skin, golden crown with peacock feather, yellow dhoti, gold jewelry) leaning against kadamba tree playing golden flute. Eyes half-closed in divine melody. Enchanting music emanating. Flowers blooming around him as he plays. Soft golden light. Deer listening nearby. Divine musician. Photorealistic.",
+          "camera": "Medium shot, slow push-in, dreamy atmosphere"
+        },
+        {
+          "id": 4,
+          "name": "Eyes Meet",
+          "time": "0:15-0:20",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Close-up of Radha and Krishna facing each other. Krishna (glowing blue, golden crown) and Radha (golden skin, jasmine flowers). Eyes locked in eternal love. Divine recognition. Soft golden glow intensifying around both. Rose petals falling between them. Warm golden hour light. Romantic divine atmosphere. Photorealistic faces.",
+          "camera": "Close-up two-shot, shallow depth of field"
+        },
+        {
+          "id": 5,
+          "name": "Raas Leela Dance",
+          "time": "0:20-0:25",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Wide shot of Radha and Krishna dancing Raas Leela in moonlit Vrindavan clearing. Multiple divine forms of Krishna dancing with gopis in circular pattern. Moonlight and golden divine light mixing. Flowers swirling in dance. Flowing garments. Joyful divine celebration. Cosmic dance. Photorealistic, magical atmosphere.",
+          "camera": "Wide overhead shot, spinning with the dance"
+        },
+        {
+          "id": 6,
+          "name": "Eternal Union",
+          "time": "0:25-0:30",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Close-up of Radha and Krishna forehead to forehead, eyes closed, serene smiles. Divine golden aura merging around both. Krishna's flute in one hand, Radha's hand in the other. Flower petals swirling. Soft warm golden light intensifying. Eternal love manifest. Fade to golden light. Dreamy romantic atmosphere. Photorealistic, emotionally captivating.",
+          "camera": "Close-up, slow zoom in, fade to golden light"
+        }
+      ]
+    },
+    {
+      "id": "childhood_leela",
+      "project": "Bal Krishna Childhood Play - 30s Cinematic Animation",
+      "shots": [
+        {
+          "id": 1,
+          "name": "Morning in Gokul",
+          "time": "0:00-0:05",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Wide shot of Gokul village at dawn. Golden sunrise light. Traditional mud houses, cows walking, women carrying water pots. Birds singing. Peaceful rural Indian morning. Child Krishna visible in distance running. Warm golden tones, peaceful atmosphere. Photorealistic village life.",
+          "camera": "Wide establishing shot, gentle morning light"
+        },
+        {
+          "id": 2,
+          "name": "Stealing Butter with Friends",
+          "time": "0:05-0:10",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Child Krishna (glowing blue skin, golden crown, yellow dhoti) and friends (Balaram, other village boys) tiptoeing toward butter pots. Krishna leading, finger to lips 'shh'. Mischievous group dynamics. Traditional Indian courtyard. Warm golden morning light. Floating golden dust. Photorealistic, playful atmosphere.",
+          "camera": "Medium wide shot, tracking the group"
+        },
+        {
+          "id": 3,
+          "name": "Crawling to Mother Yashoda",
+          "time": "0:10-0:15",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. adorable baby Krishna (glowing blue skin, tiny golden crown, just a small yellow cloth) crawling on floor toward Mother Yashoda. Looking up with biggest innocent dark eyes. Reaching up with tiny hands. Mother Yashoda (beautiful Indian woman in traditional sari) smiling with infinite love. Warm golden indoor light. Emotional mother-child moment. Photorealistic.",
+          "camera": "Low angle from Krishna's level, warm tones"
+        },
+        {
+          "id": 4,
+          "name": "Yashoda Chasing Krishna",
+          "time": "0:15-0:20",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Dynamic action shot of Mother Yashoda (traditional sari, rolling pin in hand) chasing child Krishna (glowing blue skin, golden crown, running and laughing) through village courtyard. Cows moving aside. Other boys laughing. Playful domestic chaos. Dust rising. Warm golden sunlight. Joyful family scene. Photorealistic, energetic movement.",
+          "camera": "Tracking shot following the chase, dynamic movement"
+        },
+        {
+          "id": 5,
+          "name": "Crying for Attention",
+          "time": "0:20-0:25",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Child Krishna (glowing blue skin, golden crown with peacock feather) sitting on floor pretending to cry. Tiny fists rubbing eyes. Peek-a-boo between fingers to check if mother is watching. Adorable manipulative cuteness. Mother Yashoda approaching with loving exasperation. Warm golden indoor light. Emotional, humorous. Photorealistic.",
+          "camera": "Close-up on Krishna's fake crying, pull back to reveal mother"
+        },
+        {
+          "id": 6,
+          "name": "Mother's Embrace",
+          "time": "0:25-0:30",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Warm close-up of Mother Yashoda holding child Krishna (glowing blue skin, golden crown) in tight embrace. Krishna's arms around her neck. Both smiling with pure love. Warm golden glow intensifying around them. Floating golden particles. Soft bokeh background of traditional home. Eternal mother-son bond. Fade to golden light. Photorealistic, deeply emotional.",
+          "camera": "Close-up, warm lighting, fade to golden light"
+        }
+      ]
+    },
+    {
+      "id": "universal_form",
+      "project": "Vishvarupa Darshan - Krishna Shows Universal Form - 30s Cinematic Animation",
+      "shots": [
+        {
+          "id": 1,
+          "name": "Battlefield Setting",
+          "time": "0:00-0:05",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Wide establishing shot of Kurukshetra battlefield at dawn. Two massive armies facing each other. War elephants, chariots, soldiers. Tension in the air. Krishna (glowing blue, golden crown) standing as charioteer with Arjuna. Dramatic sky with golden and dark clouds. Epic scale. Photorealistic, cinematic lighting.",
+          "camera": "Wide establishing shot, epic scale"
+        },
+        {
+          "id": 2,
+          "name": "Arjuna's Despair",
+          "time": "0:05-0:10",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Close-up of Arjuna (warrior, muscular, traditional armor, bow fallen) slumped in chariot. Tears in eyes. Looking at Krishna (glowing blue, calm expression) with desperate question. Battle-ready warriors visible in background. Emotional weight of war. Dramatic lighting. Photorealistic emotional expressions.",
+          "camera": "Close-up on Arjuna, emotional, dramatic lighting"
+        },
+        {
+          "id": 3,
+          "name": "Krishna Begins Transformation",
+          "time": "0:10-0:15",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Krishna (glowing blue skin, golden crown) standing in chariot. Expression shifts from calm to cosmic. Eyes begin glowing with infinite light. Divine aura expanding. Golden particles swirling faster. Hair floating upward. Clothes transforming into celestial garments. Reality beginning to distort around him. Arjuna watching in awe. Dramatic lighting shift. Photorealistic divine transformation.",
+          "camera": "Medium shot, dramatic upward tilt as power grows"
+        },
+        {
+          "id": 4,
+          "name": "Universal Form Revealed",
+          "time": "0:15-0:20",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. EPIC shot of Krishna revealing Vishvarupa - the Universal Form. Infinite heads in all directions (sun, moon, gods, cosmic beings). Infinite arms holding every weapon. Infinite universes within the form. Blazing with thousands of suns. Cosmic fire, lightning, galaxies. Arjuna tiny below, trembling. The most awe-inspiring divine vision. Photorealistic cosmic scale, impossible grandeur.",
+          "camera": "Extreme wide shot showing cosmic scale, dynamic movement"
+        },
+        {
+          "id": 5,
+          "name": "Time Devouring All",
+          "time": "0:20-0:25",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. Close-up within the Universal Form showing mouths of time (Kala) consuming all beings. Armies being swallowed by cosmic jaws. Worlds being destroyed and recreated. Cosmic cycle of creation and destruction. Simultaneously terrifying and awe-inspiring. Blinding divine light. Arjuna's horrified face reflected. Photorealistic cosmic horror and beauty.",
+          "camera": "Dynamic close-ups within cosmic form, chaotic movement"
+        },
+        {
+          "id": 6,
+          "name": "Return to Gentle Krishna",
+          "time": "0:25-0:30",
+          "duration_sec": 5,
+          "prompt": "Cinematic 3D animation, Pixar style. The Universal Form contracts back to gentle child Krishna (glowing blue skin, golden crown with peacock feather, warm smile) standing in chariot. Calm expression. Arjuna bowing with folded hands, tears of devotion. Battlefield silent. Warm golden light returning. Divine peace after cosmic revelation. Floating golden particles. Fade to golden light. Photorealistic, serene.",
+          "camera": "Close-up on Krishna's gentle smile, fade to gold"
+        }
+      ]
+    }
+  ]
+}

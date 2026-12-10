@@ -1,0 +1,35 @@
+- generic [ref=f3e3]:
+  - generic [ref=f3e4]:
+    - status:
+      - paragraph [ref=f3e5]
+    - generic [ref=f3e8]:
+      - heading "App Orchestrator" [level=1] [ref=f3e10]
+      - paragraph [ref=f3e12]: Enterprise Shopify App Stack Audit & Governance Platform
+  - generic [ref=f3e14]:
+    - tablist [ref=f3e22]:
+      - tab "Dashboard" [selected] [ref=f3e23] [cursor=pointer]
+      - tab "Scanner" [ref=f3e26] [cursor=pointer]
+      - tab "Consent" [ref=f3e29] [cursor=pointer]
+      - tab "DSR" [ref=f3e32] [cursor=pointer]
+      - tab "Settings" [ref=f3e35] [cursor=pointer]
+    - generic [ref=f3e39]:
+      - generic [ref=f3e40]:
+        - generic [ref=f3e42]:
+          - heading "App Inventory" [level=3] [ref=f3e43]
+          - paragraph [ref=f3e44]: "0"
+          - paragraph [ref=f3e45]: 0 active · $0.00/mo
+        - generic [ref=f3e47]:
+          - heading "Compliance" [level=3] [ref=f3e48]
+          - paragraph [ref=f3e49]: "0"
+          - paragraph [ref=f3e50]: 0 high · 0 med · 0 low
+        - generic [ref=f3e52]:
+          - heading "Potential Savings" [level=3] [ref=f3e53]
+          - paragraph [ref=f3e54]: $0.00/mo
+          - paragraph [ref=f3e55]: $0/yr total spend
+      - generic [ref=f3e56]:
+        - generic [ref=f3e59]:
+          - heading "Top Costly Apps" [level=3] [ref=f3e60]
+          - paragraph [ref=f3e61]: Refresh your app inventory to see data.
+        - generic [ref=f3e64]:
+          - heading "Apps by Category" [level=3] [ref=f3e65]
+          - paragraph [ref=f3e66]: Categorize apps to see breakdown.

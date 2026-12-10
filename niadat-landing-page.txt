@@ -1,0 +1,63 @@
+- generic [active] [ref=f6e1]:
+  - alert [ref=f6e2]
+  - generic [ref=f6e3]:
+    - banner [ref=f6e4]:
+      - generic [ref=f6e5]:
+        - generic [ref=f6e6]: Compliance Engine
+        - generic [ref=f6e11]:
+          - link "Sign In" [ref=f6e12] [cursor=pointer]:
+            - /url: /login
+          - link "Get Started" [ref=f6e13] [cursor=pointer]:
+            - /url: /register
+    - generic [ref=f6e14]:
+      - heading "GRC Platform for Indian Compliance" [level=1] [ref=f6e15]
+      - paragraph [ref=f6e16]: One platform to assess, track, and prove compliance across DPDP Act, GDPR, RBI, and CERT-IN. Consent management, DSR automation, evidence collection, and regulator-ready reporting.
+      - generic [ref=f6e17]:
+        - link "Get Started Free" [ref=f6e18] [cursor=pointer]:
+          - /url: /register
+        - link "Sign In" [ref=f6e21] [cursor=pointer]:
+          - /url: /login
+    - generic [ref=f6e22]:
+      - heading "Supported Regulations" [level=2] [ref=f6e23]
+      - paragraph [ref=f6e24]: One platform, four regulatory frameworks
+      - generic [ref=f6e25]:
+        - generic [ref=f6e26]:
+          - generic [ref=f6e27]: DPDP Act
+          - generic [ref=f6e28]: India's Digital Personal Data Protection Act
+        - generic [ref=f6e29]:
+          - generic [ref=f6e30]: GDPR
+          - generic [ref=f6e31]: EU General Data Protection Regulation
+        - generic [ref=f6e32]:
+          - generic [ref=f6e33]: RBI
+          - generic [ref=f6e34]: Reserve Bank of India guidelines
+        - generic [ref=f6e35]:
+          - generic [ref=f6e36]: CERT-IN
+          - generic [ref=f6e37]: Indian CERT directions & cybersecurity
+    - generic [ref=f6e38]:
+      - heading "Everything you need for compliance" [level=2] [ref=f6e39]
+      - generic [ref=f6e40]:
+        - generic [ref=f6e41]:
+          - heading "Compliance Assessment" [level=3] [ref=f6e47]
+          - paragraph [ref=f6e48]: 91-control assessment across DPDP Act, GDPR, RBI & CERT-IN. Get your readiness score in minutes.
+        - generic [ref=f6e49]:
+          - heading "Consent Management" [level=3] [ref=f6e54]
+          - paragraph [ref=f6e55]: Cookie banner widget with full consent tracking. Manage visitor preferences across essential, analytics & marketing categories.
+        - generic [ref=f6e56]:
+          - heading "DSR Automation" [level=3] [ref=f6e63]
+          - paragraph [ref=f6e64]: Automated Data Subject Request handling — access, deletion, and portability with email notifications.
+        - generic [ref=f6e65]:
+          - heading "Action Center" [level=3] [ref=f6e70]
+          - paragraph [ref=f6e71]: Prioritized compliance tasks with effort estimates, regulatory references, and status tracking.
+        - generic [ref=f6e72]:
+          - heading "Evidence & Reporting" [level=3] [ref=f6e77]
+          - paragraph [ref=f6e78]: Upload evidence, generate regulator-ready PDF/Excel reports for DPDP, RBI & CERT-IN.
+        - generic [ref=f6e79]:
+          - heading "Integrations" [level=3] [ref=f6e83]
+          - paragraph [ref=f6e84]: Connect Shopify, GitHub, Slack, Jira, Google Workspace & AWS for automated compliance signals.
+    - generic [ref=f6e85]:
+      - heading "Ready to simplify compliance?" [level=2] [ref=f6e86]
+      - paragraph [ref=f6e87]: Get started free — no credit card required.
+      - link "Create Free Account" [ref=f6e88] [cursor=pointer]:
+        - /url: /register
+    - contentinfo [ref=f6e91]:
+      - paragraph [ref=f6e92]: © 2026 Compliance Engine. All rights reserved.

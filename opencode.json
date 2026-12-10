@@ -1,0 +1,156 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "zai": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Z.ai",
+      "options": {
+        "baseURL": "https://api.z.ai/api/coding/paas/v4",
+        "apiKey": "{env:ZAI_API_KEY}",
+        "timeout": 60000
+      },
+      "models": {
+        "glm-4.7": {
+          "name": "glm-4.7 (reviewer, strong)",
+          "limit": { "context": 200000, "output": 8192 },
+          "tool_call": true,
+          "attachment": false,
+          "reasoning": false,
+          "temperature": true
+        },
+        "glm-5.3-flash": {
+          "name": "glm-5.3-flash (fast fallback)",
+          "limit": { "context": 200000, "output": 8192 },
+          "tool_call": true,
+          "attachment": false,
+          "reasoning": false,
+          "temperature": true
+        }
+      }
+    },
+    "openrouter": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OpenRouter",
+      "options": {
+        "baseURL": "https://openrouter.ai/api/v1",
+        "apiKey": "{env:OPENROUTER_API_KEY}",
+        "timeout": 60000
+      },
+      "models": {
+        "openrouter/free": {
+          "name": "free-router (auto, $0, 50 req/day)",
+          "limit": { "context": 128000, "output": 8192 },
+          "tool_call": true,
+          "attachment": false,
+          "reasoning": false,
+          "temperature": true
+        },
+        "qwen/qwen3.8-27b:free": {
+          "name": "qwen3.8-27b (free, code)",
+          "limit": { "context": 128000, "output": 8192 },
+          "tool_call": true,
+          "attachment": false,
+          "reasoning": false,
+          "temperature": true
+        },
+        "cohere/north-mini-code:free": {
+          "name": "north-mini-code (free, code)",
+          "limit": { "context": 128000, "output": 8192 },
+          "tool_call": true,
+          "attachment": false,
+          "reasoning": false,
+          "temperature": true
+        },
+        "z-ai/glm-5.2:free": {
+          "name": "glm-5.2 (free, code)",
+          "limit": { "context": 128000, "output": 8192 },
+          "tool_call": true,
+          "attachment": false,
+          "reasoning": false,
+          "temperature": true
+        }
+      }
+    },
+    "omniroute": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OmniRoute",
+      "options": {
+        "baseURL": "http://localhost:20128/v1",
+        "apiKey": "local-dev-dummy-not-required",
+        "timeout": 60000
+      },
+      "models": {
+        "auto": {
+          "name": "auto (OmniRoute auto-fallback, free)",
+          "limit": { "context": 128000, "output": 8192 },
+          "tool_call": true,
+          "attachment": false,
+          "reasoning": false,
+          "temperature": true
+        },
+        "opencode/big-pickle": {
+          "name": "big-pickle (free, via OmniRoute, stable cheap)",
+          "limit": { "context": 128000, "output": 8192 },
+          "tool_call": true,
+          "attachment": false,
+          "reasoning": false,
+          "temperature": true
+        },
+        "gemini-3.6-flash": {
+          "name": "gemini-3.6-flash (strong, via OmniRoute + Gemini, judge/sec)",
+          "limit": { "context": 1048576, "output": 8192 },
+          "tool_call": false,
+          "attachment": true,
+          "reasoning": true,
+          "temperature": true
+        }
+      }
+    }
+  },
+  "model": "opencode-go/beam-free",
+  "plugin": [["opencode-jev-router", { "mode": "shadow" }]],
+  "mcp": {
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp@latest"],
+      "enabled": true
+    },
+    "context7": {
+      "type": "local",
+      "command": ["npx", "-y", "@upstash/context7-mcp", "--api-key", "ctx7sk-9000ae82-7bd5-4ff1-adab-dbd0e606d649"],
+      "enabled": true
+    },
+    "composio": {
+      "type": "remote",
+      "url": "https://connect.composio.dev/mcp",
+      "enabled": true
+    },
+    "searxng": {
+      "type": "local",
+      "command": ["npx", "-y", "mcp-searxng"],
+      "enabled": true,
+      "environment": {
+        "SEARXNG_URL": "http://localhost:8080"
+      }
+    },
+    "llamaparse": {
+      "type": "remote",
+      "url": "https://mcp.llamaindex.ai/mcp",
+      "enabled": true,
+      "headers": {
+        "Authorization": "Bearer {env:LLAMA_CLOUD_API_KEY}"
+      }
+    },
+    "blender": {
+      "type": "local",
+      "command": ["cmd", "/c", "uvx", "--python", "3.12", "blender-mcp"],
+      "enabled": true,
+      "environment": { "BLENDER_MCP_PORT": "9876" }
+    },
+    "ai-execution-gateway": {
+      "type": "local",
+      "command": ["py", "-m", "ai_execution_gateway.server"],
+      "enabled": true
+    }
+  }
+}

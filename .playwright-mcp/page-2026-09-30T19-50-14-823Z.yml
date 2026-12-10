@@ -1,0 +1,142 @@
+- generic [active] [ref=f31e1]:
+  - link "Skip to main content" [ref=f31e2] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f31e3]:
+    - dialog "Main navigation" [ref=f31e4]:
+      - navigation "Main" [ref=f31e6]:
+        - generic [ref=f31e7]:
+          - link "$ shopify dev" [ref=f31e8] [cursor=pointer]:
+            - /url: /dashboard/225656886
+          - generic [ref=f31e18]:
+            - link "Back" [ref=f31e19] [cursor=pointer]:
+              - /url: /dashboard/225656886/apps
+              - generic [ref=f31e24]:
+                - generic [ref=f31e26]: Compliance Engine
+                - generic [aria-hidden] [ref=f31e40]: Back
+            - list [ref=f31e41]:
+              - listitem [ref=f31e42]:
+                - link "Overview" [ref=f31e43] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817
+              - listitem [ref=f31e45]:
+                - link "Logs" [ref=f31e46] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817/logs
+              - listitem [ref=f31e48]:
+                - link "Versions" [ref=f31e49] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817/versions
+              - listitem [ref=f31e51]:
+                - link "App settings" [ref=f31e52] [cursor=pointer]:
+                  - /url: /dashboard/225656886/apps/401586978817/settings
+        - generic [ref=f31e54]:
+          - link "Settings" [ref=f31e55] [cursor=pointer]:
+            - /url: https://admin.shopify.com/login?login_hint=madan.annavarapu%40gmail.com&returnPath=%2Forganization%2F225656886%2Fsettings%2Forganization-account%3Ffrom%3Ddev
+          - button "NiaDat" [ref=f31e63] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f31e65]: "N"
+    - main [ref=f31e68]:
+      - generic [ref=f31e73]:
+        - navigation "Breadcrumb" [ref=f31e74]:
+          - list [ref=f31e75]:
+            - listitem [ref=f31e76]:
+              - link "Apps" [ref=f31e77] [cursor=pointer]:
+                - /url: /dashboard/225656886/apps
+            - listitem [ref=f31e85]:
+              - generic [aria-hidden] [ref=f31e86]: /
+              - link "Compliance Engine" [ref=f31e87] [cursor=pointer]:
+                - /url: /dashboard/225656886/apps/401586978817
+        - generic [aria-hidden] [ref=f31e99]: /
+        - heading "Create version" [level=1] [ref=f31e100]
+      - main [ref=f31e101]:
+        - generic [ref=f31e102]:
+          - status [ref=f31e103]:
+            - paragraph [ref=f31e111]: This form is pre-populated from version compliance-engine-5.
+          - generic [ref=f31e112]:
+            - generic [ref=f31e113]:
+              - generic [ref=f31e115]:
+                - generic [ref=f31e116]:
+                  - heading "App details" [level=2] [ref=f31e117]
+                  - paragraph [ref=f31e119]: Update app identity details for this version
+                - generic [ref=f31e120]:
+                  - generic [ref=f31e121]:
+                    - generic [ref=f31e122]: App name
+                    - textbox "App name" [ref=f31e124]: Compliance Engine
+                  - generic [ref=f31e125]:
+                    - generic [ref=f31e126]: Version name (optional)
+                    - textbox "Version name (optional)" [ref=f31e128]
+              - generic [ref=f31e130]:
+                - generic [ref=f31e131]:
+                  - heading "API access" [level=2] [ref=f31e132]
+                  - generic [ref=f31e133]:
+                    - paragraph [ref=f31e134]: Add scopes, webhooks, and install behavior when your app needs Shopify data
+                    - link "Docs" [ref=f31e135] [cursor=pointer]:
+                      - /url: https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration#access_scopes
+                - generic [ref=f31e140]:
+                  - generic [ref=f31e141]:
+                    - generic [ref=f31e142]:
+                      - generic [ref=f31e143]:
+                        - generic [ref=f31e144]: Scopes
+                        - button "Select from list" [ref=f31e146] [cursor=pointer]
+                      - generic [ref=f31e148]:
+                        - generic [ref=f31e149]: Scopes
+                        - textbox "Scopes" [ref=f31e151]: read_customers,write_customers,read_orders,read_script_tags,read_content,read_themes
+                        - paragraph [ref=f31e152]: These scopes are required to provide your app functionality. Enter scopes as a comma-separated list
+                    - generic [ref=f31e153]:
+                      - generic [ref=f31e154]:
+                        - generic [ref=f31e155]: Optional scopes
+                        - button "Select from list" [ref=f31e157] [cursor=pointer]
+                      - generic [ref=f31e159]:
+                        - generic [ref=f31e160]: Optional scopes
+                        - textbox "Optional scopes" [ref=f31e162]
+                        - paragraph [ref=f31e163]: Enter scopes as a comma-separated list
+                  - generic [ref=f31e165]:
+                    - generic [ref=f31e166]: Webhooks API version
+                    - button "Webhooks API version 2026-07" [ref=f31e167] [cursor=pointer]:
+                      - generic [ref=f31e168]: 2026-07
+              - generic [ref=f31e173]:
+                - generic [ref=f31e174]:
+                  - heading "URLs" [level=2] [ref=f31e175]
+                  - paragraph [ref=f31e177]: Configure the app URL, redirect URLs, and embedded app behavior
+                - generic [ref=f31e178]:
+                  - generic [ref=f31e179]:
+                    - generic [ref=f31e180]:
+                      - generic [ref=f31e181]: App URL
+                      - textbox "App URL" [ref=f31e183]: https://niadat.com
+                    - generic [ref=f31e185] [cursor=pointer]:
+                      - checkbox "Embed app in Shopify admin" [checked] [ref=f31e186]
+                      - generic [ref=f31e192]: Embed app in Shopify admin
+                  - generic [ref=f31e194]:
+                    - generic [ref=f31e195]:
+                      - generic [ref=f31e196]: Allowed redirection URL(s)
+                      - textbox "Allowed redirection URL(s)" [ref=f31e198]: https://niadat.com/auth/callback
+                      - paragraph [ref=f31e199]: Enter redirect URLs as a comma-separated list
+                    - generic [ref=f31e200]:
+                      - generic [ref=f31e202] [cursor=pointer]:
+                        - checkbox "Use legacy install flow" [ref=f31e203]
+                        - generic [ref=f31e209]: Use legacy install flow
+                      - link "Docs" [ref=f31e211] [cursor=pointer]:
+                        - /url: https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration#access_scopes
+                  - generic [ref=f31e216]:
+                    - generic [ref=f31e217]: Preferences URL (optional)
+                    - textbox "Preferences URL (optional)" [ref=f31e219]
+              - generic [ref=f31e221]:
+                - generic [ref=f31e222]:
+                  - heading "POS" [level=2] [ref=f31e223]
+                  - paragraph [ref=f31e225]: Configure how this app appears in Shopify POS
+                - generic [ref=f31e228] [cursor=pointer]:
+                  - checkbox "Embed app in Shopify POS" [ref=f31e229]
+                  - generic [ref=f31e235]: Embed app in Shopify POS
+              - generic [ref=f31e238]:
+                - generic [ref=f31e239]:
+                  - heading "App proxy" [level=2] [ref=f31e240]
+                  - paragraph [ref=f31e242]: Configure storefront proxy paths and request forwarding
+                - generic [ref=f31e243]:
+                  - generic [ref=f31e244]:
+                    - generic [ref=f31e246]:
+                      - generic [ref=f31e247]: Subpath prefix
+                      - button "Subpath prefix Select an option" [ref=f31e248] [cursor=pointer]:
+                        - generic [ref=f31e249]: Select an option
+                    - generic [ref=f31e254]:
+                      - generic [ref=f31e255]: Subpath
+                      - textbox "Subpath" [ref=f31e257]
+                  - generic [ref=f31e258]:
+                    - generic [ref=f31e259]: Proxy URL
+                    - textbox "Proxy URL" [ref=f31e261]
+            - button "Release" [ref=f31e263] [cursor=pointer]

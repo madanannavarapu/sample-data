@@ -1,0 +1,17 @@
+{
+ "stocks": [
+  "HDFCBANK.NS",
+  "RELIANCE.NS",
+  "INFY.NS",
+  "TCS.NS",
+  "ICICIBANK.NS",
+  "SBIN.NS",
+  "^NSEI"
+ ],
+ "schemes": [
+  119051,
+  100219
+ ],
+ "poll_interval_s": 900,
+ "note": "Edit freely, no code change needed. Poller rereads on each manual poll; restart app to change interval."
+}

@@ -1,0 +1,45 @@
+- generic [ref=f2e3]:
+  - generic:
+    - link "Skip to content":
+      - /url: "#AppFrameMain"
+  - generic [ref=f2e5]:
+    - link [ref=f2e7] [cursor=pointer]:
+      - /url: /5036476
+      - img "Return to home page" [ref=f2e8]
+    - generic [ref=f2e9]:
+      - generic [ref=f2e11]:
+        - generic [ref=f2e12]: Search
+        - searchbox "Search" [ref=f2e13]
+      - button [ref=f2e18] [cursor=pointer]:
+        - link "Notifications" [ref=f2e19]:
+          - /url: /5036476/notifications
+      - button [ref=f2e26] [cursor=pointer]:
+        - img "Avatar with initials N I" [ref=f2e28]:
+          - img [ref=f2e30]:
+            - generic [ref=f2e31]: NI
+        - generic [ref=f2e32]:
+          - paragraph [ref=f2e33]: NiaDat
+          - paragraph [ref=f2e34]: Madan Mohan
+  - generic "Navigation" [ref=f2e35]:
+    - navigation [ref=f2e36]:
+      - generic [ref=f2e37]:
+        - list [ref=f2e39]:
+          - listitem [ref=f2e40]:
+            - link "ALL APPS" [ref=f2e43] [cursor=pointer]:
+              - /url: /5036476/apps
+        - heading "Compliance Engine" [level=2] [ref=f2e51]
+        - list [ref=f2e53]:
+          - listitem [ref=f2e54]:
+            - link "Overview" [ref=f2e57] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/overview
+          - listitem [ref=f2e59]:
+            - link "API access requests" [ref=f2e62] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/api_access
+          - listitem [ref=f2e64]:
+            - link "Distribution" [ref=f2e67] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/distribution
+          - listitem [ref=f2e69]:
+            - link "App history" [ref=f2e72] [cursor=pointer]:
+              - /url: /5036476/apps/401586978817/history
+  - progressbar "Page loading bar" [ref=f2e75]
+  - main [ref=f2e77]

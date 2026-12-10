@@ -1,0 +1,1 @@
+UPDATE organizations SET trial_started_at = NOW(), trial_ends_at = NOW() + INTERVAL '30 days' WHERE id = '00000000-0000-0000-0000-000000000001' RETURNING id, name, trial_started_at, trial_ends_at;

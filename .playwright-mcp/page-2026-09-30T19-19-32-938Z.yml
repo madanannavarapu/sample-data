@@ -1,0 +1,28 @@
+- generic [ref=f7e4]:
+  - banner:
+    - img "Shopify" [ref=f7e5]
+  - generic [ref=f7e10]:
+    - generic [ref=f7e12]:
+      - heading "Choose an account" [level=1] [ref=f7e13]
+      - heading "to continue to Partners" [level=3] [ref=f7e14]
+    - generic [ref=f7e15]:
+      - link "MM Madan Mohan madan.annavarapu@gmail.com" [ref=f7e16] [cursor=pointer]:
+        - /url: /select?rid=6e9cae6c-ca47-477e-95d0-f1bcae177d24&sid=0ed23b7c-05cf-4683-9122-aa49020575b2
+        - generic [ref=f7e18]:
+          - generic [ref=f7e19]: MM
+          - generic [ref=f7e21]:
+            - generic [ref=f7e22]: Madan Mohan
+            - generic [ref=f7e23]: madan.annavarapu@gmail.com
+      - link "Add account" [ref=f7e27] [cursor=pointer]:
+        - /url: /select/other?rid=6e9cae6c-ca47-477e-95d0-f1bcae177d24
+  - contentinfo [ref=f7e34]:
+    - link "Need Help?" [ref=f7e36] [cursor=pointer]:
+      - /url: https://help.shopify.com/en/manual/your-account/logging-in#desktop
+    - generic [ref=f7e37]:
+      - text: By continuing, you agree to the
+      - link "Terms" [ref=f7e38] [cursor=pointer]:
+        - /url: https://www.shopify.com/legal/terms
+      - text: and
+      - link "Privacy Policy" [ref=f7e39] [cursor=pointer]:
+        - /url: https://www.shopify.com/legal/privacy
+      - text: ", and to receive marketing emails from Shopify. Unsubscribe anytime."

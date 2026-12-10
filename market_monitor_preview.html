@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Monitor & Prediction System — UI Preview (Mock Data)</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --border:#2d3646;
+    --text:#e6edf3; --muted:#8b98a9; --green:#3fb950; --red:#f85149;
+    --amber:#d29922; --blue:#58a6ff; --purple:#bc8cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+  /* sidebar */
+  aside{width:230px;background:var(--panel);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh}
+  .logo{font-size:17px;font-weight:700;padding:6px 10px 2px}
+  .logo span{color:var(--blue)}
+  .tag{font-size:11px;color:var(--muted);padding:0 10px 14px;border-bottom:1px solid var(--border);margin-bottom:12px}
+  nav button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--muted);font-size:14px;padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:2px}
+  nav button:hover{background:var(--panel2);color:var(--text)}
+  nav button.active{background:#1f6feb33;color:var(--blue);font-weight:600}
+  .foot{position:absolute;bottom:16px;left:12px;right:12px;font-size:11px;color:var(--muted);line-height:1.5}
+  /* main */
+  main{flex:1;padding:26px 32px;max-width:1200px}
+  .banner{background:#d2992222;border:1px solid var(--amber);color:var(--amber);font-size:12px;padding:8px 14px;border-radius:8px;margin-bottom:22px}
+  h1{font-size:22px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+  .page{display:none}
+  .page.show{display:block}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .card h3{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+  .big{font-size:28px;font-weight:700}
+  .up{color:var(--green)} .down{color:var(--red)} .amber{color:var(--amber)} .blue{color:var(--blue)} .purple{color:var(--purple)}
+  .chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--muted);margin-left:6px}
+  .chip.ok{color:var(--green);border-color:#3fb95055} .chip.warn{color:var(--amber);border-color:#d2992255} .chip.bad{color:var(--red);border-color:#f8514955}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--border)}
+  td{padding:10px;border-bottom:1px solid #21283366}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right}
+  .durations{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+  .durations span{font-size:12px;padding:5px 12px;border-radius:8px;border:1px solid var(--border);color:var(--muted);cursor:pointer}
+  .durations span.on{background:#1f6feb33;border-color:var(--blue);color:var(--blue);font-weight:600}
+  .thesis{border-left:3px solid var(--blue);padding-left:14px;margin-bottom:6px}
+  .kv{display:flex;gap:8px;font-size:13.5px;margin:5px 0}
+  .kv b{color:var(--muted);font-weight:600;min-width:110px;display:inline-block}
+  .bar{height:8px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:4px 0 10px}
+  .bar i{display:block;height:100%;border-radius:6px}
+  .news li{list-style:none;padding:10px 0;border-bottom:1px solid #21283366;font-size:13.5px}
+  .news li:last-child{border:none}
+  .news .src{color:var(--muted);font-size:11.5px}
+  .verdict{border-radius:10px;padding:14px 16px;margin-top:10px;font-size:14px;line-height:1.55}
+  .v-laya{background:#bc8cff15;border:1px solid #bc8cff55}
+  .v-jev{background:#58a6ff15;border:1px solid #58a6ff55}
+  .spark{width:100%;height:60px}
+  .kpi{font-size:13px;color:var(--muted);margin-top:2px}
+  .legend{font-size:11.5px;color:var(--muted);margin-top:8px}
+  .pill{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:600}
+  .pill.hit{background:#3fb95022;color:var(--green)} .pill.miss{background:#f8514922;color:var(--red)}
+  .pill.pend{background:#d2992222;color:var(--amber)} .pill.part{background:#58a6ff22;color:var(--blue)}
+  .note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
+  @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}aside{display:none}}
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="logo">Market<span>Monitor</span> & Prediction System</div>
+  <div class="tag">UI PREVIEW · mock data · no live feeds</div>
+  <nav>
+    <button class="active" onclick="go(this,'dash')">📊 Dashboard</button>
+    <button onclick="go(this,'perf')">📈 Performance</button>
+    <button onclick="go(this,'top')">🏆 Leaderboard</button>
+    <button onclick="go(this,'watch')">👁 Watchlist Status</button>
+    <button onclick="go(this,'thesis')">🎯 Predictions</button>
+    <button onclick="go(this,'score')">✅ Scorecard & Ledger</button>
+    <button onclick="go(this,'news')">📰 Why It Moved</button>
+    <button onclick="go(this,'decide')">⚖️ Decision Centre</button>
+    <button onclick="go(this,'plan')">🗺️ Planned Features</button>
+    <button onclick="go(this,'factors')">🧬 Factors (18)</button>
+  </nav>
+  <div class="foot">Free stack: AMFI · yfinance → Stooq · News RSS<br>Reasoning: session LLM<br>Decisions: Laya + Jev via unified gateway</div>
+</aside>
+
+<main>
+<div class="banner">PREVIEW ONLY — every number below is sample data. This page shows what the finished tool will let you view; no features are running.</div>
+
+<!-- DASHBOARD -->
+<section id="dash" class="page show">
+  <h1>Dashboard <span class="chip ok">data fresh · 15m</span><span class="chip ok">gateway healthy</span><span class="chip warn">2 alerts armed</span></h1>
+  <div class="sub">Your morning brief — what changed, what's due, how the system is performing.</div>
+  <div class="kpi" style="margin-bottom:14px">Coverage: <b>10 of 10</b> tracked instruments reporting — <b>6 stocks</b> (selected from NIFTY 500 scan universe) · <b>4 MFs</b> (full AMFI universe ≈ 10,000 schemes scanned daily)</div>
+  <div class="grid g4">
+    <div class="card"><h3>Stocks up today</h3><div class="big up">4<span style="font-size:18px;color:var(--muted)"> / 6</span></div><div class="kpi">4 up · 1 down · 1 flat · avg +1.4%</div></div>
+    <div class="card"><h3>MFs up today</h3><div class="big up">2<span style="font-size:18px;color:var(--muted)"> / 4</span></div><div class="kpi">2 up · 1 down · 1 flat · NAV T+1</div></div>
+    <div class="card"><h3>Open predictions</h3><div class="big blue">6</div><div class="kpi">2 resolve this month</div></div>
+    <div class="card"><h3>Hit rate (90d)</h3><div class="big">61%</div><div class="kpi">11 right · 6 wrong · 1 partial</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Today's movers (watchlist)</h3>
+      <table>
+        <tr><th>Instrument</th><th class="num">Day</th><th class="num">Period (1M)</th></tr>
+        <tr><td>HDFC Bank</td><td class="num up">+2.1%</td><td class="num up">+5.4%</td></tr>
+        <tr><td>Reliance</td><td class="num down">−0.8%</td><td class="num up">+1.9%</td></tr>
+        <tr><td>Infosys</td><td class="num up">+1.2%</td><td class="num down">−2.3%</td></tr>
+        <tr><td>Parag Parikh Flexi (NAV)</td><td class="num up">+0.4%</td><td class="num up">+2.8%</td></tr>
+        <tr><td>NIFTY 50</td><td class="num up">+0.6%</td><td class="num up">+3.1%</td></tr>
+      </table>
+    </div>
+    <div class="card"><h3>Coming up (calendar)</h3>
+      <table>
+        <tr><th>Date</th><th>Event</th></tr>
+        <tr><td>28 Sep</td><td>HDFC Bank Q2 results <span class="chip warn">thesis catalyst</span></td></tr>
+        <tr><td>01 Oct</td><td>RBI policy decision</td></tr>
+        <tr><td>05 Oct</td><td>Parag Parikh NAV lag: T+1</td></tr>
+        <tr><td>12 Oct</td><td>Infosys ex-dividend</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section id="perf" class="page">
+  <h1>Performance Card</h1>
+  <div class="sub">Pick any instrument, pick any duration — returns, benchmark comparison, risk.</div>
+  <div class="durations"><span>1W</span><span>1M</span><span>3M</span><span>6M</span><span>YTD</span><span>1Y</span><span class="on">3Y</span><span>5Y</span><span>MAX</span><span>custom: 2022-09 → 2025-09</span></div>
+  <div class="grid g4">
+    <div class="card"><h3>Total return (3Y)</h3><div class="big up">+64.2%</div><div class="kpi">CAGR 18.1%</div></div>
+    <div class="card"><h3>vs NIFTY 50</h3><div class="big blue">+8.4%</div><div class="kpi">alpha over benchmark</div></div>
+    <div class="card"><h3>Max drop</h3><div class="big down">−21.0%</div><div class="kpi">Apr 2024</div></div>
+    <div class="card"><h3>Best / worst month</h3><div class="big" style="font-size:20px"><span class="up">+12%</span> / <span class="down">−7%</span></div><div class="kpi">Dec 23 / Mar 24</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Growth of ₹10,000 — HDFC Bank vs NIFTY (3Y)</h3>
+    <svg class="spark" viewBox="0 0 600 60" preserveAspectRatio="none">
+      <polyline fill="none" stroke="#3fb950" stroke-width="2" points="0,50 60,47 120,44 180,40 240,42 300,34 360,30 420,32 480,22 540,16 600,10"/>
+      <polyline fill="none" stroke="#58a6ff" stroke-width="2" stroke-dasharray="4 3" points="0,50 60,49 120,46 180,45 240,43 300,41 360,39 420,37 480,34 540,32 600,29"/>
+    </svg>
+    <div class="legend">— HDFC Bank &nbsp;··· NIFTY 50 &nbsp;|&nbsp; same chart works for any MF/stock and any duration above</div>
+  </div>
+  <div class="note">MFs: full AMFI universe · returns use NAV history (T+1 posting respected) · equities: adjusted close (dividends included).</div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="top" class="page">
+  <h1>Leaderboard</h1>
+  <div class="sub">Top / bottom performers for any duration, filterable by category.</div>
+  <div class="durations"><span>1M</span><span>3M</span><span class="on">1Y</span><span>3Y</span><span>5Y</span></div>
+  <div class="durations" style="margin-bottom:16px"><span class="on">Equity MF</span><span>Index</span><span>Hybrid</span><span>Debt</span><span>Stocks (NIFTY 500)</span></div>
+  <div class="grid g2">
+    <div class="card"><h3>🏆 Top 5 funds (1Y)</h3>
+      <table>
+        <tr><th>#</th><th>Fund</th><th class="num">Return</th><th class="num">vs cat.</th></tr>
+        <tr><td>1</td><td>Quant Small Cap</td><td class="num up">+42.1%</td><td class="num up">+9.2%</td></tr>
+        <tr><td>2</td><td>Parag Parikh Flexi</td><td class="num up">+36.8%</td><td class="num up">+6.1%</td></tr>
+        <tr><td>3</td><td>Mirae Asset Large & Mid</td><td class="num up">+34.2%</td><td class="num up">+4.4%</td></tr>
+        <tr><td>4</td><td>HDFC Mid-Cap</td><td class="num up">+33.0%</td><td class="num up">+3.2%</td></tr>
+        <tr><td>5</td><td>ICICI Pru Bluechip</td><td class="num up">+28.7%</td><td class="num up">+1.1%</td></tr>
+      </table>
+    </div>
+    <div class="card"><h3>⚠️ Bottom 5 (1Y)</h3>
+      <table>
+        <tr><th>#</th><th>Fund</th><th class="num">Return</th><th class="num">vs cat.</th></tr>
+        <tr><td>1</td><td>Sectoral — PSU Bank</td><td class="num down">−4.2%</td><td class="num down">−8.9%</td></tr>
+        <tr><td>2</td><td>Thematic — Pharma</td><td class="num down">−1.8%</td><td class="num down">−5.5%</td></tr>
+        <tr><td>3</td><td>Flexi — Aggressive</td><td class="num down">+2.1%</td><td class="num down">−4.4%</td></tr>
+        <tr><td>4</td><td>ELSS — Legacy</td><td class="num down">+4.9%</td><td class="num down">−3.1%</td></tr>
+        <tr><td>5</td><td>Large Cap — Index</td><td class="num down">+6.4%</td><td class="num down">−2.8%</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">Full AMFI universe for funds (~thousands of schemes) · stocks: NIFTY 500 subset · honesty guard: short-period leaders are momentum, not skill — shown with duration always visible.</div>
+</section>
+
+<!-- WATCHLIST -->
+<section id="watch" class="page">
+  <h1>Watchlist Status</h1>
+  <div class="sub">Every instrument you follow — day move, your period, news flag, one glance.</div>
+  <div class="card">
+    <table>
+      <tr><th>Instrument</th><th class="num">Today</th><th class="num">Since added</th><th class="num">1Y</th><th>Signal</th><th>Latest</th></tr>
+      <tr><td>HDFC Bank</td><td class="num up">+2.1%</td><td class="num up">+18.4%</td><td class="num up">+24%</td><td><span class="chip warn">unusual volume 2.4σ</span></td><td>Results in 6 days</td></tr>
+      <tr><td>Reliance</td><td class="num down">−0.8%</td><td class="num up">+6.2%</td><td class="num up">+11%</td><td><span class="chip ok">normal</span></td><td>Retail JV news</td></tr>
+      <tr><td>Infosys</td><td class="num up">+1.2%</td><td class="num down">−3.1%</td><td class="num up">+9%</td><td><span class="chip ok">normal</span></td><td>Ex-div 12 Oct</td></tr>
+      <tr><td>Parag Parikh Flexi</td><td class="num up">+0.4%</td><td class="num up">+12.7%</td><td class="num up">+21%</td><td><span class="chip">NAV T+1</span></td><td>US holdings drag</td></tr>
+      <tr><td>NIFTY 50 (benchmark)</td><td class="num up">+0.6%</td><td class="num up">+9.8%</td><td class="num up">+14%</td><td><span class="chip ok">normal</span></td><td>—</td></tr>
+    </table>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Active alerts (rules you set)</h3>
+      <div class="kv"><b>Price</b> "Reliance below ₹2,800 → tell me" <span class="chip ok">armed</span></div>
+      <div class="kv"><b>Move</b> "Any watchlist item ±5% in a day" <span class="chip ok">armed</span></div>
+      <div class="kv"><b>Event</b> "HDFC results day → morning brief" <span class="chip ok">armed</span></div>
+    </div>
+    <div class="card"><h3>Data health</h3>
+      <div class="kv"><b>Stock quotes</b> fresh · 4 min ago <span class="chip ok">yfinance</span></div>
+      <div class="kv"><b>MF NAVs</b> fresh · today EOD <span class="chip ok">AMFI</span></div>
+      <div class="kv"><b>News</b> fresh · 21 min ago <span class="chip ok">RSS</span></div>
+      <div class="kpi">If a source fails: served from cache with a "data stale (6h)" flag — never silent.</div>
+    </div>
+  </div>
+</section>
+
+<!-- THESIS -->
+<section id="thesis" class="page">
+  <h1>Predictions (Theses)</h1>
+  <div class="sub">Every prediction is structured: direction + horizon + drivers + confidence + invalidation. Then it gets scored.</div>
+  <div class="card" style="margin-bottom:16px;border-left:3px solid var(--amber)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0">HDFC Bank · open thesis #024</h3><span class="pill pend">PENDING · resolves 28 Dec</span>
+    </div>
+    <div class="thesis" style="margin-top:12px">
+      <div class="kv"><b>Current price</b> ₹1,712 <span class="chip ok">fresh · 4m ago</span></div>
+      <div class="kv"><b>Buy at (entry)</b> <span class="blue">₹1,640 – ₹1,690</span> — wait for the zone; chasing above ₹1,712 only with results catalyst</div>
+      <div class="kv"><b>Direction</b> <span class="up">▲ UP</span> · expected +8–11% → target <span class="blue">₹1,850 – ₹1,900</span></div>
+      <div class="kv"><b>Hold duration</b> 2–4 months · resolve by 28 Dec 2026 — don't judge before then</div>
+      <div class="kv"><b>Invalidation = SELL</b> <span class="down">close below ₹1,590 → exit same day</span> · thesis dead → scored WRONG immediately</div>
+      <div class="kv"><b>Expected down% after buy</b> −5.7% buffer (entry mid ₹1,665 → invalidation ₹1,590) · wobbles of −3…−5% inside the zone are noise — hold</div>
+      <div class="kv"><b>Risk : reward</b> ~1.8 : 1 (stop −5.3% vs target +9.5%)</div>
+      <div class="kv"><b>Position size</b> 6% of portfolio · risk capped at 1.5% of capital</div>
+      <div class="kv"><b>Confidence</b> <span class="amber">moderate (65% bucket)</span> → calibrated: 58% <span class="chip">curve: n=23</span></div>
+      <div class="kv"><b>Drivers</b> Q2 results (28 Sep) · rate-cut benefit on margins · sector rotation into banks</div>
+      <div class="kv"><b>Evidence</b> trend +8% in 3M · 3 positive headlines · +4% alpha vs NIFTY · smart-money: insider buy last week</div>
+      <div class="kv"><b>Event note</b> halve size into 28 Sep results · gap-downs fill at open price, not the level</div>
+      <div class="kv"><b>Filed</b> 22 Sep 2026 · raw label "moderate" stored · immutable after filing</div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Recently resolved</h3>
+      <table>
+        <tr><th>Thesis</th><th>Result</th><th class="num">Actual</th></tr>
+        <tr><td>Reliance ▲ 3M <small>(filed Jun)</small></td><td><span class="pill hit">HIT</span></td><td class="num up">+9.1%</td></tr>
+        <tr><td>Infosys ▲ 1M <small>(filed Aug)</small></td><td><span class="pill miss">WRONG</span></td><td class="num down">−4.0%</td></tr>
+        <tr><td>NIFTY ▲ 6M <small>(filed Apr)</small></td><td><span class="pill part">PARTIAL</span></td><td class="num up">+3.2%</td></tr>
+        <tr><td>PSU Bank Fund ▲ 3M <small>(filed Jun)</small></td><td><span class="pill miss">INVALIDATED</span></td><td class="num down">−7.8% (broke level)</td></tr>
+      </table>
+    </div>
+    <div class="card"><h3>New prediction — the capture form</h3>
+      <div class="kv"><b>Instrument</b> [Reliance] · <b>current price</b> [auto-fetched at filing]</div>
+      <div class="kv"><b>Direction</b> [▲ UP] [▼ DOWN]</div>
+      <div class="kv"><b>Buy at (entry range)</b> [₹____ – ₹____] — the zone, not a single tick</div>
+      <div class="kv"><b>Target range</b> [₹____ – ₹____] (auto-shows expected +%)</div>
+      <div class="kv"><b>Hold duration</b> [1–3 months] [3–6 months] → auto resolve date</div>
+      <div class="kv"><b>Invalidation (SELL rule)</b> [close below ₹____ → exit] — yes, this IS your sell trigger</div>
+      <div class="kv"><b>Expected down% after buy</b> [auto: entry-mid → invalidation = −__%] — your pain buffer</div>
+      <div class="kv"><b>Position size / R:R</b> [auto: risk 1–2% capital → ₹ amount / shares] [auto R:R badge]</div>
+      <div class="kv"><b>Why (drivers)</b> [retail growth + new energy capex…]</div>
+      <div class="kv"><b>Confidence</b> [low] [moderate ✓] [high] ← closed vocabulary</div>
+      <div class="kpi" style="margin-top:8px">→ system stores it, applies calibration curve (only when n≥20), never lets you edit it after filing. Fields shown in gray (price, down%, R:R, size) are computed for you; fields in brackets are your calls.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCORECARD -->
+<section id="score" class="page">
+  <h1>Scorecard & Ledger</h1>
+  <div class="sub">The feedback loop — was the system right? Honest, immutable, sliced.</div>
+  <div class="grid g4">
+    <div class="card"><h3>Issued / resolved</h3><div class="big">24 / 18</div><div class="kpi">6 pending · since Jun 2026</div></div>
+    <div class="card"><h3>Hit rate</h3><div class="big">61%</div><div class="kpi">11 right · 6 wrong · 1 partial</div></div>
+    <div class="card"><h3>Calibration error</h3><div class="big blue">±6%</div><div class="kpi">stated 65% → realized 59% ✓</div></div>
+    <div class="card"><h3>Paper P&L vs NIFTY</h3><div class="big up">+4.2%</div><div class="kpi">alpha if all theses followed</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Accuracy by horizon</h3>
+      <div>1-month calls <span class="chip">n=6</span><div class="bar"><i style="width:55%;background:var(--amber)"></i></div><b>55%</b> — small sample, treat as anecdote</div>
+      <div>3-month calls <span class="chip">n=9</span><div class="bar"><i style="width:67%;background:var(--green)"></i></div><b>67%</b> — your strongest slice</div>
+      <div>6-month calls <span class="chip">n=2</span><div class="bar"><i style="width:50%;background:var(--red)"></i></div><b>50%</b> — not enough data yet</div>
+    </div>
+    <div class="card"><h3>Accuracy by driver type</h3>
+      <div>Trend + scheduled catalyst <span class="chip">n=11</span><div class="bar"><i style="width:72%;background:var(--green)"></i></div><b>72%</b></div>
+      <div>News-driven only <span class="chip">n=5</span><div class="bar"><i style="width:40%;background:var(--red)"></i></div><b>40%</b> — stop trusting this signal</div>
+      <div>Macro/event only <span class="chip">n=4</span><div class="bar"><i style="width:50%;background:var(--amber)"></i></div><b>50%</b></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Ledger (immutable — append-only)</h3>
+    <table>
+      <tr><th>Date filed</th><th>Instrument</th><th>Call</th><th>Conf. raw</th><th>Conf. calibrated</th><th>Resolved</th><th>Used price date</th><th>Score</th></tr>
+      <tr><td>2026-06-14</td><td>Reliance</td><td>▲ 3M</td><td>moderate→65</td><td>58</td><td>2026-09-14</td><td>14 Sep (trading day)</td><td><span class="pill hit">HIT</span></td></tr>
+      <tr><td>2026-08-02</td><td>Infosys</td><td>▲ 1M</td><td>high→80</td><td>66</td><td>2026-09-02</td><td>02 Sep</td><td><span class="pill miss">WRONG</span></td></tr>
+      <tr><td>2026-06-20</td><td>PSU Bank F.</td><td>▲ 3M</td><td>low→55</td><td>52</td><td>2026-07-11</td><td>11 Jul (invalidation touch)</td><td><span class="pill miss">WRONG</span></td></tr>
+      <tr><td>2026-04-18</td><td>NIFTY 50</td><td>▲ 6M</td><td>moderate→65</td><td>57</td><td>2026-09-18</td><td>18 Sep · MF T+1 rule</td><td><span class="pill part">PART</span></td></tr>
+    </table>
+    <div class="note">Every row immutable after resolution · back-up copied at session start · resolution uses one uniform date rule (on-or-before trigger, T+1 NAV respected).</div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="page">
+  <h1>Why It Moved</h1>
+  <div class="sub">Facts first, then the reasoning layer's evidence paragraph — every claim sourced.</div>
+  <div class="card" style="margin-bottom:16px">
+    <h3>Evidence summary — HDFC Bank, today +2.1%</h3>
+    <p style="font-size:14.5px;line-height:1.7">HDFC Bank rose <b class="up">+2.1%</b> against a <b>+0.6%</b> NIFTY — roughly <b>three-quarters of the move is stock-specific</b>, not market drift. Three drivers matched: (1) sector-wide rally on rate-cut expectations (all bank stocks +0.8–1.5%), (2) pre-results positioning — Q2 out in 6 days with 3 positive analyst revisions this week, (3) unusual volume at 2.4σ vs 20-day average confirms institutional interest. <span class="chip warn">data: quotes 4m stale? no — fresh</span></p>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Matched to YOUR watchlist</h3>
+      <ul class="news">
+        <li><b>RBI rate cut lift: banking stocks rally</b><br>ET Markets · 2h ago <span class="chip ok">→ HDFC, ICICI</span></li>
+        <li><b>HDFC Bank Q2 preview: NIM expansion expected</b><br>Mint · 5h ago <span class="chip ok">→ HDFC · thesis catalyst</span></li>
+        <li><b>Reliance retail arm adds 300 stores</b><br>Business Standard · 7h ago <span class="chip ok">→ Reliance</span></li>
+        <li><b>IT majors face deal-slump fears</b><br>Moneycontrol · 1d ago <span class="chip bad">→ Infosys</span></li>
+      </ul>
+    </div>
+    <div class="card"><h3>Market-wide context</h3>
+      <ul class="news">
+        <li>FIIs net buyers ₹3,200cr — 4th straight day<br><span class="src">NSE data</span></li>
+        <li>Oil slips below $78 — inflation relief<br><span class="src">Reuters RSS</span></li>
+        <li>RBI keeps repo at 6.5% — what it means for banks<br><span class="src">ET RSS</span></li>
+      </ul>
+      <div class="kpi" style="margin-top:8px">If news pull fails or returns empty: ⚠ "news stale" flag appears here — the system never fakes an explanation it doesn't have sources for.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DECIDE -->
+<section id="decide" class="page">
+  <h1>Decision Centre</h1>
+  <div class="sub">Evidence → action card → Laya verdict → Jev risk. You decide; the system shows its work.</div>
+  <div class="card">
+    <h3>Action card — HDFC Bank (you hold since Mar, +18%)</h3>
+    <div style="font-size:34px;font-weight:800;letter-spacing:1px" class="up">ACCUMULATE</div>
+    <div class="kpi" style="font-size:13.5px;margin-top:6px">Context: existing holder, near results date, thesis intact (above invalidation ₹1,590), trend + catalyst aligned — adding risk is justified; fresh entry would be "hold until results".</div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card" style="background:var(--panel2)"><h3>Score score</h3><div class="big blue">7.5/10</div><div class="kpi">trend 8 · news 7 · calendar 9 · valuation 6</div></div>
+      <div class="card" style="background:var(--panel2)"><h3>vs your track record</h3><div class="big">72%</div><div class="kpi">your trend+catalyst theses hit 72% (n=11)</div></div>
+      <div class="card" style="background:var(--panel2)"><h3>Portfolio drift</h3><div class="big amber">14%</div><div class="kpi">in banks — under your 20% cap ✓</div></div>
+    </div>
+    <div class="verdict v-laya">🌙 <b>Laya verdict</b> (via ai-execution-gateway): <b>PROCEED — accumulate gradually</b> over 4 weeks rather than lump sum. <span class="chip">governed_execute · 112ms</span></div>
+    <div class="verdict v-jev">🛡 <b>Jev risk line</b> (via ai-execution-gateway): <b>MODERATE</b> — single-stock concentration acceptable, position size within policy. <span class="chip">FREE-FIRST · forwarded as-is</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Say it in plain language</h3>
+      <div class="kv"><b>You</b> "should I add more HDFC?"</div>
+      <div class="kpi">→ system runs: performance + movers + news + calendar + theses + scorecard, then produces the card above with every number traceable to a tool call.</div>
+    </div>
+    <div class="card"><h3>Honesty rules baked in</h3>
+      <div class="kv">• outlook ≠ guaranteed price target</div>
+      <div class="kv">• every claim cites its data source</div>
+      <div class="kv">• confidence shown as calibrated, not raw</div>
+      <div class="kv">• personal use — no advice published anywhere</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANNED FEATURES -->
+<section id="plan" class="page">
+  <h1>Planned Features <span class="chip warn">final agreed scope</span></h1>
+  <div class="sub">What gets built (and what deliberately doesn't) — from MARKET_MONITOR_ARCHITECTURE.md. Design only; nothing below is running.</div>
+
+  <div class="card" style="margin-bottom:16px;border-left:3px solid var(--blue)">
+    <h3>Core loop — every feature sits on this</h3>
+    <div style="font-size:16px;font-weight:700;color:var(--blue)">fetch → compute → reason → record → score</div>
+    <div class="kpi" style="margin-top:6px">Free feeds: AMFI NAVs · yfinance → Yahoo raw → Stooq fallback · Google News RSS · BSE filings · NSE delivery &amp; ASM lists · TTL cache (15m/1d/30m/1d) with data_stale flags. Session LLM only — no API cost. $0 total.</div>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card" style="border-color:#3fb95055"><h3 style="color:var(--green)">v1 — build first (Tier A)</h3>
+      <div class="kv">• <b>16 factors:</b> base 14 (momentum, valuation, quality, trend, regime, news tone, calendar…) + smart-money (insider/promoter/bulk-block) + delivery %</div>
+      <div class="kv">• <b>ASM/GSM risk gate</b> — no thesis on exchange-flagged stocks</div>
+      <div class="kv">• Thesis capture: horizon + drivers + invalidation + target/stop + confidence + R:R</div>
+      <div class="kv">• Append-only ledger, atomic writes, session-start backup</div>
+      <div class="kv">• Scoring: hit-rate + Brier + magnitude + raw/calibrated confidence (gates n≥20 / n≥50)</div>
+      <div class="kv">• Ranking, ST/LT buckets, risk labels ("high-risk high-reward" vs "MF slow &amp; steady")</div>
+      <div class="kv">• Entry zones, base rates, position sizing 1–2% risk, threshold + calendar alerts</div>
+      <div class="kv">• Tax display: STCG 20% / LTCG 12.5% &gt; ₹1.25L</div>
+      <div class="kv">• Global cues: US close, Brent, USD/INR, DXY, FII/DII, Fed/RBI</div>
+    </div>
+    <div class="card" style="border-color:#58a6ff55"><h3 style="color:var(--blue)">Phase 2 (Tier B)</h3>
+      <div class="kv">• Portfolio capital-gains report + XIRR (ITR-ready)</div>
+      <div class="kv">• Market breadth factor (advances/declines, % above 200 DMA) → factor 17</div>
+      <div class="kv">• Con-call summaries (BSE transcripts → session LLM)</div>
+      <div class="kv">• Deeper regime + drift refinement</div>
+    </div>
+    <div class="card" style="border-color:#bc8cff55"><h3 style="color:var(--purple)">Phase 3 (Tier C — optional)</h3>
+      <div class="kv">• Peer comparison side-by-side</div>
+      <div class="kv">• Seasonality (factor 18)</div>
+      <div class="kv">• Broker read-only sync (e.g. Zerodha API)</div>
+      <div class="kv">• Telegram delivery of alerts (sink only, not a source)</div>
+      <div class="kv">• F&amp;O option-chain as sentiment gauge — never traded</div>
+      <div class="kv">• ML candidate (gradient boosting) only at n≈100+, judged by same ablation</div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h3>Learning system (starts day 1)</h3>
+      <div class="kv"><b>Now</b> calibration remap (n≥20) · bucket tuning (n≥50) · factor ablation · drift weights · misses.jsonl counterfactuals · backtest clock (history replay, no lookahead)</div>
+      <div class="kv"><b>Later</b> formal ML only after ~100 predictions — enters as one candidate factor, kept only if the ledger proves it</div>
+      <div class="kpi">No ledger, no ML — measured beats marketed.</div>
+    </div>
+    <div class="card"><h3>Deliberately NOT building</h3>
+      <div class="kv">✗ Intraday trading / Bank Nifty / F&amp;O trading (gross ≈ coin flip, net negative after costs)</div>
+      <div class="kv">✗ Auto order execution — you click the button</div>
+      <div class="kv">✗ "235 ML models / 90% accuracy" ensembles — unverifiable</div>
+      <div class="kv">✗ Paid feeds, Telegram as data source, community/gamification</div>
+      <div class="kv">✗ Server-side LLM, selling signals to others</div>
+      <div class="kpi">Target stays: 55–65% hit at 1–6M horizons · days = coin flip · history does the compounding.</div>
+    </div>
+  </div>
+  <div class="note">Ship order: cache + failure handling → fallback chain → ledger protection → ship v1 → 20 live predictions → enable calibration → leaderboards/digests last. Timeline: first real read at 2–3 months, factor verdicts 4–6 months, calibration ~6 months, method scoreboard 6–9 months.</div>
+</section>
+
+<!-- FACTORS -->
+<section id="factors" class="page">
+  <h1>Factor Lab — all 18 candidates <span class="chip warn">mock data</span></h1>
+  <div class="sub">Every factor shows where it's used, how it's doing, and what happens when it's removed (ablation). Weights follow evidence — nothing keeps a seat because it sounded good.</div>
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card"><h3>Active in v1</h3><div class="big green" style="color:var(--green)">16</div><div class="kpi">of 18 total candidates</div></div>
+    <div class="card"><h3>Proven helpful</h3><div class="big up">9</div><div class="kpi">positive ablation lift (n≥20)</div></div>
+    <div class="card"><h3>Under observation</h3><div class="big amber">5</div><div class="kpi">not enough data yet — no verdict</div></div>
+    <div class="card"><h3>Downweighted</h3><div class="big down">2</div><div class="kpi">stopped working — trust pending</div></div>
+  </div>
+  <div class="card">
+    <table>
+      <tr><th>#</th><th>Factor</th><th>Status</th><th class="num">Preds touched</th><th class="num">Hit w/ factor</th><th class="num">Ablation lift</th><th>Trend / latest predictions where it led</th></tr>
+      <tr><td>1</td><td>Momentum</td><td><span class="chip ok">v1 active</span></td><td class="num">11</td><td class="num up">72%</td><td class="num up">+6 pts</td><td>▲ steady · led: Reliance ▲ 3M (HIT), HDFC ▲ 3M (pending)</td></tr>
+      <tr><td>2</td><td>Market regime</td><td><span class="chip ok">v1 active</span></td><td class="num">14</td><td class="num up">68%</td><td class="num up">+5 pts</td><td>▲ steady · cut position sizes in Aug chop ✓</td></tr>
+      <tr><td>3</td><td>Earnings calendar / catalyst</td><td><span class="chip ok">v1 active</span></td><td class="num">11</td><td class="num up">72%</td><td class="num up">+7 pts</td><td>▲ best lift · HDFC Q2 thesis (pending, 28 Sep)</td></tr>
+      <tr><td>4</td><td>Trend structure</td><td><span class="chip ok">v1 active</span></td><td class="num">13</td><td class="num">64%</td><td class="num up">+3 pts</td><td>→ flat · NIFTY ▲ 6M (PART)</td></tr>
+      <tr><td>5</td><td>Smart money (insider / promoter / bulk-block)</td><td><span class="chip ok">v1 active · new</span></td><td class="num">6</td><td class="num up">67%</td><td class="num">n=6 too early</td><td>⚑ watch · insider-buy flagged in HDFC evidence</td></tr>
+      <tr><td>6</td><td>Delivery %</td><td><span class="chip ok">v1 active · new</span></td><td class="num">7</td><td class="num">63%</td><td class="num">n=7 too early</td><td>⚑ watch · confirms accumulation vs intraday noise</td></tr>
+      <tr><td>7</td><td>News tone</td><td><span class="chip ok">v1 active</span></td><td class="num">9</td><td class="num down">44%</td><td class="num down">−3 pts</td><td>▼ downweighted — pure news-driven calls keep missing</td></tr>
+      <tr><td>8</td><td>Valuation</td><td><span class="chip ok">v1 active</span></td><td class="num">10</td><td class="num">60%</td><td class="num">+1 pt</td><td>→ flat · works at 6M+, noisy at 1M</td></tr>
+      <tr><td>9</td><td>Quality (ROE / debt / earnings)</td><td><span class="chip ok">v1 active</span></td><td class="num">8</td><td class="num up">66%</td><td class="num">+2 pts</td><td>→ slow but positive · long-horizon factor</td></tr>
+      <tr><td>10</td><td>Sector relative strength</td><td><span class="chip ok">v1 active</span></td><td class="num">9</td><td class="num">61%</td><td class="num">+2 pts</td><td>→ banks-over-IT call was right (Aug)</td></tr>
+      <tr><td>11</td><td>Unusual volume</td><td><span class="chip ok">v1 active</span></td><td class="num">7</td><td class="num up">70%</td><td class="num">+4 pts</td><td>▲ 2.4σ flagged before HDFC move ✓</td></tr>
+      <tr><td>12</td><td>Global cues (crude / USD-INR / FII)</td><td><span class="chip ok">v1 active</span></td><td class="num">12</td><td class="num">58%</td><td class="num">n=12 too early</td><td>⚑ watch · helps regime, not single-stock</td></tr>
+      <tr><td>13</td><td>Volatility / drawdown behavior</td><td><span class="chip ok">v1 active</span></td><td class="num">10</td><td class="num">57%</td><td class="num down">−1 pt</td><td>▼ under observation — maybe only a risk gate</td></tr>
+      <tr><td>14</td><td>MF rolling consistency</td><td><span class="chip ok">v1 active</span></td><td class="num">6</td><td class="num up">67%</td><td class="num">n=6 too early</td><td>⚑ watch · fund selection only, not timing</td></tr>
+      <tr><td>15</td><td>Analyst estimate revisions</td><td><span class="chip ok">v1 active</span></td><td class="num">8</td><td class="num up">66%</td><td class="num">+2 pts</td><td>→ 3 positive revisions in HDFC thesis</td></tr>
+      <tr><td>16</td><td>Event risk (gap / results-day)</td><td><span class="chip ok">v1 active · gate</span></td><td class="num">5</td><td class="num">—</td><td class="num">gate, not predictor</td><td>halve-size-into-results rule fired 2×</td></tr>
+      <tr><td>17</td><td>Market breadth</td><td><span class="chip">Phase 2</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>not yet wired — advances/declines, % &gt; 200 DMA</td></tr>
+      <tr><td>18</td><td>Seasonality</td><td><span class="chip">Phase 3</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>not yet wired — month-of-year / festival cycles</td></tr>
+    </table>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>How to read this honestly</h3>
+      <div class="kv">• <b>Ablation lift</b> = hit-rate change when this factor is removed from scoring. Positive → it earns weight.</div>
+      <div class="kv">• <b>n=6 means nothing.</b> Verdicts need n≥20; bucket changes need n≥50. "Too early" is a real status.</div>
+      <div class="kv">• Factors can (and do) <b>lose</b> their seat — news tone went −3 and got downweighted.</div>
+      <div class="kv">• Baseline for lift = model without the factor, same predictions, same dates.</div>
+    </div>
+    <div class="card"><h3>Factor → predictions trail</h3>
+      <div class="kv"><b>Click-through (planned)</b> any factor row → every prediction it contributed to, with its evidence snippet at filing time.</div>
+      <div class="kv"><b>Drift chart (planned)</b> lift over rolling 90d — early warning when a factor stops working.</div>
+      <div class="kv"><b>ML later</b> enters as candidate #19 on this exact page — same columns, same rules.</div>
+      <div class="kpi">Abstraction: this page IS the factor-ablation view from the architecture doc — no separate system.</div>
+    </div>
+  </div>
+  <div class="note">Phase gating: factor 17 lands Phase 2, factor 18 Phase 3 — counts above update as they wire in. Ablation gates: n≥20 for remap, n≥50 for bucket/weight changes. Until then everything is "under observation".</div>
+</section>
+
+</main>
+
+<script>
+function go(btn,id){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+}
+</script>
+</body>
+</html>

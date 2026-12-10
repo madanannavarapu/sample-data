@@ -1,0 +1,70 @@
+- generic [ref=f11e3]:
+  - generic:
+    - link "Skip to content":
+      - /url: "#AppFrameMain"
+  - generic [ref=f11e5]:
+    - link [ref=f11e7] [cursor=pointer]:
+      - /url: /5036476
+      - img "Return to home page" [ref=f11e8]
+    - generic [ref=f11e9]:
+      - generic [ref=f11e11]:
+        - generic [ref=f11e12]: Search
+        - searchbox "Search" [ref=f11e13]
+      - button [ref=f11e18] [cursor=pointer]:
+        - link "Notifications" [ref=f11e19]:
+          - /url: /5036476/notifications
+      - button [ref=f11e26] [cursor=pointer]:
+        - img "Avatar with initials N I" [ref=f11e28]:
+          - img [ref=f11e30]:
+            - generic [ref=f11e31]: NI
+        - generic [ref=f11e32]:
+          - paragraph [ref=f11e33]: NiaDat
+          - paragraph [ref=f11e34]: Madan Mohan
+  - generic "Navigation" [ref=f11e35]:
+    - navigation [ref=f11e36]:
+      - generic [ref=f11e37]:
+        - list [ref=f11e38]:
+          - listitem [ref=f11e39]:
+            - link "Home" [ref=f11e42] [cursor=pointer]:
+              - /url: /5036476
+          - listitem [ref=f11e49]:
+            - link "Stores" [ref=f11e52] [cursor=pointer]:
+              - /url: https://dev.shopify.com/dashboard/225656886/stores
+          - listitem [ref=f11e60]:
+            - link "Sales" [ref=f11e63] [cursor=pointer]:
+              - /url: /5036476/partner_leads
+          - listitem [ref=f11e70]:
+            - link "App distribution" [expanded] [ref=f11e73] [cursor=pointer]:
+              - /url: /5036476/apps
+            - list [ref=f11e82]:
+              - listitem [ref=f11e83]:
+                - link "All apps" [ref=f11e86] [cursor=pointer]:
+                  - /url: /5036476/apps
+              - listitem [ref=f11e88]:
+                - link "App ads" [ref=f11e91] [cursor=pointer]:
+                  - /url: /5036476/ads
+          - listitem [ref=f11e93]:
+            - link "Catalogs" [ref=f11e96] [cursor=pointer]:
+              - /url: https://dev.shopify.com/dashboard/225656886/catalogs
+          - listitem [ref=f11e105]:
+            - link "Themes" [ref=f11e108] [cursor=pointer]:
+              - /url: /5036476/themes
+        - list [ref=f11e115]:
+          - listitem [ref=f11e116]:
+            - generic [ref=f11e117]: Admin
+          - listitem [ref=f11e118]:
+            - link "Payouts" [ref=f11e121] [cursor=pointer]:
+              - /url: /5036476/payments
+          - listitem [ref=f11e128]:
+            - link "Partner settings" [ref=f11e131] [cursor=pointer]:
+              - /url: /5036476/settings
+        - list [ref=f11e138]:
+          - listitem [ref=f11e139]:
+            - link "Organization" [ref=f11e142] [cursor=pointer]:
+              - /url: https://admin.shopify.com/organization/225656886/settings/organization-account
+          - listitem [ref=f11e150]:
+            - link "Dev dashboard" [ref=f11e153] [cursor=pointer]:
+              - /url: https://dev.shopify.com/dashboard/225656886
+  - main [ref=f11e160]:
+    - status "Page loading" [ref=f11e163]:
+      - heading "App distribution" [level=1] [ref=f11e169]

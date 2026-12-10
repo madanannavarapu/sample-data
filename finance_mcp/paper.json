@@ -1,0 +1,4999 @@
+{
+ "cash": 844552.88,
+ "positions": [
+  {
+   "id": "P001",
+   "instrument": "DIVISLAB.NS",
+   "qty": 1.6111,
+   "buy_price": 9310.5,
+   "target": 10707.07,
+   "stop": 8565.66,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 2250.01,
+   "exit_price": 10707.07,
+   "outcome": "WIN",
+   "close_date": "2026-11-09"
+  },
+  {
+   "id": "P002",
+   "instrument": "REDINGTON.NS",
+   "qty": 36.7512,
+   "buy_price": 408.1499938964844,
+   "target": 469.37,
+   "stop": 375.5,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -1199.93,
+   "exit_price": 375.5,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P003",
+   "instrument": "KALYANKJIL.NS",
+   "qty": 27.048,
+   "buy_price": 554.5,
+   "target": 637.67,
+   "stop": 510.14,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -1199.85,
+   "exit_price": 510.14,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P004",
+   "instrument": "NAV:100381",
+   "qty": 918.4603,
+   "buy_price": 16.33,
+   "buy_date": "2026-10-06",
+   "target": 18.2896,
+   "stop": 15.3502,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.351,
+    "factors": []
+   },
+   "note": "auto-buy",
+   "pnl": -899.91,
+   "exit_price": 15.3502,
+   "outcome": "LOSS",
+   "close_date": "2026-10-26"
+  },
+  {
+   "id": "P005",
+   "instrument": "NAV:100382",
+   "qty": 802.4857,
+   "buy_price": 18.69,
+   "buy_date": "2026-10-06",
+   "target": 20.9328,
+   "stop": 17.5686,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.349,
+    "factors": []
+   },
+   "note": "auto-buy",
+   "pnl": -899.91,
+   "exit_price": 17.5686,
+   "outcome": "LOSS",
+   "close_date": "2026-10-26"
+  },
+  {
+   "id": "P006",
+   "instrument": "NAV:100219",
+   "qty": 445.1902,
+   "buy_price": 33.69,
+   "buy_date": "2026-10-06",
+   "target": 37.7328,
+   "stop": 31.6686,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.282,
+    "factors": []
+   },
+   "note": "auto-buy",
+   "pnl": 1799.81,
+   "exit_price": 37.7328,
+   "outcome": "WIN",
+   "close_date": "2026-10-26"
+  },
+  {
+   "id": "P007",
+   "instrument": "STLTECH.NS",
+   "qty": 7.4609,
+   "buy_price": 1004.5,
+   "buy_date": "2026-10-12",
+   "target": 1155.17,
+   "stop": 924.14,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -599.56,
+   "exit_price": 924.14,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P008",
+   "instrument": "WELCORP.NS",
+   "qty": 2.7462,
+   "buy_price": 2729.0,
+   "buy_date": "2026-10-12",
+   "target": 3138.35,
+   "stop": 2510.68,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -599.55,
+   "exit_price": 2510.68,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P009",
+   "instrument": "PTCIL.NS",
+   "qty": 0.3034,
+   "buy_price": 24700.0,
+   "buy_date": "2026-10-12",
+   "target": 28405.0,
+   "stop": 22724.0,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -599.52,
+   "exit_price": 22724.0,
+   "outcome": "LOSS",
+   "close_date": "2026-12-10"
+  },
+  {
+   "id": "P010",
+   "instrument": "TDPOWERSYS.NS",
+   "qty": 8.8902,
+   "buy_price": 843.0,
+   "buy_date": "2026-10-12",
+   "target": 969.45,
+   "stop": 775.56,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -599.56,
+   "exit_price": 775.56,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P011",
+   "instrument": "CUPID.NS",
+   "qty": 20.9664,
+   "buy_price": 357.29998779296875,
+   "buy_date": "2026-10-14",
+   "target": 410.89,
+   "stop": 328.72,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -599.22,
+   "exit_price": 328.72,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P012",
+   "instrument": "FINCABLES.NS",
+   "qty": 5.1307,
+   "buy_price": 1460.0999755859375,
+   "buy_date": "2026-10-14",
+   "target": 1679.11,
+   "stop": 1343.29,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -599.32,
+   "exit_price": 1343.29,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P013",
+   "instrument": "WELSPUNLIV.NS",
+   "qty": 32.4032,
+   "buy_price": 231.19000244140625,
+   "buy_date": "2026-10-14",
+   "target": 265.87,
+   "stop": 212.69,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -599.46,
+   "exit_price": 212.69,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P014",
+   "instrument": "CYIENT.NS",
+   "qty": 6.2789,
+   "buy_price": 1193.0999755859375,
+   "buy_date": "2026-10-14",
+   "target": 1372.06,
+   "stop": 1097.65,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -599.32,
+   "exit_price": 1097.65,
+   "outcome": "LOSS",
+   "close_date": "2026-11-09"
+  },
+  {
+   "id": "P015",
+   "instrument": "PVRINOX.NS",
+   "qty": 5.4245,
+   "buy_price": 1381.0,
+   "buy_date": "2026-10-14",
+   "target": 1588.15,
+   "stop": 1270.52,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1123.69,
+   "exit_price": 1588.15,
+   "outcome": "WIN",
+   "close_date": "2026-11-05"
+  },
+  {
+   "id": "P016",
+   "instrument": "STLTECH.NS",
+   "qty": 8.1113,
+   "buy_price": 923.5999755859375,
+   "buy_date": "2026-10-14",
+   "target": 1062.14,
+   "stop": 849.71,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -599.34,
+   "exit_price": 849.71,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P017",
+   "instrument": "LAURUSLABS.NS",
+   "qty": 3.6762,
+   "buy_price": 2033.199951171875,
+   "buy_date": "2026-10-15",
+   "target": 2338.18,
+   "stop": 1870.54,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1121.17,
+   "exit_price": 2338.18,
+   "outcome": "WIN",
+   "close_date": "2026-10-30"
+  },
+  {
+   "id": "P018",
+   "instrument": "WELCORP.NS",
+   "qty": 3.0039,
+   "buy_price": 2486.89990234375,
+   "buy_date": "2026-10-15",
+   "target": 2859.93,
+   "stop": 2287.95,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -597.63,
+   "exit_price": 2287.95,
+   "outcome": "LOSS",
+   "close_date": "2026-11-06"
+  },
+  {
+   "id": "P019",
+   "instrument": "TDPOWERSYS.NS",
+   "qty": 10.1671,
+   "buy_price": 734.75,
+   "buy_date": "2026-10-16",
+   "target": 844.96,
+   "stop": 675.97,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -597.62,
+   "exit_price": 675.97,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P020",
+   "instrument": "REDINGTON.NS",
+   "qty": 20.2648,
+   "buy_price": 368.5,
+   "buy_date": "2026-10-19",
+   "target": 423.77,
+   "stop": 339.02,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -597.41,
+   "exit_price": 339.02,
+   "outcome": "LOSS",
+   "close_date": "2026-10-30"
+  },
+  {
+   "id": "P021",
+   "instrument": "SUNTV.NS",
+   "qty": 11.5794,
+   "buy_price": 644.9000244140625,
+   "buy_date": "2026-10-19",
+   "target": 741.64,
+   "stop": 593.31,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -597.38,
+   "exit_price": 593.31,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P022",
+   "instrument": "PAYTM.NS",
+   "qty": 4.3992,
+   "buy_price": 1697.5,
+   "buy_date": "2026-10-19",
+   "target": 1952.12,
+   "stop": 1561.7,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P023",
+   "instrument": "STLTECH.NS",
+   "qty": 8.8457,
+   "buy_price": 842.9000244140625,
+   "buy_date": "2026-10-21",
+   "target": 969.34,
+   "stop": 775.47,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -596.47,
+   "exit_price": 775.47,
+   "outcome": "LOSS"
+  },
+  {
+   "id": "P024",
+   "instrument": "COFORGE.NS",
+   "qty": 3.8217,
+   "buy_price": 1951.0,
+   "buy_date": "2026-10-21",
+   "target": 2243.65,
+   "stop": 1794.92,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1118.42,
+   "exit_price": 2243.65,
+   "outcome": "WIN",
+   "close_date": "2026-12-07"
+  },
+  {
+   "id": "P025",
+   "instrument": "WELSPUNLIV.NS",
+   "qty": 35.1634,
+   "buy_price": 212.0399932861328,
+   "buy_date": "2026-10-22",
+   "target": 243.85,
+   "stop": 195.08,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1118.55,
+   "exit_price": 243.85,
+   "outcome": "WIN",
+   "close_date": "2026-11-03"
+  },
+  {
+   "id": "P026",
+   "instrument": "CUPID.NS",
+   "qty": 22.8118,
+   "buy_price": 326.3999938964844,
+   "buy_date": "2026-10-22",
+   "target": 375.36,
+   "stop": 300.29,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1116.87,
+   "exit_price": 375.36,
+   "outcome": "WIN",
+   "close_date": "2026-11-13"
+  },
+  {
+   "id": "P027",
+   "instrument": "STLTECH.NS",
+   "qty": 9.7417,
+   "buy_price": 760.8499755859375,
+   "buy_date": "2026-10-23",
+   "target": 874.98,
+   "stop": 699.98,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1111.82,
+   "exit_price": 874.98,
+   "outcome": "WIN",
+   "close_date": "2026-10-27"
+  },
+  {
+   "id": "P028",
+   "instrument": "CHENNPETRO.NS",
+   "qty": 4.9675,
+   "buy_price": 1492.0999755859375,
+   "buy_date": "2026-10-23",
+   "target": 1715.91,
+   "stop": 1372.73,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.157,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.0
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.133
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -592.97,
+   "exit_price": 1372.73,
+   "outcome": "LOSS",
+   "close_date": "2026-11-25"
+  },
+  {
+   "id": "P029",
+   "instrument": "NAV:100381",
+   "qty": 1214.2717,
+   "buy_price": 16.33,
+   "buy_date": "2026-10-26",
+   "target": 18.2896,
+   "stop": 15.3502,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.513,
+    "factors": []
+   },
+   "note": "auto-buy",
+   "pnl": -1189.74,
+   "exit_price": 15.3502,
+   "outcome": "LOSS",
+   "close_date": "2026-10-27"
+  },
+  {
+   "id": "P030",
+   "instrument": "NAV:100382",
+   "qty": 1060.9448,
+   "buy_price": 18.69,
+   "buy_date": "2026-10-26",
+   "target": 20.9328,
+   "stop": 17.5686,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.51,
+    "factors": []
+   },
+   "note": "auto-buy",
+   "pnl": -1189.74,
+   "exit_price": 17.5686,
+   "outcome": "LOSS",
+   "close_date": "2026-10-27"
+  },
+  {
+   "id": "P031",
+   "instrument": "NAV:100219",
+   "qty": 588.574,
+   "buy_price": 33.69,
+   "buy_date": "2026-10-26",
+   "target": 37.7328,
+   "stop": 31.6686,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.488,
+    "factors": []
+   },
+   "note": "auto-buy",
+   "pnl": 2379.49,
+   "exit_price": 37.7328,
+   "outcome": "WIN",
+   "close_date": "2026-10-27"
+  },
+  {
+   "id": "P032",
+   "instrument": "ATHERENERG.NS",
+   "qty": 4.4848,
+   "buy_price": 1661.0,
+   "buy_date": "2026-10-27",
+   "target": 1911.18,
+   "stop": 1513.06,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.18,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.025
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1122.01,
+   "exit_price": 1911.18,
+   "outcome": "WIN",
+   "close_date": "2026-11-13"
+  },
+  {
+   "id": "P033",
+   "instrument": "HFCL.NS",
+   "qty": 29.5756,
+   "buy_price": 251.89999389648438,
+   "buy_date": "2026-10-27",
+   "target": 289.79,
+   "stop": 222.19,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.123,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.224
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.024
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -878.69,
+   "exit_price": 222.19,
+   "outcome": "LOSS",
+   "close_date": "2026-11-02"
+  },
+  {
+   "id": "P034",
+   "instrument": "SANSERA.NS",
+   "qty": 1.7574,
+   "buy_price": 4239.39990234375,
+   "buy_date": "2026-10-27",
+   "target": 4945.0,
+   "stop": 3941.11,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.12,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.287
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.023
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1240.02,
+   "exit_price": 4945.0,
+   "outcome": "WIN",
+   "close_date": "2026-12-01"
+  },
+  {
+   "id": "P035",
+   "instrument": "NAV:119051",
+   "qty": 702.1486,
+   "buy_price": 10.6061,
+   "buy_date": "2026-10-28",
+   "target": 11.8788,
+   "stop": 9.9697,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.149,
+    "factors": []
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P036",
+   "instrument": "TDPOWERSYS.NS",
+   "qty": 10.3944,
+   "buy_price": 716.4500122070312,
+   "buy_date": "2026-10-28",
+   "target": 823.86,
+   "stop": 630.43,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.137,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.3
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.145
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.027
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -894.13,
+   "exit_price": 630.43,
+   "outcome": "LOSS",
+   "close_date": "2026-11-06"
+  },
+  {
+   "id": "P037",
+   "instrument": "NAV:100219",
+   "qty": 137.4916,
+   "buy_price": 144.4515,
+   "buy_date": "2026-10-29",
+   "target": 161.7857,
+   "stop": 135.7844,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.72,
+    "factors": []
+   },
+   "note": "auto-buy",
+   "pnl": 2383.31,
+   "exit_price": 161.7857,
+   "outcome": "WIN",
+   "close_date": "2026-12-01"
+  },
+  {
+   "id": "P038",
+   "instrument": "LAURUSLABS.NS",
+   "qty": 3.0989,
+   "buy_price": 2405.5,
+   "buy_date": "2026-10-31",
+   "target": 2766.32,
+   "stop": 2257.07,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.164,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.288
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.015
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -459.97,
+   "exit_price": 2257.07,
+   "outcome": "LOSS",
+   "close_date": "2026-11-03"
+  },
+  {
+   "id": "P039",
+   "instrument": "ACUTAAS.NS",
+   "qty": 1.8619,
+   "buy_price": 4003.60009765625,
+   "buy_date": "2026-11-01",
+   "target": 4604.14,
+   "stop": 3630.76,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.151,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.3
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.084
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.025
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P040",
+   "instrument": "STLTECH.NS",
+   "qty": 9.041,
+   "buy_price": 824.5,
+   "buy_date": "2026-11-01",
+   "target": 948.17,
+   "stop": 725.56,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.126,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.275
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.298
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.024
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -894.52,
+   "exit_price": 725.56,
+   "outcome": "LOSS",
+   "close_date": "2026-11-06"
+  },
+  {
+   "id": "P041",
+   "instrument": "MCX.NS",
+   "qty": 2.2425,
+   "buy_price": 3327.89990234375,
+   "buy_date": "2026-11-03",
+   "target": 3835.25,
+   "stop": 3138.39,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.144,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.015
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1137.73,
+   "exit_price": 3835.25,
+   "outcome": "WIN",
+   "close_date": "2026-11-26"
+  },
+  {
+   "id": "P042",
+   "instrument": "ENGINERSIN.NS",
+   "qty": 25.8183,
+   "buy_price": 289.25,
+   "buy_date": "2026-11-03",
+   "target": 332.98,
+   "stop": 261.69,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.163,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.031
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.028
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P043",
+   "instrument": "BEML.NS",
+   "qty": 3.584,
+   "buy_price": 2085.800048828125,
+   "buy_date": "2026-11-04",
+   "target": 2401.09,
+   "stop": 1936.6,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.16,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.031
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.017
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1130.0,
+   "exit_price": 2401.09,
+   "outcome": "WIN",
+   "close_date": "2026-12-07"
+  },
+  {
+   "id": "P044",
+   "instrument": "WELSPUNLIV.NS",
+   "qty": 28.1901,
+   "buy_price": 265.17999267578125,
+   "buy_date": "2026-11-04",
+   "target": 305.35,
+   "stop": 238.39,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.151,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.106
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.021
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P045",
+   "instrument": "LENSKART.NS",
+   "qty": 10.1714,
+   "buy_price": 735.4500122070312,
+   "buy_date": "2026-11-05",
+   "target": 847.61,
+   "stop": 685.61,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.156,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.017
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P046",
+   "instrument": "PVRINOX.NS",
+   "qty": 4.6877,
+   "buy_price": 1595.800048828125,
+   "buy_date": "2026-11-05",
+   "target": 1835.28,
+   "stop": 1483.27,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.121,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.072
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.152
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.018
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P047",
+   "instrument": "MEESHO.NS",
+   "qty": 31.7014,
+   "buy_price": 235.97000122070312,
+   "buy_date": "2026-11-05",
+   "target": 271.63,
+   "stop": 218.26,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.108,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": -0.438
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.168
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.02
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1130.47,
+   "exit_price": 271.63,
+   "outcome": "WIN",
+   "close_date": "2026-12-07"
+  },
+  {
+   "id": "P048",
+   "instrument": "SHYAMMETL.NS",
+   "qty": 5.7363,
+   "buy_price": 1300.5999755859375,
+   "buy_date": "2026-11-06",
+   "target": 1495.69,
+   "stop": 1196.06,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.177,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.131
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.015
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P049",
+   "instrument": "SAILIFE.NS",
+   "qty": 4.1794,
+   "buy_price": 1785.0999755859375,
+   "buy_date": "2026-11-06",
+   "target": 2052.86,
+   "stop": 1658.79,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.156,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.019
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P050",
+   "instrument": "JYOTICNC.NS",
+   "qty": 7.3151,
+   "buy_price": 1019.9000244140625,
+   "buy_date": "2026-11-06",
+   "target": 1172.88,
+   "stop": 915.16,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.133,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.187
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.09
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.02
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1119.06,
+   "exit_price": 1172.88,
+   "outcome": "WIN",
+   "close_date": "2026-12-07"
+  },
+  {
+   "id": "P051",
+   "instrument": "MOTILALOFS.NS",
+   "qty": 6.5237,
+   "buy_price": 1147.300048828125,
+   "buy_date": "2026-11-09",
+   "target": 1319.39,
+   "stop": 1048.31,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.169,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.227
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.062
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.022
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P052",
+   "instrument": "DIVISLAB.NS",
+   "qty": 0.6471,
+   "buy_price": 11565.5,
+   "buy_date": "2026-11-09",
+   "target": 13300.32,
+   "stop": 10886.86,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.16,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.242
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.018
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P053",
+   "instrument": "SUNTV.NS",
+   "qty": 11.3487,
+   "buy_price": 663.1500244140625,
+   "buy_date": "2026-11-13",
+   "target": 762.51,
+   "stop": 605.74,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.161,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.2
+     },
+     {
+      "name": "quality",
+      "score": 0.143
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.236
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.024
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P054",
+   "instrument": "ABDL.NS",
+   "qty": 9.5746,
+   "buy_price": 784.25,
+   "buy_date": "2026-11-17",
+   "target": 901.89,
+   "stop": 724.91,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.155,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.16
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.017
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1126.36,
+   "exit_price": 901.89,
+   "outcome": "WIN",
+   "close_date": "2026-12-04"
+  },
+  {
+   "id": "P055",
+   "instrument": "PNB.NS",
+   "qty": 48.5017,
+   "buy_price": 154.7899932861328,
+   "buy_date": "2026-11-19",
+   "target": 178.05,
+   "stop": 145.77,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.196,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.2
+     },
+     {
+      "name": "quality",
+      "score": 0.181
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.293
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.013
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": -437.49,
+   "exit_price": 145.77,
+   "outcome": "LOSS",
+   "close_date": "2026-12-04"
+  },
+  {
+   "id": "P056",
+   "instrument": "ATHERENERG.NS",
+   "qty": 3.9325,
+   "buy_price": 1909.0999755859375,
+   "buy_date": "2026-11-19",
+   "target": 2195.69,
+   "stop": 1769.13,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.131,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": -0.08
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.208
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.023
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P057",
+   "instrument": "KOTAKBANK.NS",
+   "qty": 14.7753,
+   "buy_price": 508.0,
+   "buy_date": "2026-11-20",
+   "target": 583.85,
+   "stop": 487.24,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.142,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": 0.0
+     },
+     {
+      "name": "quality",
+      "score": 0.142
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.01
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P058",
+   "instrument": "CUPID.NS",
+   "qty": 20.5021,
+   "buy_price": 366.1000061035156,
+   "buy_date": "2026-11-20",
+   "target": 421.53,
+   "stop": 334.26,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.128,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.3
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.02
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1136.43,
+   "exit_price": 421.53,
+   "outcome": "WIN",
+   "close_date": "2026-12-01"
+  },
+  {
+   "id": "P059",
+   "instrument": "LAURUSLABS.NS",
+   "qty": 3.1664,
+   "buy_price": 2370.699951171875,
+   "buy_date": "2026-11-24",
+   "target": 2726.3,
+   "stop": 2201.28,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.134,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.288
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.187
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.02
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1125.97,
+   "exit_price": 2726.3,
+   "outcome": "WIN",
+   "close_date": "2026-12-07"
+  },
+  {
+   "id": "P060",
+   "instrument": "CYIENT.NS",
+   "qty": 6.4685,
+   "buy_price": 1160.5,
+   "buy_date": "2026-11-24",
+   "target": 1334.57,
+   "stop": 1081.69,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.126,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 1.0
+     },
+     {
+      "name": "trend",
+      "score": 0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.0
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.083
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": -0.08
+     },
+     {
+      "name": "news-tone",
+      "score": 0.0
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.017
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ]
+   },
+   "note": "auto-buy",
+   "pnl": 1125.97,
+   "exit_price": 1334.57,
+   "outcome": "WIN",
+   "close_date": "2026-12-04"
+  },
+  {
+   "id": "P061",
+   "instrument": "CUPID.NS",
+   "qty": 35.4863,
+   "buy_price": 426.8500061035156,
+   "buy_date": "2026-12-01",
+   "target": 490.93,
+   "stop": 390.76,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.267,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 0.9
+     },
+     {
+      "name": "trend",
+      "score": 0.9
+     },
+     {
+      "name": "regime",
+      "score": 0.4
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.3
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.245
+     },
+     {
+      "name": "volume",
+      "score": 0.063
+     },
+     {
+      "name": "news-tone",
+      "score": 0.24
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.022
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ],
+    "raw": {
+     "returns_3m": 51.2,
+     "above_200dma": true,
+     "regime": "bull",
+     "days_to_catalyst": 999,
+     "pe": 341.84,
+     "roe": 35.902,
+     "sector_rs": 0.816,
+     "volume_z": 0.209,
+     "news_tone": 0.8,
+     "analyst_revisions": 0,
+     "fiis": 0,
+     "volatility": 3.27,
+     "insider_buying": false,
+     "delivery_pct": 50.0,
+     "mf_consistency": 0.5,
+     "event_risk_pass": true,
+     "_n": 1,
+     "momentum_pctile": 0.95,
+     "trend_score": 0.9
+    }
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P062",
+   "instrument": "IGIL.NS",
+   "qty": 15.1682,
+   "buy_price": 500.1499938964844,
+   "buy_date": "2026-12-04",
+   "target": 575.17,
+   "stop": 455.91,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.075,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 0.6
+     },
+     {
+      "name": "trend",
+      "score": -0.3
+     },
+     {
+      "name": "regime",
+      "score": 0.4
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.18
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.0
+     },
+     {
+      "name": "volume",
+      "score": 0.056
+     },
+     {
+      "name": "news-tone",
+      "score": 0.03
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.022
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ],
+    "raw": {
+     "returns_3m": 47.2,
+     "above_200dma": true,
+     "regime": "bull",
+     "days_to_catalyst": 999,
+     "pe": 33.589657,
+     "roe": 15.0,
+     "sector_rs": 0.0,
+     "volume_z": 0.185,
+     "news_tone": 0.1,
+     "analyst_revisions": 0,
+     "fiis": 0,
+     "volatility": 3.26,
+     "insider_buying": false,
+     "delivery_pct": 50.0,
+     "mf_consistency": 0.5,
+     "event_risk_pass": true,
+     "_n": 1,
+     "momentum_pctile": 0.8,
+     "trend_score": -0.3
+    }
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P063",
+   "instrument": "ABDL.NS",
+   "qty": 8.6855,
+   "buy_price": 873.2999877929688,
+   "buy_date": "2026-12-04",
+   "target": 1032.82,
+   "stop": 832.56,
+   "status": "closed",
+   "snapshot": {
+    "composite": 0.094,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 0.3
+     },
+     {
+      "name": "trend",
+      "score": 0.1
+     },
+     {
+      "name": "regime",
+      "score": 0.4
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.16
+     },
+     {
+      "name": "sector_rs",
+      "score": 0.275
+     },
+     {
+      "name": "volume",
+      "score": -0.064
+     },
+     {
+      "name": "news-tone",
+      "score": 0.12
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.014
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ],
+    "raw": {
+     "returns_3m": 45.5,
+     "above_200dma": true,
+     "regime": "bull",
+     "days_to_catalyst": 999,
+     "pe": 110.06127,
+     "roe": 13.321,
+     "sector_rs": 0.917,
+     "volume_z": -0.214,
+     "news_tone": 0.4,
+     "analyst_revisions": 0,
+     "fiis": 0,
+     "volatility": 2.05,
+     "insider_buying": false,
+     "delivery_pct": 50.0,
+     "mf_consistency": 0.5,
+     "event_risk_pass": true,
+     "_n": 1,
+     "momentum_pctile": 0.65,
+     "trend_score": 0.1
+    }
+   },
+   "note": "auto-buy",
+   "pnl": -353.85,
+   "exit_price": 832.56,
+   "outcome": "LOSS",
+   "close_date": "2026-12-10"
+  },
+  {
+   "id": "P064",
+   "instrument": "NAV:100219",
+   "qty": 126.0559,
+   "buy_price": 160.5769,
+   "buy_date": "2026-12-05",
+   "target": 179.8461,
+   "stop": 150.9423,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.72,
+    "factors": [],
+    "raw": {}
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P065",
+   "instrument": "LAURUSLABS.NS",
+   "qty": 2.8106,
+   "buy_price": 2705.699951171875,
+   "buy_date": "2026-12-09",
+   "target": 3114.2,
+   "stop": 2544.93,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.164,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 0.5
+     },
+     {
+      "name": "trend",
+      "score": 0.7
+     },
+     {
+      "name": "regime",
+      "score": 0.4
+     },
+     {
+      "name": "catalyst",
+      "score": 0.2
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.288
+     },
+     {
+      "name": "sector_rs",
+      "score": -0.075
+     },
+     {
+      "name": "volume",
+      "score": -0.3
+     },
+     {
+      "name": "news-tone",
+      "score": 0.12
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.021
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ],
+    "raw": {
+     "returns_3m": 44.4,
+     "above_200dma": true,
+     "regime": "bull",
+     "days_to_catalyst": 44,
+     "pe": 109.25687,
+     "roe": 23.973,
+     "sector_rs": -0.249,
+     "volume_z": -1.05,
+     "news_tone": 0.4,
+     "analyst_revisions": 0,
+     "fiis": 0,
+     "volatility": 3.08,
+     "insider_buying": false,
+     "delivery_pct": 50.0,
+     "mf_consistency": 0.5,
+     "event_risk_pass": true,
+     "_n": 1,
+     "momentum_pctile": 0.75,
+     "trend_score": 0.7
+    }
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  },
+  {
+   "id": "P066",
+   "instrument": "BBOX.NS",
+   "qty": 6.7666,
+   "buy_price": 1124.550048828125,
+   "buy_date": "2026-12-10",
+   "target": 1293.35,
+   "stop": 1005.19,
+   "status": "open",
+   "snapshot": {
+    "composite": 0.102,
+    "factors": [
+     {
+      "name": "momentum",
+      "score": 0.5
+     },
+     {
+      "name": "trend",
+      "score": 0.1
+     },
+     {
+      "name": "regime",
+      "score": 0.4
+     },
+     {
+      "name": "catalyst",
+      "score": 0.0
+     },
+     {
+      "name": "valuation",
+      "score": -0.3
+     },
+     {
+      "name": "quality",
+      "score": 0.251
+     },
+     {
+      "name": "sector_rs",
+      "score": -0.016
+     },
+     {
+      "name": "volume",
+      "score": -0.085
+     },
+     {
+      "name": "news-tone",
+      "score": 0.12
+     },
+     {
+      "name": "analyst-revisions",
+      "score": 0.0
+     },
+     {
+      "name": "global-cues",
+      "score": 0.0
+     },
+     {
+      "name": "volatility",
+      "score": -0.026
+     },
+     {
+      "name": "smart-money",
+      "score": 0.0
+     },
+     {
+      "name": "delivery",
+      "score": 0.0
+     },
+     {
+      "name": "mf-rolling",
+      "score": 0.0
+     },
+     {
+      "name": "event-risk",
+      "score": 0.0
+     }
+    ],
+    "raw": {
+     "returns_3m": 45.3,
+     "above_200dma": true,
+     "regime": "bull",
+     "days_to_catalyst": 999,
+     "pe": 78.96418,
+     "roe": 20.944999,
+     "sector_rs": -0.052,
+     "volume_z": -0.282,
+     "news_tone": 0.4,
+     "analyst_revisions": 0,
+     "fiis": 0,
+     "volatility": 3.93,
+     "insider_buying": false,
+     "delivery_pct": 50.0,
+     "mf_consistency": 0.5,
+     "event_risk_pass": true,
+     "_n": 1,
+     "momentum_pctile": 0.75,
+     "trend_score": 0.1
+    }
+   },
+   "note": "auto-buy",
+   "pnl": 0.0
+  }
+ ],
+ "auto_buy": true
+}

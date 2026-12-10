@@ -1,0 +1,120 @@
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - generic:
+      - status
+  - generic [ref=e6]:
+    - progressbar "Page loading bar"
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - generic:
+          - status
+      - generic [ref=e10]:
+        - link "Skip to content":
+          - /url: "#AppFrameMain"
+          - strong:
+            - generic: Skip to content
+        - generic [ref=e11]:
+          - generic "Navigation" [ref=e12]:
+            - generic [ref=e13]:
+              - generic [ref=e16]:
+                - generic [ref=e17]:
+                  - img "Shopify" [ref=e19] [cursor=pointer]
+                  - button "Collapse navigation" [expanded] [ref=e24] [cursor=pointer]
+                - button "Search" [ref=e31] [cursor=pointer]
+              - navigation [ref=e41]:
+                - generic [ref=e43]:
+                  - generic [ref=e50]:
+                    - list [ref=e52]:
+                      - listitem [ref=e53]:
+                        - link "Home" [ref=e56] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store
+                      - listitem [ref=e64]:
+                        - link "Orders 5" [ref=e67] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/orders
+                          - generic [ref=e73]: Orders
+                          - generic [ref=e74]: "5"
+                      - listitem [ref=e81]:
+                        - link "Products" [ref=e84] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/products
+                      - listitem [ref=e93]:
+                        - link "Customers" [ref=e96] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/customers
+                      - listitem [ref=e104]:
+                        - link "Growth" [ref=e107] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/growth
+                      - listitem [ref=e116]:
+                        - link "Discounts" [ref=e119] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/discounts
+                      - listitem [ref=e129]:
+                        - link "Content" [ref=e132] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/content/metaobjects
+                      - listitem [ref=e141]:
+                        - link "Markets" [ref=e144] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/markets
+                      - listitem [ref=e155]:
+                        - link "Finance" [ref=e158] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/finance
+                      - listitem [ref=e166]:
+                        - link "Analytics" [ref=e169] [cursor=pointer]:
+                          - /url: /store/compliance-engine-test-store/analytics
+                    - list [ref=e178]:
+                      - listitem [ref=e179]:
+                        - button "Sales channels" [ref=e181] [cursor=pointer]
+                        - list [ref=e186]:
+                          - button [ref=e187]:
+                            - list [ref=e188]:
+                              - listitem [ref=e189]:
+                                - link "Online Store" [ref=e192] [cursor=pointer]:
+                                  - /url: /store/compliance-engine-test-store/themes?appLoadId=41a8be3f-8d1e-4252-8a41-a2c637d861ab
+                          - button [ref=e197]:
+                            - list [ref=e198]:
+                              - listitem [ref=e199]:
+                                - link "Agentic" [ref=e202] [cursor=pointer]:
+                                  - /url: /store/compliance-engine-test-store/apps/agentic?appLoadId=f4c2e99b-1a5a-4b41-aced-147fdcdd2f72
+                        - status [ref=e207]
+                      - listitem [ref=e208]:
+                        - button "Apps" [ref=e210] [cursor=pointer]
+                  - list [ref=e216]:
+                    - listitem [ref=e217]:
+                      - link "Settings" [ref=e220] [cursor=pointer]:
+                        - /url: /store/compliance-engine-test-store/settings
+                    - listitem [ref=e228]:
+                      - generic [ref=e229]:
+                        - generic [ref=e232]:
+                          - button "Madan Mohan" [ref=e239] [cursor=pointer]:
+                            - generic [ref=e243]:
+                              - img "Compliance Engine Test Store" [ref=e248]:
+                                - generic [ref=e249]: CS
+                              - paragraph [ref=e251]: Compliance Engine Test Store
+                              - generic [ref=e252]: dev
+                          - generic: NiaDat
+                          - generic: View Dev Dashboard
+                          - generic: View Partner Dashboard
+                          - generic: dev
+                          - generic: Recent stores
+                        - generic [ref=e255]:
+                          - button "Alerts Feed - 0 unseen alerts" [ref=e261] [cursor=pointer]
+                          - generic: Alerts
+                          - generic: Alerts about your store and account will show here
+          - main [ref=e270]:
+            - status [ref=e644]: Loading
+            - generic [ref=e535]:
+              - generic:
+                - status
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic: General shortcuts
+            - generic: Adding items to your store
+            - generic: Navigating your admin panel
+            - generic: Navigating settings
+    - generic [ref=e537]:
+      - separator "Resize sidebar" [ref=e538]
+      - complementary "Sidekick" [ref=e539]
+    - generic:
+      - generic:
+        - generic:
+          - status
+          - alert

@@ -1,0 +1,22 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - status:
+      - paragraph [ref=e5]
+    - generic [ref=e8]:
+      - heading "App Orchestrator" [level=1] [ref=e10]
+      - paragraph [ref=e12]: Enterprise Shopify App Stack Audit & Governance Platform
+  - generic [ref=e14]:
+    - tablist [ref=e22]:
+      - tab "Dashboard" [selected] [ref=e23] [cursor=pointer]
+      - tab "App Inventory" [ref=e26] [cursor=pointer]
+      - tab "Compare" [ref=e29] [cursor=pointer]
+      - tab "Scoring" [ref=e32] [cursor=pointer]
+      - tab "Recommendations" [ref=e35] [cursor=pointer]
+      - tab "Compliance" [ref=e38] [cursor=pointer]
+      - tab "Incidents" [ref=e41] [cursor=pointer]
+      - tab "Chain Audit" [ref=e44] [cursor=pointer]
+      - tab "Query" [ref=e47] [cursor=pointer]
+      - button [ref=e51] [cursor=pointer]
+    - generic [ref=e56]:
+      - status:
+        - generic [ref=e60]: Loading dashboard

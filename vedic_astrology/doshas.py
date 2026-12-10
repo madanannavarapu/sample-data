@@ -362,21 +362,80 @@ class DoshaDetector:
         if not moon_pos:
             return doshas
 
+        # Classical Kemadruma: no planets in 2nd/12th from Moon, no conjunction,
+        # no aspect. Simplified: check if any non-luminary planet is within
+        # 12° (conjunction) or in adjacent signs (2nd/12th from Moon).
         has_nearby_planet = False
+        moon_sign_idx = list(Rashi).index(moon_pos.sign) if hasattr(moon_pos.sign, 'value') else 0
+        adjacent_signs = set()
+        # 2nd and 12th from Moon's sign
+        if hasattr(moon_pos.sign, 'value'):
+            si = moon_pos.sign.value - 1  # 0-based
+            adjacent_signs.add(((si + 1) % 12) + 1)  # 2nd
+            adjacent_signs.add(((si - 1) % 12) + 1)  # 12th
+
         for planet, pos in chart.planet_positions.items():
             if planet in [Planet.MOON, Planet.RAHU, Planet.KETU]:
                 continue
+            if not pos or not pos.house:
+                continue
 
+            # Conjunction: same sign
+            if pos.sign == moon_pos.sign:
+                has_nearby_planet = True
+                break
+
+            # Adjacent sign (2nd/12th from Moon)
+            if pos.sign.value in adjacent_signs:
+                has_nearby_planet = True
+                break
+
+            # Aspect: within 12°
             diff = abs(moon_pos.longitude - pos.longitude)
             if diff > 180:
                 diff = 360 - diff
-
             if diff <= 12:
                 has_nearby_planet = True
                 break
 
         if has_nearby_planet:
             return doshas
+
+        # Cancellation checks (classical)
+        cancelled = False
+        cancel_reasons = []
+
+        # 1. Moon in Kendra from Lagna
+        if moon_pos.house.value in (1, 4, 7, 10):
+            cancelled = True
+            cancel_reasons.append("Moon in Kendra from Lagna")
+
+        # 2. Moon in own sign (Cancer) or exaltation (Taurus)
+        if moon_pos.sign in [Rashi.CANCER, Rashi.TAURUS]:
+            cancelled = True
+            cancel_reasons.append("Moon in own/exalted sign")
+
+        # 3. Jupiter in Kendra from Moon
+        jupiter_pos = chart.planet_positions.get(Planet.JUPITER)
+        if jupiter_pos and jupiter_pos.house:
+            jup_house_from_moon = (jupiter_pos.house.value - moon_pos.house.value) % 12
+            if jup_house_from_moon in (0, 3, 6, 9):  # Kendra from Moon (1,4,7,10)
+                cancelled = True
+                cancel_reasons.append("Jupiter in Kendra from Moon")
+
+        # 4. Benefics in 2nd or 12th from Moon
+        benefics = [Planet.JUPITER, Planet.VENUS, Planet.MERCURY]
+        for benefic in benefics:
+            bpos = chart.planet_positions.get(benefic)
+            if bpos and bpos.house:
+                b_house_from_moon = (bpos.house.value - moon_pos.house.value) % 12
+                if b_house_from_moon in (1, 11):  # 2nd or 12th from Moon
+                    cancelled = True
+                    cancel_reasons.append("{} in 2nd/12th from Moon".format(benefic.name))
+                    break
+
+        if cancelled:
+            return doshas  # Kemadruma cancelled
 
         effects = [
             'Emotional challenges',
